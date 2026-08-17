@@ -8,6 +8,8 @@ import NotFound from "./pages/NotFound.tsx";
 import Payments from "./pages/Payments.tsx";
 import Booking from "./pages/Booking.tsx";
 import Courses from "./pages/Courses.tsx";
+import Auth from "./pages/Auth.tsx";
+import OAuthConsent from "./pages/OAuthConsent.tsx";
 import { I18nProvider } from "./i18n/i18n";
 import { BackToTop } from "@/components/BackToTop";
 
