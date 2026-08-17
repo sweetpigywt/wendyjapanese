@@ -9,8 +9,8 @@ import submitContactMessage from "./tools/submit-contact-message";
 const projectRef = import.meta.env.VITE_SUPABASE_PROJECT_ID ?? "project-ref-unset";
 
 export default defineMcp({
-  name: "wendy-japanese-mcp",
-  title: "Wendy Sensei's Japanese Classroom",
+  name: "sakura-path",
+  title: "Sakura Path",
   version: "0.1.0",
   instructions:
     "Tools for Wendy Sensei's Japanese classroom. Use `list_courses` and `get_pricing` for the course catalog and fees, `get_booking_info` for trial-lesson forms and weekly availability, `get_payment_methods` for how to pay, `get_contact_info` for contact channels, and `submit_contact_message` to send the teacher an enquiry.",

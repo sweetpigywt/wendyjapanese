@@ -11,9 +11,9 @@
   },
   "mcp": {
     "server": {
-      "name": "wendy-japanese-mcp",
+      "name": "sakura-path",
       "version": "0.1.0",
-      "title": "Wendy Sensei's Japanese Classroom"
+      "title": "Sakura Path"
     },
     "tools": [
       {
