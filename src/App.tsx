@@ -28,6 +28,8 @@ const App = () => (
             <Route path="/payments" element={<Payments />} />
             <Route path="/booking" element={<Booking />} />
             <Route path="/courses" element={<Courses />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
