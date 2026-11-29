@@ -146,7 +146,7 @@ type Dict = {
 };
 
 const zh: Dict = {
-  siteTitle: "Wendy老师的日语课堂",
+  siteTitle: "Hana Nihongo · 阿花日语",
   backToTop: "返回顶部",
   nav: { about: "老师介绍", features: "教学特色", path: "学习路径", contact: "联系方式", trial: "免费试听", courses: "课程介绍&费用" },
   hero: {
@@ -166,7 +166,7 @@ const zh: Dict = {
   about: {
     eyebrow: "先生紹介 · 老师介绍",
     title1: "はじめまして,",
-    title2: "我是 Wendy 老师",
+    title2: "我是花老师",
     bio: "八年专注日语教学，深耕语法体系与口语表达。曾任日企翻译，熟悉商务与生活场景的真实语境。我相信学习语言不只是背单词，而是打开一扇通往文化、电影、文学的门。",
     credentials: ["JLPT N1 满分认证", "8 年线上线下教学经验", "日本日语教学国家资格证持有者", "可用中 / 日 / 英 三语教学"],
   },
@@ -237,7 +237,7 @@ const zh: Dict = {
     quote: "「千里の道も一歩から」",
     quoteSub: "千里之行，始于足下。",
   },
-  footer: "Wendy 日语学堂 · Made with ♥ in 福岡",
+  footer: "Hana Nihongo 阿花日语 · Made with ♥ in 福岡",
   langLabel: "语言",
   payments: {
     nav: "付款方式",
@@ -347,8 +347,8 @@ const zh: Dict = {
     ],
     pricing: {
       eyebrow: "費用 · PRICING",
-      title: "Wendy 老师课程费用指南",
-      intro: "Wendy 老师准备了多样的上课方案，学生可以根据自己的学习目标挑选合适的安排。",
+      title: "Hana Nihongo 课程费用指南",
+      intro: "花老师准备了多样的上课方案，学生可以根据自己的学习目标挑选合适的安排。",
       currencyNote: "不同语言显示不同的货币，标注价格可能随汇率而变化，以美元为准。",
       groups: [
         {
@@ -380,7 +380,7 @@ const zh: Dict = {
 };
 
 const en: Dict = {
-  siteTitle: "Wendy Sensei's Japanese Classroom",
+  siteTitle: "Hana Nihongo — Japanese Classroom",
   backToTop: "Back to top",
   nav: { about: "About", features: "Method", path: "Roadmap", contact: "Contact", trial: "Free Trial", courses: "Courses & Pricing" },
   hero: {
@@ -400,7 +400,7 @@ const en: Dict = {
   about: {
     eyebrow: "先生紹介 · ABOUT SENSEI",
     title1: "Nice to meet you,",
-    title2: "I'm Wendy Sensei",
+    title2: "I'm Hana Sensei",
     bio: "Eight years devoted to teaching Japanese, with deep focus on grammar systems and spoken expression. Former in-house translator at a Japanese firm. I believe language learning isn't memorising words — it's opening a door to culture, cinema and literature.",
     credentials: ["JLPT N1 perfect score", "8 years teaching experience", "Certified Japanese-language teacher (Japan national qualification)", "Teaches in Chinese / Japanese / English"],
   },
@@ -471,7 +471,7 @@ const en: Dict = {
     quote: "「千里の道も一歩から」",
     quoteSub: "A journey of a thousand miles begins with a single step.",
   },
-  footer: "Wendy Japanese Studio · Made with ♥ in Fukuoka",
+  footer: "Hana Nihongo · Made with ♥ in Fukuoka",
   langLabel: "Language",
   payments: {
     nav: "Payment",
@@ -581,7 +581,7 @@ const en: Dict = {
     ],
     pricing: {
       eyebrow: "PRICING · 費用",
-      title: "Wendy Sensei's Pricing Guide",
+      title: "Hana Nihongo Pricing Guide",
       intro: "I offer flexible lesson formats so each student can choose what fits their goals.",
       currencyNote: "Prices are listed in USD. Local currency display may vary with exchange rates — USD prices are authoritative.",
       groups: [
@@ -614,7 +614,7 @@ const en: Dict = {
 };
 
 const ja: Dict = {
-  siteTitle: "Wendy先生の日本語教室",
+  siteTitle: "Hana Nihongo 日本語教室",
   backToTop: "トップへ戻る",
   nav: { about: "講師紹介", features: "教え方", path: "学習プラン", contact: "お問い合わせ", trial: "無料体験", courses: "コース紹介＆料金" },
   hero: {
@@ -634,7 +634,7 @@ const ja: Dict = {
   about: {
     eyebrow: "先生紹介 · ABOUT SENSEI",
     title1: "はじめまして,",
-    title2: "Wendy先生です",
+    title2: "花先生です",
     bio: "8年間、日本語教育一筋。文法体系と話し言葉の表現を専門としています。日系企業での翻訳経験もあり、ビジネスから日常まで生きた日本語をお伝えします。言語学習は単語暗記ではなく、文化・映画・文学への扉を開くことだと信じています。",
     credentials: ["JLPT N1 満点取得", "オンライン・対面 8年指導歴", "日本語教育能力検定 国家資格保持", "中国語・日本語・英語の3言語で指導可能"],
   },
@@ -705,7 +705,7 @@ const ja: Dict = {
     quote: "「千里の道も一歩から」",
     quoteSub: "千里の道も一歩から始まる。",
   },
-  footer: "Wendy 日本語スタジオ · Made with ♥ in 福岡",
+  footer: "Hana Nihongo · Made with ♥ in 福岡",
   langLabel: "言語",
   payments: {
     nav: "お支払い",
@@ -815,7 +815,7 @@ const ja: Dict = {
     ],
     pricing: {
       eyebrow: "料金 · PRICING",
-      title: "Wendy先生のレッスン料金ガイド",
+      title: "Hana Nihongo レッスン料金ガイド",
       intro: "目的に合わせて選べる、複数のレッスンプランをご用意しています。",
       currencyNote: "表示通貨は言語によって異なる場合があり、為替により変動することがあります。料金は USD を基準とします。",
       groups: [
@@ -848,7 +848,7 @@ const ja: Dict = {
 };
 
 const fr: Dict = {
-  siteTitle: "Cours de japonais avec Wendy Sensei",
+  siteTitle: "Cours de japonais Hana Nihongo",
   backToTop: "Retour en haut",
   nav: { about: "Le professeur", features: "Méthode", path: "Parcours", contact: "Contact", trial: "Cours d'essai", courses: "Cours & Tarifs" },
   hero: {
@@ -868,7 +868,7 @@ const fr: Dict = {
   about: {
     eyebrow: "先生紹介 · LE PROFESSEUR",
     title1: "Enchantée,",
-    title2: "je suis Wendy Sensei",
+    title2: "je suis Hana Sensei",
     bio: "Huit ans d'enseignement du japonais, avec une attention particulière à la grammaire et à l'expression orale. Ancienne traductrice en entreprise japonaise. Apprendre une langue, ce n'est pas mémoriser des mots — c'est ouvrir une porte sur une culture, un cinéma, une littérature.",
     credentials: ["Score parfait au JLPT N1", "8 ans d'enseignement", "Diplôme d'État japonais d'enseignement du japonais", "Enseigne en chinois / japonais / anglais"],
   },
@@ -939,7 +939,7 @@ const fr: Dict = {
     quote: "「千里の道も一歩から」",
     quoteSub: "Un voyage de mille lieues commence par un pas.",
   },
-  footer: "Wendy Studio de japonais · Made with ♥ à Fukuoka",
+  footer: "Hana Nihongo · Made with ♥ à Fukuoka",
   langLabel: "Langue",
   payments: {
     nav: "Paiement",
@@ -1049,7 +1049,7 @@ const fr: Dict = {
     ],
     pricing: {
       eyebrow: "TARIFS · PRICING",
-      title: "Guide des tarifs des cours de Wendy",
+      title: "Guide des tarifs des cours Hana Nihongo",
       intro: "Plusieurs formats de cours sont proposés afin que chaque élève trouve la formule adaptée à ses objectifs.",
       currencyNote: "Les prix peuvent s'afficher dans différentes devises selon la langue et varier selon le taux de change. Les prix de référence sont en USD.",
       groups: [

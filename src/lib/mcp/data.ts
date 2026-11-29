@@ -1,4 +1,4 @@
-// Static, publicly-published information about Wendy Sensei's Japanese classroom.
+// Static, publicly-published information about Hana Nihongo's Japanese classroom.
 // Kept here (rather than imported from the React i18n module) so the MCP function
 // bundle stays free of UI dependencies.
 
@@ -125,5 +125,5 @@ export const CONTACT = {
   line: "https://line.me/ti/p/QQ17Cz-yW_",
   wechat: "QR code on the site contact section",
   whatsapp: "QR code on the site contact section",
-  teacher: "Wendy — based in Fukuoka, Japan. Teaches in Chinese, Japanese and English.",
+  teacher: "Hana — based in Fukuoka, Japan. Teaches in Chinese, Japanese and English.",
 };

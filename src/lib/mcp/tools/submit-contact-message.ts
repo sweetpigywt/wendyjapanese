@@ -17,7 +17,7 @@ export default defineTool({
   name: "submit_contact_message",
   title: "Send a message to the teacher",
   description:
-    "Send an enquiry to Wendy Sensei. Stores the message so the teacher can follow up by email.",
+    "Send an enquiry to Hana Sensei. Stores the message so the teacher can follow up by email.",
   inputSchema: {
     name: z.string().describe("Name of the person sending the enquiry."),
     email: z.string().describe("Email address to reply to."),
@@ -34,6 +34,6 @@ export default defineTool({
     if (error) {
       return { content: [{ type: "text" as const, text: error.message }], isError: true };
     }
-    return { content: [{ type: "text" as const, text: "Message sent to Wendy Sensei." }] };
+    return { content: [{ type: "text" as const, text: "Message sent to Hana Sensei." }] };
   },
 });

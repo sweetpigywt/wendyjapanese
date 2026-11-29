@@ -123,14 +123,14 @@ var CONTACT = {
   line: "https://line.me/ti/p/QQ17Cz-yW_",
   wechat: "QR code on the site contact section",
   whatsapp: "QR code on the site contact section",
-  teacher: "Wendy \u2014 based in Fukuoka, Japan. Teaches in Chinese, Japanese and English."
+  teacher: "Hana \u2014 based in Fukuoka, Japan. Teaches in Chinese, Japanese and English."
 };
 
 // src/lib/mcp/tools/list-courses.ts
 var list_courses_default = defineTool({
   name: "list_courses",
   title: "List courses",
-  description: "List Wendy Sensei's Japanese course catalog, including course structure and lesson highlights.",
+  description: "List Hana Nihongo's Japanese course catalog, including course structure and lesson highlights.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({
@@ -144,7 +144,7 @@ import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.26.2";
 var get_pricing_default = defineTool2({
   name: "get_pricing",
   title: "Get pricing",
-  description: "Get lesson pricing for Wendy Sensei's Japanese classroom (trial, private lessons, small group, packages).",
+  description: "Get lesson pricing for Hana Nihongo's Japanese classroom (trial, private lessons, small group, packages).",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({
@@ -215,7 +215,7 @@ function supabaseForUser(ctx) {
 var submit_contact_message_default = defineTool6({
   name: "submit_contact_message",
   title: "Send a message to the teacher",
-  description: "Send an enquiry to Wendy Sensei. Stores the message so the teacher can follow up by email.",
+  description: "Send an enquiry to Hana Sensei. Stores the message so the teacher can follow up by email.",
   inputSchema: {
     name: z.string().describe("Name of the person sending the enquiry."),
     email: z.string().describe("Email address to reply to."),
@@ -230,7 +230,7 @@ var submit_contact_message_default = defineTool6({
     if (error) {
       return { content: [{ type: "text", text: error.message }], isError: true };
     }
-    return { content: [{ type: "text", text: "Message sent to Wendy Sensei." }] };
+    return { content: [{ type: "text", text: "Message sent to Hana Sensei." }] };
   }
 });
 
@@ -240,7 +240,7 @@ var mcp_default = defineMcp({
   name: "sakura-path",
   title: "Sakura Path",
   version: "0.1.0",
-  instructions: "Tools for Wendy Sensei's Japanese classroom. Use `list_courses` and `get_pricing` for the course catalog and fees, `get_booking_info` for trial-lesson forms and weekly availability, `get_payment_methods` for how to pay, `get_contact_info` for contact channels, and `submit_contact_message` to send the teacher an enquiry.",
+  instructions: "Tools for Hana Nihongo's Japanese classroom. Use `list_courses` and `get_pricing` for the course catalog and fees, `get_booking_info` for trial-lesson forms and weekly availability, `get_payment_methods` for how to pay, `get_contact_info` for contact channels, and `submit_contact_message` to send the teacher an enquiry.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated"

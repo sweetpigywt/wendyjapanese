@@ -9,7 +9,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 import { useI18n } from "@/i18n/i18n";
 import { CalendarClock } from "lucide-react";
-import wendyLogo from "@/assets/wendy-logo.png";
+import hanaLogo from "@/assets/hana-logo.svg";
 import wechatQr from "@/assets/wechat-qr.jpg";
 import paypalQr from "@/assets/paypal-qr.png";
 import alipayQr from "@/assets/alipay-qr.png";
@@ -88,8 +88,8 @@ const Payments = () => {
 
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <Link to="/" className="flex items-center gap-2">
-          <img src={wendyLogo} alt="Wendy logo" width={36} height={36} className="h-9 w-9 rounded-md object-contain" />
-          <span className="font-serif text-lg font-bold tracking-wider">Wendy</span>
+          <img src={hanaLogo} alt="Hana Nihongo logo" width={36} height={36} className="h-9 w-9 rounded-md object-contain" />
+          <span className="font-serif text-lg font-bold tracking-wider">Hana Nihongo</span>
         </Link>
         <div className="flex items-center gap-3">
           <LanguageSwitcher variant="header" />

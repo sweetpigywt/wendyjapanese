@@ -5,7 +5,7 @@ export default defineTool({
   name: "get_pricing",
   title: "Get pricing",
   description:
-    "Get lesson pricing for Wendy Sensei's Japanese classroom (trial, private lessons, small group, packages).",
+    "Get lesson pricing for Hana Nihongo's Japanese classroom (trial, private lessons, small group, packages).",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({

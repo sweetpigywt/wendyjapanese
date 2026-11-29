@@ -5,7 +5,7 @@ export default defineTool({
   name: "list_courses",
   title: "List courses",
   description:
-    "List Wendy Sensei's Japanese course catalog, including course structure and lesson highlights.",
+    "List Hana Nihongo's Japanese course catalog, including course structure and lesson highlights.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({

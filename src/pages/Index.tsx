@@ -31,7 +31,7 @@ import { supabase } from "@/integrations/supabase/client";
 import sensei from "@/assets/sensei.jpg";
 import wechatQr from "@/assets/wechat-qr.jpg";
 import whatsappQr from "@/assets/whatsapp-qr.jpg";
-import wendyLogo from "@/assets/wendy-logo.png";
+import hanaLogo from "@/assets/hana-logo.svg";
 
 const credentialIcons = [Award, GraduationCap, Globe2, Star];
 const featureIcons = [BookOpen, Mic, Sparkles];
@@ -81,8 +81,8 @@ const Index = () => {
       {/* Nav */}
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <a href="#" className="flex items-center gap-2">
-          <img src={wendyLogo} alt="Wendy logo" width={36} height={36} className="h-9 w-9 rounded-md object-contain" />
-          <span className="font-serif text-lg font-bold tracking-wider">Wendy</span>
+          <img src={hanaLogo} alt="Hana Nihongo logo" width={36} height={36} className="h-9 w-9 rounded-md object-contain" />
+          <span className="font-serif text-lg font-bold tracking-wider">Hana Nihongo</span>
         </a>
         <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
           <a href="#about" className="transition-colors hover:text-sakura">{t.nav.about}</a>
@@ -171,7 +171,7 @@ const Index = () => {
                   allowFullScreen
                   className="absolute inset-0 h-full w-full border-0"
                 />
-                <img src={wendyLogo} alt="Wendy logo" loading="lazy" width={48} height={48} className="pointer-events-none absolute right-4 top-4 h-12 w-12 rotate-3 rounded object-contain shadow-soft" />
+                <img src={hanaLogo} alt="Hana Nihongo logo" loading="lazy" width={48} height={48} className="pointer-events-none absolute right-4 top-4 h-12 w-12 rotate-3 rounded object-contain shadow-soft" />
               </div>
               <p className="mt-3 text-center text-xs tracking-widest text-muted-foreground">{t.hero.videoTitle} · {t.hero.videoSub}</p>
             </div>
@@ -187,7 +187,7 @@ const Index = () => {
               <div className="absolute -left-3 -top-3 h-full w-full rounded-2xl border-2 border-sakura/40" />
               <img
                 src={sensei}
-                alt="Wendy Sensei"
+                alt="Hana Nihongo"
                 width={320}
                 height={320}
                 loading="lazy"

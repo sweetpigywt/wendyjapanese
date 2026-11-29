@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect x="259" y="259" width="507" height="506" rx="110" fill="#F46664"/>
+  <g transform="translate(512 392)" fill="#FFFFFF">
+    <path d="M-8,-54 C6,-50 14,-34 11,-14 L3,-20 L0,-10 L-3,-20 L-11,-14 C-14,-34 -6,-50 -8,-54 Z" transform="rotate(0)"/>
+    <path d="M-8,-54 C6,-50 14,-34 11,-14 L3,-20 L0,-10 L-3,-20 L-11,-14 C-14,-34 -6,-50 -8,-54 Z" transform="rotate(72)"/>
+    <path d="M-8,-54 C6,-50 14,-34 11,-14 L3,-20 L0,-10 L-3,-20 L-11,-14 C-14,-34 -6,-50 -8,-54 Z" transform="rotate(144)"/>
+    <path d="M-8,-54 C6,-50 14,-34 11,-14 L3,-20 L0,-10 L-3,-20 L-11,-14 C-14,-34 -6,-50 -8,-54 Z" transform="rotate(216)"/>
+    <path d="M-8,-54 C6,-50 14,-34 11,-14 L3,-20 L0,-10 L-3,-20 L-11,-14 C-14,-34 -6,-50 -8,-54 Z" transform="rotate(288)"/>
+    <circle r="5" cy="-12"/>
+  </g>
+  <text x="512" y="712" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'Noto Serif JP', serif" font-size="330" fill="#FFFFFF">H</text>
+</svg>

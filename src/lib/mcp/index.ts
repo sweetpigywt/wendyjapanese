@@ -13,7 +13,7 @@ export default defineMcp({
   title: "Sakura Path",
   version: "0.1.0",
   instructions:
-    "Tools for Wendy Sensei's Japanese classroom. Use `list_courses` and `get_pricing` for the course catalog and fees, `get_booking_info` for trial-lesson forms and weekly availability, `get_payment_methods` for how to pay, `get_contact_info` for contact channels, and `submit_contact_message` to send the teacher an enquiry.",
+    "Tools for Hana Nihongo's Japanese classroom. Use `list_courses` and `get_pricing` for the course catalog and fees, `get_booking_info` for trial-lesson forms and weekly availability, `get_payment_methods` for how to pay, `get_contact_info` for contact channels, and `submit_contact_message` to send the teacher an enquiry.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
