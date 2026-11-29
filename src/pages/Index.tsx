@@ -7,27 +7,29 @@ import {
   Mail,
   MessageCircle,
   ArrowRight,
+  ArrowUpRight,
   GraduationCap,
   Globe2,
   Star,
-  Send,
   MessageSquare,
   Phone,
+  Instagram,
+  Menu,
+  Wallet,
+  CalendarCheck,
+  LayoutGrid,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
-import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
-import { Petals } from "@/components/Petals";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Ticker } from "@/components/Ticker";
+import { CountUp } from "@/components/CountUp";
+import { SocialLinks, TikTokIcon, IG_URL, TIKTOK_URL, IG_HANDLE, TIKTOK_HANDLE } from "@/components/SocialLinks";
 
 import { useI18n } from "@/i18n/i18n";
-import { supabase } from "@/integrations/supabase/client";
 import sensei from "@/assets/sensei.jpg";
 import wechatQr from "@/assets/wechat-qr.jpg";
 import whatsappQr from "@/assets/whatsapp-qr.jpg";
@@ -35,181 +37,241 @@ import hanaLogo from "@/assets/hana-logo.svg";
 
 const credentialIcons = [Award, GraduationCap, Globe2, Star];
 const featureIcons = [BookOpen, Mic, Sparkles];
+const featureBars = ["bg-pop-pink", "bg-pop-blue", "bg-pop-yellow"];
+const chipColors = ["bg-pop-pink text-white", "bg-pop-blue text-ink", "bg-pop-yellow text-ink"];
+
+const Eyebrow = ({ children, color = "bg-pop-blue" }: { children: React.ReactNode; color?: string }) => (
+  <span
+    className={`inline-block -rotate-1 border-[2.5px] border-ink ${color} px-3.5 py-1.5 font-display text-xs font-bold tracking-[0.25em] text-ink shadow-pop-sm`}
+  >
+    {children}
+  </span>
+);
+
+const Bubble = ({
+  text,
+  className = "",
+  delay = "0.3s",
+  bg = "bg-white",
+}: {
+  text: string;
+  className?: string;
+  delay?: string;
+  bg?: string;
+}) => (
+  <div className={`pointer-events-none absolute z-20 animate-pop-in opacity-0 ${className}`} style={{ animationDelay: delay }}>
+    <div className={`relative rounded-2xl border-[3px] border-ink ${bg} px-4 py-2 font-display text-base font-extrabold text-ink shadow-pop-sm md:text-lg`}>
+      {text}
+      <span className={`absolute -bottom-[10px] left-7 h-4 w-4 rotate-45 border-b-[3px] border-r-[3px] border-ink ${bg}`} />
+    </div>
+  </div>
+);
 
 const Index = () => {
-  const { t, lang } = useI18n();
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-
-  const [submitting, setSubmitting] = useState(false);
+  const { t } = useI18n();
   const [qrOpen, setQrOpen] = useState<null | "wechat" | "whatsapp">(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name || !form.email) {
-      toast.error(t.contact.errorRequired);
-      return;
-    }
-    setSubmitting(true);
-    try {
-      const { error } = await supabase.from("contact_submissions").insert({
-        name: form.name.trim().slice(0, 100),
-        email: form.email.trim().slice(0, 255),
-        message: form.message.trim().slice(0, 2000),
-      });
-      if (error) throw error;
-      try {
-        await supabase.functions.invoke("send-contact-email", {
-          body: { name: form.name, email: form.email, message: form.message },
-        });
-      } catch {
-        /* email best-effort */
-      }
-      toast.success(t.contact.success);
-      setForm({ name: "", email: "", message: "" });
-    } catch (err) {
-      console.error(err);
-      toast.error(t.contact.errorRequired);
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  const navLinks = (
+    <>
+      <a href="#about" className="transition-colors hover:text-pop-pink">{t.nav.about}</a>
+      <a href="#features" className="transition-colors hover:text-pop-pink">{t.nav.features}</a>
+      <a href="#path" className="transition-colors hover:text-pop-pink">{t.nav.path}</a>
+      <Link to="/courses" className="transition-colors hover:text-pop-pink">{t.nav.courses}</Link>
+      <a href="#contact" className="transition-colors hover:text-pop-pink">{t.nav.contact}</a>
+      <Link to="/booking" className="transition-colors hover:text-pop-pink">{t.booking.nav}</Link>
+      <Link to="/payments" className="transition-colors hover:text-pop-pink">{t.payments.nav}</Link>
+    </>
+  );
 
   return (
     <div className="washi-bg relative min-h-screen text-foreground">
-      <Petals />
-
-      {/* Nav */}
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="#" className="flex items-center gap-2">
-          <img src={hanaLogo} alt="Hana Nihongo logo" width={36} height={36} className="h-9 w-9 rounded-md object-contain" />
-          <span className="font-serif text-lg font-bold tracking-wider">Hana Nihongo</span>
-        </a>
-        <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-          <a href="#about" className="transition-colors hover:text-sakura">{t.nav.about}</a>
-          <a href="#features" className="transition-colors hover:text-sakura">{t.nav.features}</a>
-          <a href="#path" className="transition-colors hover:text-sakura">{t.nav.path}</a>
-          <Link to="/courses" className="transition-colors hover:text-sakura">{t.nav.courses}</Link>
-          <a href="#contact" className="transition-colors hover:text-sakura">{t.nav.contact}</a>
-          <Link to="/booking" className="transition-colors hover:text-sakura">{t.booking.nav}</Link>
-          <Link to="/payments" className="transition-colors hover:text-sakura">{t.payments.nav}</Link>
-        </nav>
-        <div className="flex items-center gap-3">
-          <LanguageSwitcher variant="header" />
-          <Button asChild className="hidden bg-sakura text-primary-foreground hover:bg-sakura/90 md:inline-flex">
-            <Link to="/booking">{t.nav.trial} <ArrowRight className="ml-1 h-4 w-4" /></Link>
-          </Button>
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Menu">
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-72">
-              <nav className="mt-8 flex flex-col gap-4 text-base">
-                <a href="#about" className="transition-colors hover:text-sakura">{t.nav.about}</a>
-                <a href="#features" className="transition-colors hover:text-sakura">{t.nav.features}</a>
-                <a href="#path" className="transition-colors hover:text-sakura">{t.nav.path}</a>
-                <Link to="/courses" className="transition-colors hover:text-sakura">{t.nav.courses}</Link>
-                <a href="#contact" className="transition-colors hover:text-sakura">{t.nav.contact}</a>
-                <Link to="/booking" className="transition-colors hover:text-sakura">{t.booking.nav}</Link>
-                <Link to="/payments" className="transition-colors hover:text-sakura">{t.payments.nav}</Link>
-                <Button asChild className="mt-4 bg-sakura text-primary-foreground hover:bg-sakura/90">
+      {/* Header */}
+      <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-6">
+          <a href="#" className="flex items-center gap-2.5">
+            <img
+              src={hanaLogo}
+              alt="Hana Nihongo logo"
+              width={38}
+              height={38}
+              className="h-[38px] w-[38px] rounded-[10px] border-[2.5px] border-ink bg-pop-yellow object-contain p-0.5 shadow-pop-sm"
+            />
+            <span className="font-display text-lg font-extrabold tracking-wide text-ink">Hana Nihongo</span>
+          </a>
+          <nav className="hidden items-center gap-6 text-sm font-bold text-ink lg:flex">{navLinks}</nav>
+          <div className="flex items-center gap-3">
+            <SocialLinks variant="icons" className="hidden sm:flex" />
+            <LanguageSwitcher variant="header" />
+            <Button
+              asChild
+              className="hidden border-[2.5px] border-ink bg-ink font-display font-bold text-pop-yellow shadow-pop-sm transition-transform hover:-translate-y-0.5 hover:bg-ink md:inline-flex"
+            >
+              <Link to="/booking">{t.nav.trial} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+            </Button>
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menu">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-72 border-l-[3px] border-ink">
+                <nav className="mt-8 flex flex-col gap-4 text-base font-bold text-ink">{navLinks}</nav>
+                <Button asChild className="mt-6 w-full border-[2.5px] border-ink bg-ink font-display font-bold text-pop-yellow shadow-pop-sm">
                   <Link to="/booking">{t.nav.trial} <ArrowRight className="ml-1 h-4 w-4" /></Link>
                 </Button>
-              </nav>
-            </SheetContent>
-          </Sheet>
+                <SocialLinks variant="icons" className="mt-6" />
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="relative z-10 mx-auto max-w-6xl px-6 pb-20 pt-10 md:pt-20">
-        <div className="grid items-center gap-12 md:grid-cols-2">
-          <Reveal>
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 text-xs tracking-widest text-muted-foreground backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-sakura" />
-              {t.hero.welcome}
-            </p>
-            <h1 className="font-serif text-4xl font-black leading-tight text-sumi md:text-6xl">
-              {t.hero.title1}<br />
-              <span className="text-sakura">{t.hero.title2}</span>
-            </h1>
-            <p className="mt-6 max-w-md whitespace-pre-line text-base leading-relaxed text-muted-foreground md:text-lg">
-              {t.hero.subtitle}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button size="lg" className="bg-sakura text-primary-foreground shadow-soft hover:bg-sakura/90" asChild>
-                <Link to="/booking">{t.hero.ctaPrimary}</Link>
-              </Button>
-              <Button size="lg" variant="outline" className="border-sumi/20" asChild>
-                <a href="#path">{t.hero.ctaSecondary}</a>
-              </Button>
-            </div>
-            <div className="mt-10 flex gap-8">
-              <div>
-                <div className="font-serif text-3xl font-bold text-sumi">98<span className="text-sakura">%</span></div>
-                <div className="text-xs tracking-wider text-muted-foreground">{t.hero.stat2Label}</div>
+      <section className="relative overflow-hidden border-b-[3px] border-ink bg-pop-yellow">
+        <div className="halftone pointer-events-none absolute inset-0" />
+        <div className="text-outline pointer-events-none absolute -right-6 top-6 hidden select-none font-display text-[11rem] font-extrabold leading-none opacity-40 xl:block">
+          日本語
+        </div>
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-12 md:px-6 md:pb-24 md:pt-16">
+          <div className="grid items-center gap-14 md:grid-cols-2">
+            <Reveal>
+              <p className="mb-6 inline-flex -rotate-1 items-center gap-2 rounded-full border-[2.5px] border-ink bg-white px-4 py-1.5 font-display text-xs font-bold tracking-[0.2em] text-ink shadow-pop-sm">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-pop-pink" />
+                {t.hero.welcome}
+              </p>
+              <h1 className="font-display text-[2.6rem] font-extrabold leading-[1.08] text-ink md:text-6xl">
+                {t.hero.title1}
+                <br />
+                <span className="mt-3 inline-block -rotate-1 border-[3px] border-ink bg-ink px-3 py-1 text-pop-yellow shadow-pop">
+                  {t.hero.title2}
+                </span>
+              </h1>
+              <p className="mt-7 max-w-md whitespace-pre-line text-base font-medium leading-relaxed text-ink/70 md:text-lg">
+                {t.hero.subtitle}
+              </p>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Button
+                  size="lg"
+                  asChild
+                  className="border-[3px] border-ink bg-pop-pink font-display text-base font-extrabold text-white shadow-pop transition-transform hover:-translate-y-0.5 hover:bg-pop-pink"
+                >
+                  <Link to="/booking">{t.hero.ctaPrimary}</Link>
+                </Button>
+                <Button
+                  size="lg"
+                  asChild
+                  className="border-[3px] border-ink bg-white font-display text-base font-extrabold text-ink shadow-pop transition-transform hover:-translate-y-0.5 hover:bg-white"
+                >
+                  <a href="#path">{t.hero.ctaSecondary}</a>
+                </Button>
               </div>
-              <div className="border-l border-border pl-8">
-                <div className="font-serif text-3xl font-bold text-sumi">{t.hero.stat1Value}</div>
-                <div className="text-xs tracking-wider text-muted-foreground">{t.hero.stat1Label}</div>
-              </div>
-            </div>
-          </Reveal>
 
-          <Reveal delay={200}>
-            <div className="relative">
-              <div className="vertical-jp absolute -left-10 top-4 hidden text-xs tracking-[0.3em] text-muted-foreground md:block">
-                {t.hero.sideText}
+              {/* Portal quick entries */}
+              <div className="mt-8 flex flex-wrap gap-2.5">
+                <Link to="/courses" className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5">
+                  <LayoutGrid className="h-3.5 w-3.5" /> {t.courses.nav}
+                </Link>
+                <Link to="/booking" className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5">
+                  <CalendarCheck className="h-3.5 w-3.5" /> {t.booking.nav}
+                </Link>
+                <Link to="/payments" className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5">
+                  <Wallet className="h-3.5 w-3.5" /> {t.payments.nav}
+                </Link>
               </div>
-              <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-warm shadow-soft">
-                <iframe
-                  src="https://www.youtube.com/embed/gRXVPGAqbFg?rel=0&modestbranding=1"
-                  title={t.hero.videoTitle}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="absolute inset-0 h-full w-full border-0"
-                />
-                <img src={hanaLogo} alt="Hana Nihongo logo" loading="lazy" width={48} height={48} className="pointer-events-none absolute right-4 top-4 h-12 w-12 rotate-3 rounded object-contain shadow-soft" />
+
+              {/* Stats */}
+              <div className="mt-10 flex flex-wrap gap-4">
+                <div className="rounded-2xl border-[3px] border-ink bg-white px-5 py-3 shadow-pop-sm">
+                  <div className="font-display text-3xl font-extrabold text-ink">
+                    <CountUp end={98} suffix="%" />
+                  </div>
+                  <div className="text-xs font-bold tracking-wider text-ink/60">{t.hero.stat2Label}</div>
+                </div>
+                <div className="rounded-2xl border-[3px] border-ink bg-white px-5 py-3 shadow-pop-sm">
+                  <div className="font-display text-3xl font-extrabold text-ink">{t.subjects.seniorityValue}</div>
+                  <div className="text-xs font-bold tracking-wider text-ink/60">{t.subjects.seniority}</div>
+                </div>
+                <div className="rounded-2xl border-[3px] border-ink bg-white px-5 py-3 shadow-pop-sm">
+                  <div className="font-display text-3xl font-extrabold text-ink">{t.hero.stat1Value}</div>
+                  <div className="text-xs font-bold tracking-wider text-ink/60">{t.hero.stat1Label}</div>
+                </div>
               </div>
-              <p className="mt-3 text-center text-xs tracking-widest text-muted-foreground">{t.hero.videoTitle} · {t.hero.videoSub}</p>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            <Reveal delay={200}>
+              <div className="relative mx-auto max-w-md md:max-w-none">
+                <Bubble text={t.hero.bubbles[0]} className="-left-2 top-4 -rotate-6 md:-left-8" delay="0.35s" />
+                <Bubble text={t.hero.bubbles[1]} className="-right-1 top-[38%] rotate-3 md:-right-5" delay="0.6s" bg="bg-pop-yellow" />
+                <Bubble text={t.hero.bubbles[2]} className="bottom-16 left-4 rotate-2 md:left-10" delay="0.85s" bg="bg-pop-blue" />
+                <div className="relative rotate-1 rounded-[1.4rem] border-4 border-ink bg-white p-2 shadow-pop-lg transition-transform duration-300 hover:rotate-0">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink">
+                    <iframe
+                      src="https://www.youtube.com/embed/gRXVPGAqbFg?rel=0&modestbranding=1"
+                      title={t.hero.videoTitle}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      className="absolute inset-0 h-full w-full border-0"
+                    />
+                  </div>
+                  <img
+                    src={hanaLogo}
+                    alt="Hana Nihongo logo"
+                    loading="lazy"
+                    width={48}
+                    height={48}
+                    className="absolute right-4 top-4 h-12 w-12 rotate-6 rounded-[10px] border-2 border-ink bg-white object-contain p-0.5"
+                  />
+                </div>
+                <p className="mt-4 text-center font-display text-xs font-bold tracking-[0.2em] text-ink/70">
+                  {t.hero.videoTitle} · {t.hero.videoSub}
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
+      <Ticker />
+
       {/* About */}
-      <section id="about" className="relative z-10 border-t border-border/60 bg-card/40 py-24 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 md:grid-cols-[auto_1fr]">
+      <section id="about" className="relative z-10 py-20 md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 md:grid-cols-[auto_1fr] md:px-6">
           <Reveal>
-            <div className="relative">
-              <div className="absolute -left-3 -top-3 h-full w-full rounded-2xl border-2 border-sakura/40" />
+            <div className="relative mx-auto w-fit">
+              <div className="absolute -right-4 -top-4 z-10 rotate-6 animate-float-y rounded-full border-[3px] border-ink bg-pop-pink px-3.5 py-1.5 font-display text-xs font-extrabold text-white shadow-pop-sm">
+                N1 満点！
+              </div>
               <img
                 src={sensei}
                 alt="Hana Nihongo"
                 width={320}
                 height={320}
                 loading="lazy"
-                className="relative h-72 w-72 rounded-2xl object-cover shadow-card md:h-80 md:w-80"
+                className="relative h-72 w-72 -rotate-1 rounded-[1.4rem] border-4 border-ink object-cover shadow-pop-pink md:h-80 md:w-80"
               />
             </div>
           </Reveal>
           <Reveal delay={150}>
-            <p className="mb-3 text-xs tracking-[0.3em] text-sakura">{t.about.eyebrow}</p>
-            <h2 className="font-serif text-3xl font-bold text-sumi md:text-4xl">
-              {t.about.title1}<br />{t.about.title2}
+            <Eyebrow color="bg-pop-yellow">{t.about.eyebrow}</Eyebrow>
+            <h2 className="mt-5 font-display text-3xl font-extrabold leading-snug text-ink md:text-[2.6rem] md:leading-tight">
+              {t.about.title1}
+              <br />
+              {t.about.title2}
             </h2>
-            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">{t.about.bio}</p>
+            <p className="mt-5 max-w-xl font-medium leading-relaxed text-ink/70">{t.about.bio}</p>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {t.about.credentials.map((label, i) => {
                 const Icon = credentialIcons[i];
                 return (
-                  <div key={label} className="flex items-center gap-3 rounded-xl border border-border bg-background/60 p-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-sakura">
-                      <Icon className="h-5 w-5" strokeWidth={1.8} />
+                  <div
+                    key={label}
+                    className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-white p-4 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1"
+                  >
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-yellow text-ink">
+                      <Icon className="h-5 w-5" strokeWidth={2.2} />
                     </div>
-                    <span className="text-sm font-medium text-sumi">{label}</span>
+                    <span className="text-sm font-bold text-ink">{label}</span>
                   </div>
                 );
               })}
@@ -219,31 +281,31 @@ const Index = () => {
       </section>
 
       {/* Features */}
-      <section id="features" className="relative z-10 py-24">
-        <div className="mx-auto max-w-6xl px-6">
+      <section id="features" className="relative z-10 border-t-[3px] border-ink bg-white py-20 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 md:px-6">
           <Reveal>
             <div className="mb-14 text-center">
-              <p className="mb-3 text-xs tracking-[0.3em] text-sakura">{t.features.eyebrow}</p>
-              <h2 className="font-serif text-3xl font-bold text-sumi md:text-4xl">{t.features.title}</h2>
-              <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t.features.subtitle}</p>
+              <Eyebrow>{t.features.eyebrow}</Eyebrow>
+              <h2 className="mt-5 font-display text-3xl font-extrabold text-ink md:text-4xl">{t.features.title}</h2>
+              <p className="mx-auto mt-4 max-w-xl font-medium text-ink/60">{t.features.subtitle}</p>
             </div>
           </Reveal>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-7 md:grid-cols-3">
             {t.features.items.map((f, i) => {
               const Icon = featureIcons[i];
               return (
                 <Reveal key={f.title} delay={i * 120}>
-                  <Card className="group relative h-full overflow-hidden border-border bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-soft">
-                    <div className="absolute right-4 top-4 font-serif text-6xl font-black text-accent">
+                  <Card className="group relative h-full overflow-hidden rounded-[1.4rem] border-[3px] border-ink bg-white p-8 pt-10 shadow-pop transition-all duration-300 hover:-translate-y-1.5 hover:shadow-pop-lg">
+                    <div className={`absolute left-0 top-0 h-3.5 w-full ${featureBars[i]}`} />
+                    <div className="absolute -right-1 top-5 select-none font-display text-7xl font-extrabold text-ink/10">
                       {f.jp}
                     </div>
                     <div className="relative">
-                      <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-sakura/10 text-sakura">
-                        <Icon className="h-6 w-6" strokeWidth={1.8} />
+                      <div className={`mb-6 flex h-12 w-12 items-center justify-center rounded-2xl border-[2.5px] border-ink text-ink ${featureBars[i]} transition-transform duration-300 group-hover:rotate-6`}>
+                        <Icon className="h-6 w-6" strokeWidth={2.2} />
                       </div>
-                      <h3 className="font-serif text-xl font-bold text-sumi">{f.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
-                      <div className="mt-6 h-px w-12 bg-sakura" />
+                      <h3 className="font-display text-xl font-extrabold text-ink">{f.title}</h3>
+                      <p className="mt-3 text-sm font-medium leading-relaxed text-ink/65">{f.desc}</p>
                     </div>
                   </Card>
                 </Reveal>
@@ -254,57 +316,65 @@ const Index = () => {
       </section>
 
       {/* Subjects taught */}
-      <section id="subjects" className="relative z-10 border-t border-border/60 bg-card/40 py-24 backdrop-blur-sm">
-        <div className="mx-auto max-w-6xl px-6">
+      <section id="subjects" className="relative z-10 overflow-hidden border-t-[3px] border-ink bg-ink py-20 md:py-24">
+        <div className="halftone-light pointer-events-none absolute inset-0 opacity-40" />
+        <div className="relative mx-auto max-w-6xl px-4 md:px-6">
           <Reveal>
             <div className="mb-12 text-center">
-              <p className="mb-3 text-xs tracking-[0.3em] text-sakura">{t.subjects.eyebrow}</p>
-              <h2 className="font-serif text-3xl font-bold text-sumi md:text-4xl">{t.subjects.title}</h2>
-              <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t.subjects.subtitle}</p>
+              <Eyebrow color="bg-pop-yellow">{t.subjects.eyebrow}</Eyebrow>
+              <h2 className="mt-5 font-display text-3xl font-extrabold text-white md:text-4xl">{t.subjects.title}</h2>
+              <p className="mx-auto mt-4 max-w-xl font-medium text-white/60">{t.subjects.subtitle}</p>
             </div>
           </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-[1fr_2fr]">
+          <div className="grid gap-7 md:grid-cols-[1fr_2fr]">
             <Reveal>
-              <Card className="h-full border-border bg-background p-6 shadow-card">
-                <div className="mb-6">
-                  <div className="text-xs tracking-wider text-muted-foreground">{t.subjects.seniority}</div>
-                  <div className="mt-1 font-serif text-3xl font-bold text-sumi">{t.subjects.seniorityValue}</div>
+              <Card className="h-full rounded-[1.4rem] border-[3px] border-ink bg-pop-yellow p-7 shadow-pop-yellow">
+                <div className="mb-7">
+                  <div className="text-xs font-bold tracking-wider text-ink/60">{t.subjects.seniority}</div>
+                  <div className="mt-1 font-display text-4xl font-extrabold text-ink">{t.subjects.seniorityValue}</div>
                 </div>
-                <div className="mb-6">
-                  <div className="mb-2 text-xs tracking-wider text-muted-foreground">{t.subjects.levelsLabel}</div>
+                <div className="mb-7">
+                  <div className="mb-2.5 text-xs font-bold tracking-wider text-ink/60">{t.subjects.levelsLabel}</div>
                   <div className="flex flex-wrap gap-2">
                     {t.subjects.levels.map((l) => (
-                      <span key={l} className="rounded-full border border-sakura/30 bg-sakura/5 px-3 py-1 text-xs text-sumi">{l}</span>
+                      <span key={l} className="rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold text-ink">{l}</span>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <div className="mb-2 text-xs tracking-wider text-muted-foreground">{t.subjects.agesLabel}</div>
+                  <div className="mb-2.5 text-xs font-bold tracking-wider text-ink/60">{t.subjects.agesLabel}</div>
                   <div className="flex flex-wrap gap-2">
                     {t.subjects.ages.map((a) => (
-                      <span key={a} className="rounded-full border border-border bg-accent px-3 py-1 text-xs text-sumi">{a}</span>
+                      <span key={a} className="rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold text-ink">{a}</span>
                     ))}
                   </div>
                 </div>
+                <Link
+                  to="/courses"
+                  className="mt-8 inline-flex items-center gap-1.5 rounded-full border-[2.5px] border-ink bg-ink px-4 py-2 font-display text-sm font-bold text-pop-yellow transition-transform hover:-translate-y-0.5"
+                >
+                  {t.courses.nav} <ArrowRight className="h-4 w-4" />
+                </Link>
               </Card>
             </Reveal>
 
             <Reveal delay={150}>
-              <div>
-                <div className="mb-4 text-xs tracking-wider text-muted-foreground">{t.subjects.coursesLabel}</div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {t.subjects.courses.map((c, i) => (
-                    <Card key={c.name} className={`group relative overflow-hidden border-border bg-background p-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-soft ${i === t.subjects.courses.length - 1 ? "sm:col-span-2" : ""}`}>
-                      <div className="mb-3 flex items-center gap-3">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-sakura/10 font-serif text-sm font-bold text-sakura">{String(i + 1).padStart(2, "0")}</span>
-                        <h3 className="font-serif text-lg font-bold text-sumi">{c.name}</h3>
-                      </div>
-                      <p className="text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
-                      <div className="mt-4 h-px w-12 bg-sakura" />
-                    </Card>
-                  ))}
-                </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {t.subjects.courses.map((c, i) => (
+                  <Card
+                    key={c.name}
+                    className={`group relative overflow-hidden rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop transition-all duration-300 hover:-translate-y-1.5 ${i === t.subjects.courses.length - 1 ? "sm:col-span-2" : ""}`}
+                  >
+                    <div className="mb-3.5 flex items-center gap-3">
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-ink font-display text-sm font-extrabold ${chipColors[i % chipColors.length]}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-display text-lg font-extrabold text-ink">{c.name}</h3>
+                    </div>
+                    <p className="text-sm font-medium leading-relaxed text-ink/65">{c.desc}</p>
+                  </Card>
+                ))}
               </div>
             </Reveal>
           </div>
@@ -312,21 +382,19 @@ const Index = () => {
       </section>
 
       {/* Trilingual Intro Video */}
-      <section id="intro" className="relative z-10 border-t border-border/60 py-24">
-        <div className="mx-auto max-w-4xl px-6">
+      <section id="intro" className="relative z-10 border-t-[3px] border-ink py-20 md:py-24">
+        <div className="mx-auto max-w-4xl px-4 md:px-6">
           <Reveal>
             <div className="mb-12 text-center">
-              <p className="mb-3 text-xs tracking-[0.3em] text-sakura">{t.intro.eyebrow}</p>
-              <h2 className="font-serif text-3xl font-bold text-sumi md:text-4xl">{t.intro.title}</h2>
-              <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t.intro.subtitle}</p>
+              <Eyebrow color="bg-pop-pink">{t.intro.eyebrow}</Eyebrow>
+              <h2 className="mt-5 font-display text-3xl font-extrabold text-ink md:text-4xl">{t.intro.title}</h2>
+              <p className="mx-auto mt-4 max-w-xl font-medium text-ink/60">{t.intro.subtitle}</p>
             </div>
           </Reveal>
 
           <Reveal delay={120}>
-            <Card className="group relative overflow-hidden border-border bg-background p-3 shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-soft sm:p-4">
-              <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-sakura/10 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-matcha/10 blur-3xl" />
-              <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-sumi/90">
+            <div className="relative rotate-[0.5deg] rounded-[1.4rem] border-4 border-ink bg-white p-2.5 shadow-pop-blue transition-transform duration-300 hover:rotate-0">
+              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-ink">
                 <iframe
                   className="h-full w-full"
                   src="https://www.youtube.com/embed/qWhjhzzd2t8"
@@ -336,44 +404,42 @@ const Index = () => {
                   allowFullScreen
                 />
               </div>
-            </Card>
+            </div>
           </Reveal>
         </div>
       </section>
 
       {/* Learning Path */}
-      <section id="path" className="relative z-10 border-t border-border/60 bg-card/40 py-24 backdrop-blur-sm">
-        <div className="mx-auto max-w-4xl px-6">
+      <section id="path" className="relative z-10 border-t-[3px] border-ink bg-white py-20 md:py-24">
+        <div className="mx-auto max-w-4xl px-4 md:px-6">
           <Reveal>
             <div className="mb-16 text-center">
-              <p className="mb-3 text-xs tracking-[0.3em] text-sakura">{t.path.eyebrow}</p>
-              <h2 className="font-serif text-3xl font-bold text-sumi md:text-4xl">{t.path.title}</h2>
+              <Eyebrow color="bg-pop-yellow">{t.path.eyebrow}</Eyebrow>
+              <h2 className="mt-5 font-display text-3xl font-extrabold text-ink md:text-4xl">{t.path.title}</h2>
             </div>
           </Reveal>
 
           <div className="relative">
-            <div className="absolute left-4 top-2 h-full w-px bg-gradient-to-b from-sakura via-sakura/40 to-transparent md:left-1/2" />
-
-            <div className="space-y-12">
+            <div className="absolute left-5 top-2 h-full w-[3px] rounded bg-ink md:left-1/2 md:-translate-x-1/2" />
+            <div className="space-y-10">
               {t.path.items.map((m, i) => (
-                <Reveal key={m.stage + i} delay={i * 80}>
+                <Reveal key={m.stage + i} delay={i * 60}>
                   <div className={`relative flex items-start gap-6 md:gap-0 ${i % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
-                    <div className="absolute left-4 top-2 z-10 -translate-x-1/2 md:left-1/2">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-sakura bg-background">
-                        <div className="h-2.5 w-2.5 rounded-full bg-sakura" />
+                    <div className="absolute left-5 top-3 z-10 -translate-x-1/2 md:left-1/2">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-ink bg-pop-yellow font-display text-[11px] font-extrabold text-ink shadow-pop-sm">
+                        {m.stage === "入门" || i === 0 ? "GO" : m.stage}
                       </div>
                     </div>
-
-                    <div className={`ml-12 md:ml-0 md:w-[calc(50%-2.5rem)] ${i % 2 === 0 ? "md:pr-10 md:text-right" : "md:pl-10"}`}>
-                      <Card className="border-border bg-background p-6 shadow-card transition-transform hover:-translate-y-0.5">
-                        <div className={`flex items-center gap-3 ${i % 2 === 0 ? "md:justify-end" : ""}`}>
-                          <span className="rounded-md bg-sakura px-2.5 py-1 font-serif text-xs font-bold tracking-wider text-primary-foreground">
+                    <div className={`ml-14 md:ml-0 md:w-[calc(50%-3rem)] ${i % 2 === 0 ? "md:pr-4 md:text-right" : "md:pl-4"}`}>
+                      <Card className="rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop transition-transform duration-300 hover:-translate-y-1">
+                        <div className={`flex items-center gap-3 ${i % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
+                          <span className="rounded-lg border-2 border-ink bg-pop-pink px-2.5 py-1 font-display text-xs font-extrabold tracking-wider text-white">
                             {m.stage}
                           </span>
-                          <span className="text-xs text-muted-foreground">{m.weeks}</span>
+                          <span className="text-xs font-bold text-ink/50">{m.weeks}</span>
                         </div>
-                        <h3 className="mt-3 font-serif text-lg font-bold text-sumi">{m.level}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{m.desc}</p>
+                        <h3 className="mt-3 font-display text-lg font-extrabold text-ink">{m.level}</h3>
+                        <p className="mt-2 text-sm font-medium leading-relaxed text-ink/65">{m.desc}</p>
                       </Card>
                     </div>
                   </div>
@@ -384,27 +450,71 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Follow band */}
+      <section id="follow" className="relative z-10 overflow-hidden border-t-[3px] border-ink bg-pop-pink py-16 md:py-20">
+        <div className="halftone-light pointer-events-none absolute inset-0 opacity-50" />
+        <div className="relative mx-auto max-w-4xl px-4 text-center md:px-6">
+          <Reveal>
+            <span className="inline-block rotate-1 border-[2.5px] border-ink bg-white px-3.5 py-1.5 font-display text-xs font-bold tracking-[0.25em] text-ink shadow-pop-sm">
+              {t.social.eyebrow}
+            </span>
+            <h2 className="mt-6 font-display text-3xl font-extrabold leading-snug text-white [text-shadow:3px_3px_0_#121212] md:text-[2.6rem]">
+              {t.social.title}
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl font-bold leading-relaxed text-white/90">{t.social.subtitle}</p>
+            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+              <a
+                href={IG_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-ink px-6 py-4 text-left text-white shadow-[6px_6px_0_rgba(255,255,255,0.9)] transition-transform duration-200 hover:-translate-y-1"
+              >
+                <Instagram className="h-7 w-7 shrink-0" />
+                <span>
+                  <span className="block font-display text-lg font-extrabold leading-tight">{t.social.ig}</span>
+                  <span className="block text-xs font-bold text-white/60">{IG_HANDLE}</span>
+                </span>
+                <ArrowUpRight className="ml-3 h-5 w-5 transition-transform duration-200 group-hover:rotate-45" />
+              </a>
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-ink px-6 py-4 text-left text-white shadow-[6px_6px_0_rgba(255,255,255,0.9)] transition-transform duration-200 hover:-translate-y-1"
+              >
+                <TikTokIcon className="h-6 w-6 shrink-0" />
+                <span>
+                  <span className="block font-display text-lg font-extrabold leading-tight">{t.social.tiktok}</span>
+                  <span className="block text-xs font-bold text-white/60">{TIKTOK_HANDLE}</span>
+                </span>
+                <ArrowUpRight className="ml-3 h-5 w-5 transition-transform duration-200 group-hover:rotate-45" />
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Contact */}
-      <section id="contact" className="relative z-10 py-24">
-        <div className="mx-auto max-w-5xl px-6">
+      <section id="contact" className="relative z-10 border-t-[3px] border-ink py-20 md:py-24">
+        <div className="mx-auto max-w-5xl px-4 md:px-6">
           <Reveal>
             <div className="mb-12 text-center">
-              <p className="mb-3 text-xs tracking-[0.3em] text-sakura">{t.contact.eyebrow}</p>
-              <h2 className="font-serif text-3xl font-bold text-sumi md:text-4xl">{t.contact.title}</h2>
-              <p className="mx-auto mt-4 max-w-md text-muted-foreground">{t.contact.subtitle}</p>
+              <Eyebrow>{t.contact.eyebrow}</Eyebrow>
+              <h2 className="mt-5 font-display text-3xl font-extrabold text-ink md:text-4xl">{t.contact.title}</h2>
+              <p className="mx-auto mt-4 max-w-md font-medium text-ink/60">{t.contact.subtitle}</p>
             </div>
           </Reveal>
 
           <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
             <Reveal>
-              <Card className="overflow-hidden border-border bg-card p-0 shadow-card">
-                <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-card px-5 py-3">
-                  <span className="text-xs tracking-wider text-muted-foreground">Google Form</span>
+              <Card className="overflow-hidden rounded-[1.4rem] border-[3px] border-ink bg-white p-0 shadow-pop">
+                <div className="flex items-center justify-between gap-3 border-b-[3px] border-ink bg-pop-yellow px-5 py-3">
+                  <span className="font-display text-xs font-extrabold tracking-wider text-ink">Google Form</span>
                   <a
                     href="https://docs.google.com/forms/d/e/1FAIpQLSe1cm3rOjVylzgVE2fqLwqRonOZRWFD3TlebnnXSM9hGL_H3w/viewform"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs font-medium text-sakura hover:underline"
+                    className="text-xs font-bold text-ink underline decoration-pop-pink decoration-2 underline-offset-2 hover:text-pop-pink"
                   >
                     {t.booking.openForm}
                   </a>
@@ -423,49 +533,81 @@ const Index = () => {
 
             <Reveal delay={150}>
               <div className="flex h-full flex-col gap-4">
-                <a href="mailto:wenty_y@hotmail.com" className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-all hover:border-sakura hover:shadow-card">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-sakura/10 text-sakura group-hover:bg-sakura group-hover:text-primary-foreground">
+                <a
+                  href={IG_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-pink text-white">
+                    <Instagram className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.social.ig}</div>
+                    <div className="font-display font-extrabold text-ink">{IG_HANDLE}</div>
+                  </div>
+                  <ArrowUpRight className="ml-auto h-5 w-5 text-ink/40 transition-transform group-hover:rotate-45" />
+                </a>
+
+                <a
+                  href={TIKTOK_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-ink text-white">
+                    <TikTokIcon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.social.tiktok}</div>
+                    <div className="font-display font-extrabold text-ink">{TIKTOK_HANDLE}</div>
+                  </div>
+                  <ArrowUpRight className="ml-auto h-5 w-5 text-ink/40 transition-transform group-hover:rotate-45" />
+                </a>
+
+                <a href="mailto:wenty_y@hotmail.com" className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-blue text-ink">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-xs tracking-wider text-muted-foreground">{t.contact.emailLabel}</div>
-                    <div className="font-medium text-sumi">wenty_y@hotmail.com</div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.emailLabel}</div>
+                    <div className="font-display font-extrabold text-ink">wenty_y@hotmail.com</div>
                   </div>
                 </a>
 
-                <a href="https://line.me/ti/p/QQ17Cz-yW_" target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-all hover:border-sakura hover:shadow-card">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-sakura/10 text-sakura group-hover:bg-sakura group-hover:text-primary-foreground">
+                <a href="https://line.me/ti/p/QQ17Cz-yW_" target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-yellow text-ink">
                     <MessageSquare className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-xs tracking-wider text-muted-foreground">{t.contact.lineLabel}</div>
-                    <div className="font-medium text-sumi">QQ17Cz-yW_</div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.lineLabel}</div>
+                    <div className="font-display font-extrabold text-ink">QQ17Cz-yW_</div>
                   </div>
                 </a>
 
-                <button type="button" onClick={() => setQrOpen("wechat")} className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 text-left transition-all hover:border-sakura hover:shadow-card">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-sakura/10 text-sakura group-hover:bg-sakura group-hover:text-primary-foreground">
+                <button type="button" onClick={() => setQrOpen("wechat")} className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 text-left shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-pink text-white">
                     <MessageCircle className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-xs tracking-wider text-muted-foreground">{t.contact.wechatLabel}</div>
-                    <div className="font-medium text-sumi">{t.contact.scanQr}</div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.wechatLabel}</div>
+                    <div className="font-display font-extrabold text-ink">{t.contact.scanQr}</div>
                   </div>
                 </button>
 
-                <button type="button" onClick={() => setQrOpen("whatsapp")} className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 text-left transition-all hover:border-sakura hover:shadow-card">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-sakura/10 text-sakura group-hover:bg-sakura group-hover:text-primary-foreground">
+                <button type="button" onClick={() => setQrOpen("whatsapp")} className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 text-left shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-blue text-ink">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-xs tracking-wider text-muted-foreground">{t.contact.whatsappLabel}</div>
-                    <div className="font-medium text-sumi">Wendy FLORITA · {t.contact.scanQr}</div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.whatsappLabel}</div>
+                    <div className="font-display font-extrabold text-ink">Wendy FLORITA · {t.contact.scanQr}</div>
                   </div>
                 </button>
 
-                <Card className="mt-auto bg-gradient-sakura p-6 text-primary-foreground">
-                  <p className="font-serif text-sm leading-relaxed">{t.contact.quote}</p>
-                  <p className="mt-2 text-xs opacity-80">{t.contact.quoteSub}</p>
+                <Card className="mt-auto rounded-[1.4rem] border-[3px] border-ink bg-pop-blue p-6 shadow-pop">
+                  <p className="font-display text-base font-extrabold leading-relaxed text-ink">{t.contact.quote}</p>
+                  <p className="mt-2 text-xs font-bold text-ink/60">{t.contact.quoteSub}</p>
                 </Card>
               </div>
             </Reveal>
@@ -476,27 +618,27 @@ const Index = () => {
       {/* QR modal */}
       {qrOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4"
           onClick={() => setQrOpen(null)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="relative max-w-sm rounded-2xl bg-background p-6 shadow-soft"
+            className="relative max-w-sm rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop-lg"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-4 text-center font-serif text-lg font-bold text-sumi">
+            <div className="mb-4 text-center font-display text-lg font-extrabold text-ink">
               {qrOpen === "wechat" ? t.contact.wechatLabel : t.contact.whatsappLabel}
             </div>
             <img
               src={qrOpen === "wechat" ? wechatQr : whatsappQr}
               alt={qrOpen === "wechat" ? "WeChat QR" : "WhatsApp QR"}
-              className="mx-auto h-72 w-72 rounded-lg object-contain"
+              className="mx-auto h-72 w-72 rounded-xl border-2 border-ink object-contain"
             />
-            <p className="mt-4 text-center text-xs text-muted-foreground">{t.contact.scanQr}</p>
+            <p className="mt-4 text-center text-xs font-bold text-ink/50">{t.contact.scanQr}</p>
             <button
               onClick={() => setQrOpen(null)}
-              className="absolute right-3 top-3 rounded-full p-1 text-muted-foreground hover:text-sumi"
+              className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink bg-pop-yellow font-bold text-ink"
               aria-label="Close"
             >
               ✕
@@ -506,10 +648,21 @@ const Index = () => {
       )}
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-border/60 py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-6 text-center text-xs text-muted-foreground">
+      <footer className="relative z-10 border-t-[3px] border-ink bg-ink py-12 text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 text-center">
+          <a href="#" className="flex items-center gap-2.5">
+            <img
+              src={hanaLogo}
+              alt="Hana Nihongo logo"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-[10px] border-2 border-white/80 bg-pop-yellow object-contain p-0.5"
+            />
+            <span className="font-display text-lg font-extrabold tracking-wide">Hana Nihongo</span>
+          </a>
+          <SocialLinks variant="iconsLight" />
           <LanguageSwitcher variant="footer" />
-          <div>© {new Date().getFullYear()} {t.footer}</div>
+          <div className="text-xs font-medium text-white/60">© {new Date().getFullYear()} {t.footer}</div>
         </div>
       </footer>
     </div>

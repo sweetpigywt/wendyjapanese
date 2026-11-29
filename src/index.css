@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,44 +6,44 @@
 
 @layer base {
   :root {
-    /* Modern Japanese minimalist palette */
-    --background: 33 38% 96%;          /* 浅木色 #F9F5F1 */
-    --foreground: 18 22% 23%;          /* 墨茶色 #554236 */
+    /* Manga Pop palette — bold yellow / ink black / pop pink & blue */
+    --background: 46 100% 97%;         /* 纸白 #FFF9EB */
+    --foreground: 0 0% 10%;            /* 近黑 #1A1A1A */
 
     --card: 0 0% 100%;
-    --card-foreground: 18 22% 23%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 18 22% 23%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 350 56% 52%;            /* 樱花红 #D05A6E */
-    --primary-foreground: 33 38% 98%;
+    --primary: 339 100% 68%;           /* 爆点粉 #FF5D8F */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 30 25% 90%;
-    --secondary-foreground: 18 22% 23%;
+    --secondary: 53 100% 88%;
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 30 20% 92%;
-    --muted-foreground: 18 12% 42%;
+    --muted: 46 60% 92%;
+    --muted-foreground: 0 0% 38%;
 
-    --accent: 350 56% 92%;             /* 浅樱 */
-    --accent-foreground: 350 56% 35%;
+    --accent: 53 100% 82%;             /* 浅黄 */
+    --accent-foreground: 0 0% 10%;
 
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 30 20% 86%;
-    --input: 30 20% 86%;
-    --ring: 350 56% 52%;
+    --border: 40 30% 84%;
+    --input: 40 30% 84%;
+    --ring: 339 100% 68%;
 
-    --sumi: 18 22% 23%;                /* 墨茶 */
-    --sakura: 350 56% 52%;             /* 樱花 */
-    --kinari: 33 38% 96%;              /* 木色 */
-    --washi: 35 30% 88%;               /* 和纸 */
+    --sumi: 0 0% 7%;                   /* 墨黑 #121212 */
+    --sakura: 339 100% 68%;            /* 爆点粉 */
+    --kinari: 46 100% 97%;
+    --washi: 46 60% 92%;
 
-    --gradient-sakura: linear-gradient(135deg, hsl(350 56% 62%), hsl(350 56% 45%));
-    --gradient-warm: linear-gradient(180deg, hsl(33 38% 96%), hsl(30 30% 92%));
-    --shadow-soft: 0 10px 40px -15px hsl(18 22% 23% / 0.15);
-    --shadow-card: 0 4px 24px -8px hsl(18 22% 23% / 0.1);
+    --gradient-sakura: linear-gradient(135deg, hsl(339 100% 68%), hsl(339 100% 58%));
+    --gradient-warm: linear-gradient(180deg, hsl(46 100% 97%), hsl(46 80% 92%));
+    --shadow-soft: 8px 8px 0 hsl(0 0% 7% / 0.9);
+    --shadow-card: 5px 5px 0 hsl(0 0% 7% / 0.9);
 
     --radius: 0.75rem;
 
@@ -89,9 +89,17 @@
     font-family: 'Noto Sans JP', system-ui, sans-serif;
     font-weight: 400;
   }
-  h1, h2, h3, h4 {
+  h1, h2 {
+    font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+  h3, h4 {
     font-family: 'Noto Sans JP', system-ui, sans-serif;
     @apply tracking-tight;
+  }
+  ::selection {
+    background: #FFD800;
+    color: #121212;
   }
 }
 
@@ -104,14 +112,31 @@
     text-orientation: mixed;
   }
 
-  /* 和纸纹理背景 */
+  /* 纸面半调网点（淡） */
   .washi-bg {
     background-color: hsl(var(--background));
-    background-image:
-      radial-gradient(hsl(var(--sumi) / 0.03) 1px, transparent 1px),
-      radial-gradient(hsl(var(--sumi) / 0.02) 1px, transparent 1px);
-    background-size: 24px 24px, 40px 40px;
-    background-position: 0 0, 12px 12px;
+    background-image: radial-gradient(hsl(var(--sumi) / 0.045) 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+  }
+
+  /* 半调网点（浓，压在彩色块上） */
+  .halftone {
+    background-image: radial-gradient(rgba(18, 18, 18, 0.16) 1.6px, transparent 1.7px);
+    background-size: 18px 18px;
+  }
+  .halftone-light {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.32) 1.6px, transparent 1.7px);
+    background-size: 18px 18px;
+  }
+
+  /* 描边空心大字 */
+  .text-outline {
+    -webkit-text-stroke: 2px rgba(18, 18, 18, 0.55);
+    color: transparent;
+  }
+  .text-outline-white {
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.4);
+    color: transparent;
   }
 
   .ink-stamp {

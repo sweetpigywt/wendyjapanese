@@ -3,8 +3,9 @@ import { ArrowLeft, BookOpen, Sparkles } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/Reveal";
-import { Petals } from "@/components/Petals";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Ticker } from "@/components/Ticker";
+import { SocialLinks } from "@/components/SocialLinks";
 
 import { useI18n } from "@/i18n/i18n";
 import hanaLogo from "@/assets/hana-logo.svg";
@@ -14,7 +15,6 @@ const Courses = () => {
 
   return (
     <div className="washi-bg relative min-h-screen text-foreground">
-      <Petals />
 
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <Link to="/" className="flex items-center gap-2">
@@ -23,11 +23,14 @@ const Courses = () => {
         </Link>
         <div className="flex items-center gap-3">
           <LanguageSwitcher variant="header" />
+          <SocialLinks variant="icons" />
           <Button asChild variant="outline" className="border-sumi/20">
             <Link to="/"><ArrowLeft className="mr-1 h-4 w-4" /> {t.courses.back}</Link>
           </Button>
         </div>
       </header>
+
+      <Ticker />
 
       <section className="relative z-10 mx-auto max-w-5xl px-6 pb-20 pt-6 md:pt-12">
         <Reveal>
@@ -137,8 +140,9 @@ const Courses = () => {
         </Reveal>
       </section>
 
-      <footer className="relative z-10 border-t border-border/60 py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-6 text-center text-xs text-muted-foreground">
+      <footer className="relative z-10 border-t-[3px] border-ink bg-ink py-10 text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-6 text-center text-xs text-white/70">
+          <SocialLinks variant="iconsLight" />
           <LanguageSwitcher variant="footer" />
           <div>© {new Date().getFullYear()} {t.footer}</div>
         </div>

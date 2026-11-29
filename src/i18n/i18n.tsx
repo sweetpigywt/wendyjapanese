@@ -19,6 +19,7 @@ type Dict = {
     videoTitle: string;
     videoSub: string;
     sideText: string;
+    bubbles: string[];
   };
   about: {
     eyebrow: string;
@@ -78,6 +79,8 @@ type Dict = {
     quoteSub: string;
   };
   footer: string;
+  ticker: string[];
+  social: { eyebrow: string; title: string; subtitle: string; ig: string; tiktok: string; cta: string };
   langLabel: string;
   payments: {
     nav: string;
@@ -162,6 +165,7 @@ const zh: Dict = {
     videoTitle: "课程介绍视频",
     videoSub: "90 秒了解教学方法",
     sideText: "日本語の世界へ",
+    bubbles: ["すごい！", "やった！", "一緒に頑張ろう！"],
   },
   about: {
     eyebrow: "先生紹介 · 老师介绍",
@@ -238,6 +242,8 @@ const zh: Dict = {
     quoteSub: "千里之行，始于足下。",
   },
   footer: "Hana Nihongo 阿花日语 · Made with ♥ in 福岡",
+  ticker: ["JLPT N5 → N1", "五十音入门", "会话口语", "敬语特训", "商务日语", "发音纠音", "免费试听", "福冈 · 全球线上"],
+  social: {"eyebrow": "关注花老师 · FOLLOW", "title": "在 IG 和 TikTok 上继续学日语", "subtitle": "每天一条短视频：汉字测验、词汇辨析、街头日语。先免费跟着学，喜欢再来上课。", "ig": "Instagram", "tiktok": "TikTok", "cta": "去关注"},
   langLabel: "语言",
   payments: {
     nav: "付款方式",
@@ -396,6 +402,7 @@ const en: Dict = {
     videoTitle: "Course intro video",
     videoSub: "90 seconds about my method",
     sideText: "Into the world of 日本語",
+    bubbles: ["すごい！", "やった！", "一緒に頑張ろう！"],
   },
   about: {
     eyebrow: "先生紹介 · ABOUT SENSEI",
@@ -472,6 +479,8 @@ const en: Dict = {
     quoteSub: "A journey of a thousand miles begins with a single step.",
   },
   footer: "Hana Nihongo · Made with ♥ in Fukuoka",
+  ticker: ["JLPT N5 → N1", "Kana from Zero", "Conversation", "Keigo Training", "Business Japanese", "Pronunciation Coaching", "Free Trial Lesson", "Fukuoka · Online Worldwide"],
+  social: {"eyebrow": "FOLLOW HANA", "title": "Keep learning on Instagram & TikTok", "subtitle": "One short video every day — kanji quizzes, word nuances and street Japanese. Follow for free, learn a little every day.", "ig": "Instagram", "tiktok": "TikTok", "cta": "Follow"},
   langLabel: "Language",
   payments: {
     nav: "Payment",
@@ -630,6 +639,7 @@ const ja: Dict = {
     videoTitle: "コース紹介動画",
     videoSub: "90秒で教え方を紹介",
     sideText: "日本語の世界へ",
+    bubbles: ["すごい！", "やった！", "一緒に頑張ろう！"],
   },
   about: {
     eyebrow: "先生紹介 · ABOUT SENSEI",
@@ -706,6 +716,8 @@ const ja: Dict = {
     quoteSub: "千里の道も一歩から始まる。",
   },
   footer: "Hana Nihongo · Made with ♥ in 福岡",
+  ticker: ["JLPT N5→N1", "五十音からスタート", "会話レッスン", "敬語特訓", "ビジネス日本語", "発音コーチング", "無料体験レッスン", "福岡・オンライン対応"],
+  social: {"eyebrow": "フォロー · FOLLOW", "title": "InstagramとTikTokでも学べます", "subtitle": "毎日ショート動画を投稿中：漢字クイズ、ことばのニュアンス、街なか日本語。まずはフォローからどうぞ。", "ig": "Instagram", "tiktok": "TikTok", "cta": "フォローする"},
   langLabel: "言語",
   payments: {
     nav: "お支払い",
@@ -864,6 +876,7 @@ const fr: Dict = {
     videoTitle: "Vidéo de présentation",
     videoSub: "90 secondes sur ma méthode",
     sideText: "Vers le monde du 日本語",
+    bubbles: ["すごい！", "やった！", "一緒に頑張ろう！"],
   },
   about: {
     eyebrow: "先生紹介 · LE PROFESSEUR",
@@ -940,6 +953,8 @@ const fr: Dict = {
     quoteSub: "Un voyage de mille lieues commence par un pas.",
   },
   footer: "Hana Nihongo · Made with ♥ à Fukuoka",
+  ticker: ["JLPT N5 → N1", "Les kana dès zéro", "Conversation", "Keigo", "Japonais des affaires", "Coaching prononciation", "Cours d'essai gratuit", "Fukuoka · En ligne"],
+  social: {"eyebrow": "SUIVRE HANA", "title": "Continuez sur Instagram & TikTok", "subtitle": "Une courte vidéo chaque jour : quiz de kanji, nuances de vocabulaire, japonais de la rue. Suivez gratuitement, progressez chaque jour.", "ig": "Instagram", "tiktok": "TikTok", "cta": "Suivre"},
   langLabel: "Langue",
   payments: {
     nav: "Paiement",
