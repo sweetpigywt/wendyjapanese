@@ -170,7 +170,7 @@ const zh: Dict = {
   about: {
     eyebrow: "先生紹介 · 老师介绍",
     title1: "はじめまして,",
-    title2: "我是花老师",
+    title2: "我是哈娜",
     bio: "八年专注日语教学，深耕语法体系与口语表达。曾任日企翻译，熟悉商务与生活场景的真实语境。我相信学习语言不只是背单词，而是打开一扇通往文化、电影、文学的门。",
     credentials: ["JLPT N1 满分认证", "8 年线上线下教学经验", "日本日语教学国家资格证持有者", "可用中 / 日 / 英 三语教学"],
   },
@@ -407,7 +407,7 @@ const en: Dict = {
   about: {
     eyebrow: "先生紹介 · ABOUT SENSEI",
     title1: "Nice to meet you,",
-    title2: "I'm Hana Sensei",
+    title2: "I'm Hana",
     bio: "Eight years devoted to teaching Japanese, with deep focus on grammar systems and spoken expression. Former in-house translator at a Japanese firm. I believe language learning isn't memorising words — it's opening a door to culture, cinema and literature.",
     credentials: ["JLPT N1 perfect score", "8 years teaching experience", "Certified Japanese-language teacher (Japan national qualification)", "Teaches in Chinese / Japanese / English"],
   },
@@ -644,7 +644,7 @@ const ja: Dict = {
   about: {
     eyebrow: "先生紹介 · ABOUT SENSEI",
     title1: "はじめまして,",
-    title2: "花先生です",
+    title2: "ハナです",
     bio: "8年間、日本語教育一筋。文法体系と話し言葉の表現を専門としています。日系企業での翻訳経験もあり、ビジネスから日常まで生きた日本語をお伝えします。言語学習は単語暗記ではなく、文化・映画・文学への扉を開くことだと信じています。",
     credentials: ["JLPT N1 満点取得", "オンライン・対面 8年指導歴", "日本語教育能力検定 国家資格保持", "中国語・日本語・英語の3言語で指導可能"],
   },
@@ -881,7 +881,7 @@ const fr: Dict = {
   about: {
     eyebrow: "先生紹介 · LE PROFESSEUR",
     title1: "Enchantée,",
-    title2: "je suis Hana Sensei",
+    title2: "je suis Hana",
     bio: "Huit ans d'enseignement du japonais, avec une attention particulière à la grammaire et à l'expression orale. Ancienne traductrice en entreprise japonaise. Apprendre une langue, ce n'est pas mémoriser des mots — c'est ouvrir une porte sur une culture, un cinéma, une littérature.",
     credentials: ["Score parfait au JLPT N1", "8 ans d'enseignement", "Diplôme d'État japonais d'enseignement du japonais", "Enseigne en chinois / japonais / anglais"],
   },
