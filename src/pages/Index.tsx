@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Award,
   BookOpen,
@@ -31,6 +31,7 @@ import { SocialLinks, TikTokIcon, IG_URL, TIKTOK_URL, IG_HANDLE, TIKTOK_HANDLE }
 
 import { useI18n } from "@/i18n/i18n";
 import sensei from "@/assets/sensei.jpg";
+import senseiCartoon from "@/assets/senseiCartoon";
 import wechatQr from "@/assets/wechat-qr.jpg";
 import whatsappQr from "@/assets/whatsapp-qr.jpg";
 import hanaLogo from "@/assets/hana-logo.svg";
@@ -70,16 +71,21 @@ const Bubble = ({
 const Index = () => {
   const { t } = useI18n();
   const [qrOpen, setQrOpen] = useState<null | "wechat" | "whatsapp">(null);
+  const [photoFlipped, setPhotoFlipped] = useState(false);
+  useEffect(() => {
+    const id = setInterval(() => setPhotoFlipped((f) => !f), 4000);
+    return () => clearInterval(id);
+  }, []);
 
   const navLinks = (
     <>
-      <a href="#about" className="transition-colors hover:text-pop-pink">{t.nav.about}</a>
-      <a href="#features" className="transition-colors hover:text-pop-pink">{t.nav.features}</a>
-      <a href="#path" className="transition-colors hover:text-pop-pink">{t.nav.path}</a>
-      <Link to="/courses" className="transition-colors hover:text-pop-pink">{t.nav.courses}</Link>
-      <a href="#contact" className="transition-colors hover:text-pop-pink">{t.nav.contact}</a>
-      <Link to="/booking" className="transition-colors hover:text-pop-pink">{t.booking.nav}</Link>
-      <Link to="/payments" className="transition-colors hover:text-pop-pink">{t.payments.nav}</Link>
+      <a href="#about" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.about}</a>
+      <a href="#features" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.features}</a>
+      <a href="#path" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.path}</a>
+      <Link to="/courses" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.courses}</Link>
+      <a href="#contact" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.contact}</a>
+      <Link to="/booking" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.booking.nav}</Link>
+      <Link to="/payments" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.payments.nav}</Link>
     </>
   );
 
@@ -88,7 +94,7 @@ const Index = () => {
       {/* Header */}
       <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-6">
-          <a href="#" className="flex items-center gap-2.5">
+          <a href="#" className="flex shrink-0 items-center gap-2.5">
             <img
               src={hanaLogo}
               alt="Hana Nihongo logo"
@@ -98,9 +104,9 @@ const Index = () => {
             />
             <span className="font-display text-lg font-extrabold tracking-wide text-ink">Hana Nihongo</span>
           </a>
-          <nav className="hidden items-center gap-6 text-sm font-bold text-ink lg:flex">{navLinks}</nav>
-          <div className="flex items-center gap-3">
-            <SocialLinks variant="icons" className="hidden sm:flex" />
+          <nav className="hidden flex-nowrap items-center gap-4 text-[13px] font-bold text-ink lg:flex xl:gap-6 xl:text-sm">{navLinks}</nav>
+          <div className="flex shrink-0 items-center gap-3">
+            <SocialLinks variant="icons" className="hidden xl:flex" />
             <LanguageSwitcher variant="header" />
             <Button
               asChild
@@ -239,17 +245,40 @@ const Index = () => {
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 md:grid-cols-[auto_1fr] md:px-6">
           <Reveal>
             <div className="relative mx-auto w-fit">
-              <div className="absolute -right-4 -top-4 z-10 rotate-6 animate-float-y rounded-full border-[3px] border-ink bg-pop-pink px-3.5 py-1.5 font-display text-xs font-extrabold text-white shadow-pop-sm">
+              <div className="absolute -right-4 -top-4 z-20 rotate-6 animate-float-y rounded-full border-[3px] border-ink bg-pop-pink px-3.5 py-1.5 font-display text-xs font-extrabold text-white shadow-pop-sm">
                 N1 満点！
               </div>
-              <img
-                src={sensei}
-                alt="Hana Nihongo"
-                width={320}
-                height={320}
-                loading="lazy"
-                className="relative h-72 w-72 -rotate-1 rounded-[1.4rem] border-4 border-ink object-cover shadow-pop-pink md:h-80 md:w-80"
-              />
+              <button
+                type="button"
+                onClick={() => setPhotoFlipped((f) => !f)}
+                onMouseEnter={() => setPhotoFlipped(true)}
+                onMouseLeave={() => setPhotoFlipped(false)}
+                aria-label="Flip teacher photo"
+                className="relative block h-72 w-72 -rotate-1 cursor-pointer [perspective:1200px] md:h-80 md:w-80"
+              >
+                <span
+                  className="relative block h-full w-full transition-transform duration-700 [transform-style:preserve-3d]"
+                  style={{ transform: photoFlipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
+                >
+                  <img
+                    src={sensei}
+                    alt="Hana Nihongo"
+                    width={320}
+                    height={320}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full rounded-[1.4rem] border-4 border-ink object-cover shadow-pop-pink [backface-visibility:hidden]"
+                  />
+                  <img
+                    src={senseiCartoon}
+                    alt="Hana Nihongo cartoon"
+                    width={320}
+                    height={320}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full rounded-[1.4rem] border-4 border-ink object-cover shadow-pop-pink [backface-visibility:hidden]"
+                    style={{ transform: "rotateY(180deg)" }}
+                  />
+                </span>
+              </button>
             </div>
           </Reveal>
           <Reveal delay={150}>
@@ -511,7 +540,7 @@ const Index = () => {
                 <div className="flex items-center justify-between gap-3 border-b-[3px] border-ink bg-pop-yellow px-5 py-3">
                   <span className="font-display text-xs font-extrabold tracking-wider text-ink">Google Form</span>
                   <a
-                    href="https://docs.google.com/forms/d/e/1FAIpQLSe1cm3rOjVylzgVE2fqLwqRonOZRWFD3TlebnnXSM9hGL_H3w/viewform"
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSd7Ig8Y4Dw2RvA5ztQHqUw05RKtNvpRuh8raKACQgc0MzZNxg/viewform"
                     target="_blank"
                     rel="noreferrer"
                     className="text-xs font-bold text-ink underline decoration-pop-pink decoration-2 underline-offset-2 hover:text-pop-pink"
@@ -520,7 +549,7 @@ const Index = () => {
                   </a>
                 </div>
                 <iframe
-                  src="https://docs.google.com/forms/d/e/1FAIpQLSe1cm3rOjVylzgVE2fqLwqRonOZRWFD3TlebnnXSM9hGL_H3w/viewform?embedded=true"
+                  src="https://docs.google.com/forms/d/e/1FAIpQLSd7Ig8Y4Dw2RvA5ztQHqUw05RKtNvpRuh8raKACQgc0MzZNxg/viewform?embedded=true"
                   title="Contact form"
                   className="w-full"
                   style={{ height: "1200px", border: 0 }}
