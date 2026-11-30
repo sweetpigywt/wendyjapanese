@@ -30,7 +30,7 @@ import { CountUp } from "@/components/CountUp";
 import { SocialLinks, TikTokIcon, IG_URL, TIKTOK_URL, IG_HANDLE, TIKTOK_HANDLE } from "@/components/SocialLinks";
 
 import { useI18n } from "@/i18n/i18n";
-import sensei from "@/assets/sensei.jpg";
+import senseiPhoto from "@/assets/senseiPhoto";
 import senseiCartoon from "@/assets/senseiCartoon";
 import wechatQr from "@/assets/wechat-qr.jpg";
 import whatsappQr from "@/assets/whatsapp-qr.jpg";
@@ -261,12 +261,13 @@ const Index = () => {
                   style={{ transform: photoFlipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
                 >
                   <img
-                    src={sensei}
+                    src={senseiPhoto}
                     alt="Hana Nihongo"
                     width={320}
                     height={320}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full rounded-[1.4rem] border-4 border-ink object-cover shadow-pop-pink [backface-visibility:hidden]"
+                    style={{ objectPosition: "center 30%" }}
                   />
                   <img
                     src={senseiCartoon}
