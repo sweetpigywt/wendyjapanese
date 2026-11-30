@@ -68,8 +68,19 @@ const Bubble = ({
   </div>
 );
 
+// Hero title: one line per row at any width. Font size is set in cqw units
+// (relative to the h1's own width via container-type: inline-size), scaled
+// per language so the longest line always fits on a single line, as large
+// as possible, capped at the original design size (3.75rem).
+const heroTitleFontSize: Record<string, string> = {
+  ja: "min(7.9cqw, 3.75rem)",
+  zh: "min(13cqw, 3.75rem)",
+  en: "min(6.6cqw, 3.75rem)",
+  fr: "min(5.2cqw, 3.75rem)",
+};
+
 const Index = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [qrOpen, setQrOpen] = useState<null | "wechat" | "whatsapp">(null);
   const [photoFlipped, setPhotoFlipped] = useState(false);
   useEffect(() => {
@@ -145,10 +156,10 @@ const Index = () => {
                 <span className="h-2 w-2 animate-pulse rounded-full bg-pop-pink" />
                 {t.hero.welcome}
               </p>
-              <h1 className="font-display text-[2.6rem] font-extrabold leading-[1.08] text-ink md:text-6xl">
+              <h1 className="whitespace-nowrap font-display font-extrabold leading-[1.08] text-ink" style={{ containerType: "inline-size", fontSize: heroTitleFontSize[lang] ?? heroTitleFontSize.en }}>
                 {t.hero.title1}
                 <br />
-                <span className="mt-3 inline-block -rotate-1 border-[3px] border-ink bg-ink px-3 py-1 text-pop-yellow shadow-pop">
+                <span className="mt-3 inline-block -rotate-1 whitespace-nowrap border-[3px] border-ink bg-ink px-3 py-1 text-pop-yellow shadow-pop">
                   {t.hero.title2}
                 </span>
               </h1>
