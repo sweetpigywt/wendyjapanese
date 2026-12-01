@@ -213,6 +213,38 @@ const Index = () => {
                   <div className="text-xs font-bold tracking-wider text-ink/60">{t.hero.stat1Label}</div>
                 </div>
               </div>
+
+              {/* Big first-screen entries: game + JLPT estimator */}
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <a
+                  href="https://sweetpigywt.github.io/hana-pack/"
+                  className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <p className="font-display text-2xl font-extrabold leading-tight text-ink">
+                    🎮 日语闯关
+                  </p>
+                  <p className="mt-2 text-sm font-bold leading-relaxed text-ink/70">
+                    免费玩游戏学日语 · 五十音到N5
+                  </p>
+                  <span className="mt-4 inline-block rounded-full border-[3px] border-ink bg-pop-pink px-5 py-2 font-display text-sm font-extrabold text-white shadow-pop-sm">
+                    开始闯关 →
+                  </span>
+                </a>
+                <a
+                  href="https://sweetpigywt.github.io/hana-pack/jlpt.html"
+                  className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <p className="font-display text-2xl font-extrabold leading-tight text-[#E60012]">
+                    🎯 JLPT 估分｜N1-N5
+                  </p>
+                  <p className="mt-2 text-sm font-bold leading-relaxed text-ink/70">
+                    2026年12月6日考完，凭记忆逐题估分
+                  </p>
+                  <span className="mt-4 inline-block rounded-full border-[3px] border-ink bg-[#E60012] px-5 py-2 font-display text-sm font-extrabold text-white shadow-pop-sm">
+                    马上估分 →
+                  </span>
+                </a>
+              </div>
             </Reveal>
 
             <Reveal delay={200}>
