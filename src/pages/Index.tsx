@@ -249,6 +249,31 @@ const Index = () => {
         </div>
       </section>
 
+      {/* JLPT score estimator entry */}
+      <section className="relative z-10 border-b-[3px] border-ink bg-white py-10 md:py-12">
+        <div className="mx-auto max-w-6xl px-4 md:px-6">
+          <Reveal>
+            <a
+              href="https://sweetpigywt.github.io/hana-pack/jlpt.html"
+              className="block -rotate-1 rounded-[1.4rem] border-4 border-ink bg-pop-yellow p-6 text-center shadow-pop-lg transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 md:p-8"
+            >
+              <p className="font-display text-3xl font-extrabold leading-tight text-[#E60012] md:text-5xl">
+                JLPT 估分｜N1-N5
+              </p>
+              <p className="mt-3 font-display text-base font-bold text-ink md:text-xl">
+                2026年12月6日考完当晚，凭记忆逐题估分
+              </p>
+              <p className="mt-1 text-xs font-bold tracking-wider text-ink/60">
+                JLPT SCORE ESTIMATOR · FILL IN FROM MEMORY, SEE IF YOU PASS
+              </p>
+              <span className="mt-5 inline-block rounded-full border-[3px] border-ink bg-[#E60012] px-6 py-2.5 font-display text-base font-extrabold text-white shadow-pop">
+                马上估分 →
+              </span>
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
       <Ticker />
 
       {/* About */}
