@@ -231,7 +231,7 @@ const Index = () => {
                   </span>
                 </a>
                 <a
-                  href="https://sweetpigywt.github.io/hana-pack/jlpt.html"
+                  href="https://sweetpigywt.github.io/hana-pack/?tab=jlpt"
                   className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
                 >
                   <p className="font-display text-2xl font-extrabold leading-tight text-[#E60012]">
@@ -286,7 +286,7 @@ const Index = () => {
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <Reveal>
             <a
-              href="https://sweetpigywt.github.io/hana-pack/jlpt.html"
+              href="https://sweetpigywt.github.io/hana-pack/?tab=jlpt"
               className="block -rotate-1 rounded-[1.4rem] border-4 border-ink bg-pop-yellow p-6 text-center shadow-pop-lg transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 md:p-8"
             >
               <p className="font-display text-3xl font-extrabold leading-tight text-[#E60012] md:text-5xl">
