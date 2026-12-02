@@ -1,7 +1,11 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, Copy, Check, Send } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { Reveal } from "@/components/Reveal";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Ticker } from "@/components/Ticker";
@@ -44,12 +48,107 @@ const ENTRIES: Entry[] = [
   },
 ];
 
+// Submissions are emailed straight to the teacher via FormSubmit.
+// NOTE: the matching Supabase table (trial_bookings) exists, but its live RLS
+// policies currently reject anonymous inserts, so email delivery is the
+// reliable path until those policies are applied in the Supabase dashboard.
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/wenty_y@hotmail.com";
+const WECHAT_ID = "JP_Teacher_Hana";
+
+// Availability windows by weekday (0 = Sunday), JST — mirrors t.booking.availability
+const WINDOWS: Record<number, [number, number] | null> = {
+  0: [8 * 60, 23 * 60], // Sun 08:00–23:00
+  1: null, // Mon
+  2: [17 * 60 + 30, 23 * 60], // Tue 17:30–23:00
+  3: [17 * 60 + 30, 23 * 60], // Wed 17:30–23:00
+  4: null, // Thu
+  5: [17 * 60 + 30, 23 * 60], // Fri 17:30–23:00
+  6: [15 * 60, 23 * 60], // Sat 15:00–23:00
+};
+
+function slotsFor(dateStr: string): string[] {
+  if (!dateStr) return [];
+  const d = new Date(`${dateStr}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return [];
+  const win = WINDOWS[d.getDay()];
+  if (!win) return [];
+  const [start, end] = win;
+  const out: string[] = [];
+  for (let m = start; m + 25 <= end; m += 30) {
+    const hh = String(Math.floor(m / 60)).padStart(2, "0");
+    const mm = String(m % 60).padStart(2, "0");
+    out.push(`${hh}:${mm}`);
+  }
+  return out;
+}
+
 const Booking = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [contact, setContact] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [notes, setNotes] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const slots = useMemo(() => slotsFor(date), [date]);
+  const dayClosed = date !== "" && slots.length === 0;
+
+  const copyWechat = async () => {
+    try {
+      await navigator.clipboard.writeText(WECHAT_ID);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !date || !time) {
+      setError(t.booking.errorRequired);
+      return;
+    }
+    setError(null);
+    setSending(true);
+    try {
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `[Hana Nihongo] Trial booking — ${name} — ${date} ${time} JST`,
+          _template: "table",
+          name,
+          email,
+          contact: contact || "-",
+          preferred_date: date,
+          preferred_time: `${time} JST`,
+          notes: notes || "-",
+          site_language: lang,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setSent(true);
+    } catch {
+      setError(t.booking.errorSubmit);
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const mailtoHref = `mailto:wenty_y@hotmail.com?subject=${encodeURIComponent(
+    `[Hana Nihongo] Trial booking — ${name} — ${date} ${time} JST`,
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nContact: ${contact}\nPreferred date: ${date}\nPreferred time: ${time} JST\nNotes: ${notes}`,
+  )}`;
 
   return (
     <div className="washi-bg relative min-h-screen text-foreground">
-
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <Link to="/" className="flex items-center gap-2">
           <img src={hanaLogo} alt="Hana Nihongo logo" width={36} height={36} className="h-9 w-9 rounded-md object-contain" />
@@ -78,24 +177,126 @@ const Booking = () => {
           </div>
         </Reveal>
 
-        <Reveal delay={120}>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {ENTRIES.map((e) => (
-              <Card
-                key={e.code}
-                className="flex items-center justify-between gap-4 border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-sakura hover:shadow-soft"
-              >
-                <div>
-                  <div className="font-serif text-xl font-bold text-sumi">{e.native}</div>
-                  <div className="mt-1 text-xs tracking-wider text-muted-foreground">{e.label}</div>
+        <Reveal delay={100}>
+          <Card className="border-border bg-card p-6 shadow-card md:p-8">
+            {sent ? (
+              <div className="text-center">
+                <p className="font-serif text-2xl font-bold text-sumi">{t.booking.success}</p>
+                <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+                  {t.booking.successDetail}
+                </p>
+                <div className="mx-auto mt-6 max-w-md rounded-xl border border-border bg-background p-4 text-left text-sm">
+                  <p className="mb-2 font-bold text-sumi">{t.booking.summaryTitle}</p>
+                  <p>{t.booking.name}: {name}</p>
+                  <p>{t.booking.date}: {date}</p>
+                  <p>{t.booking.time}: {time} JST</p>
                 </div>
-                <Button asChild className="bg-sakura text-primary-foreground hover:bg-sakura/90">
-                  <a href={e.url} target="_blank" rel="noreferrer">
-                    <ExternalLink className="mr-2 h-4 w-4" /> {t.booking.openForm}
-                  </a>
+                <button
+                  type="button"
+                  onClick={copyWechat}
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-sumi transition-colors hover:border-sakura"
+                >
+                  {t.booking.wechatCopyLabel}
+                  {copied ? <Check className="h-4 w-4 text-sakura" /> : <Copy className="h-4 w-4 text-sakura" />}
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="grid gap-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-2">
+                    <Label htmlFor="bk-name">{t.booking.name} *</Label>
+                    <Input id="bk-name" value={name} onChange={(e) => setName(e.target.value)} required />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="bk-email">{t.booking.email} *</Label>
+                    <Input id="bk-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                  </div>
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="bk-contact">{t.booking.contactLabel}</Label>
+                  <Input id="bk-contact" value={contact} onChange={(e) => setContact(e.target.value)} placeholder={t.booking.contactPh} />
+                </div>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-2">
+                    <Label htmlFor="bk-date">{t.booking.date} *</Label>
+                    <Input
+                      id="bk-date"
+                      type="date"
+                      value={date}
+                      onChange={(e) => { setDate(e.target.value); setTime(""); }}
+                      required
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="bk-time">{t.booking.time} *</Label>
+                    <select
+                      id="bk-time"
+                      value={time}
+                      onChange={(e) => setTime(e.target.value)}
+                      required
+                      disabled={!date || dayClosed}
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <option value="">{date ? "" : t.booking.pickDateFirst}</option>
+                      {slots.map((s) => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                {dayClosed ? (
+                  <p className="text-sm text-sakura">{t.booking.dayUnavailable}</p>
+                ) : (
+                  <p className="text-xs text-muted-foreground">{t.booking.timeHint}</p>
+                )}
+                <div className="grid gap-2">
+                  <Label htmlFor="bk-notes">{t.booking.notes}</Label>
+                  <Textarea id="bk-notes" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t.booking.notesPh} rows={3} />
+                </div>
+                {error && (
+                  <div className="rounded-lg border border-sakura/40 bg-sakura/5 p-3 text-sm text-sumi">
+                    <p>{error}</p>
+                    <p className="mt-2">
+                      <a href={mailtoHref} className="font-medium text-sakura underline">
+                        Email: wenty_y@hotmail.com
+                      </a>
+                      {" · "}
+                      <button type="button" onClick={copyWechat} className="font-medium text-sakura underline">
+                        {t.booking.wechatCopyLabel}
+                      </button>
+                    </p>
+                  </div>
+                )}
+                <Button type="submit" disabled={sending} className="bg-sakura text-primary-foreground hover:bg-sakura/90">
+                  <Send className="mr-2 h-4 w-4" />
+                  {sending ? "…" : t.booking.submit}
                 </Button>
-              </Card>
-            ))}
+              </form>
+            )}
+          </Card>
+        </Reveal>
+
+        <Reveal delay={180}>
+          <div className="mt-12">
+            <h2 className="mb-4 text-center font-serif text-xl font-bold text-sumi">{t.booking.backupTitle}</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {ENTRIES.map((e) => (
+                <Card
+                  key={e.code}
+                  className="flex items-center justify-between gap-4 border-border bg-card p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-sakura hover:shadow-soft"
+                >
+                  <div>
+                    <div className="font-serif text-lg font-bold text-sumi">{e.native}</div>
+                    <div className="mt-1 text-xs tracking-wider text-muted-foreground">{e.label}</div>
+                  </div>
+                  <Button asChild variant="outline" className="border-sumi/20">
+                    <a href={e.url} target="_blank" rel="noreferrer">
+                      <ExternalLink className="mr-2 h-4 w-4" /> {t.booking.openForm}
+                    </a>
+                  </Button>
+                </Card>
+              ))}
+            </div>
           </div>
         </Reveal>
       </section>
