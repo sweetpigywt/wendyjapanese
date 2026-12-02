@@ -133,6 +133,13 @@ const Booking = () => {
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      // Conversion tracking: booking submitted successfully (GA4 + Meta Pixel).
+      const w = window as unknown as {
+        gtag?: (...args: unknown[]) => void;
+        fbq?: (...args: unknown[]) => void;
+      };
+      if (typeof w.gtag === "function") w.gtag("event", "generate_lead");
+      if (typeof w.fbq === "function") w.fbq("track", "Lead");
       setSent(true);
     } catch {
       setError(t.booking.errorSubmit);
