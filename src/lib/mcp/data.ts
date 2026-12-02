@@ -77,7 +77,7 @@ export const PRICING = {
     },
     {
       heading: "Long-Term Package",
-      items: [{ label: "10-lesson package", price: "USD 750" }],
+      items: [{ label: "10-lesson package (2 hours each)", price: "USD 630" }],
     },
   ],
 };

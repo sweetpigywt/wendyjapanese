@@ -378,7 +378,7 @@ const zh: Dict = {
         {
           heading: "长期学习套餐",
           description: "适合希望长期跟课的学生，整体价格比单次购买更划算。",
-          items: [{ label: "10 次课套餐", price: "RMB 5,400" }],
+          items: [{ label: "10 次课套餐（每次 2 小时）", price: "RMB 4,500", note: "每次 450 元，比单次购买省 500 元" }],
         },
       ],
     },
@@ -615,7 +615,7 @@ const en: Dict = {
         {
           heading: "Long-Term Package",
           description: "Best for students planning long-term study — better value than booking single lessons.",
-          items: [{ label: "10-lesson package", price: "USD 750" }],
+          items: [{ label: "10-lesson package (2 hours each)", price: "USD 630", note: "USD 63 per lesson — save USD 70 vs single lessons" }],
         },
       ],
     },
@@ -852,7 +852,7 @@ const ja: Dict = {
         {
           heading: "長期学習パッケージ",
           description: "継続して学びたい方におすすめ。単発で受講するより総合的にお得です。",
-          items: [{ label: "10 回パッケージ", price: "JPY 112,500" }],
+          items: [{ label: "10 回パッケージ（2 時間 × 10 回）", price: "JPY 94,500", note: "1 回あたり ¥9,450・単発で買うより ¥10,500 お得" }],
         },
       ],
     },
@@ -1089,7 +1089,7 @@ const fr: Dict = {
         {
           heading: "Pack longue durée",
           description: "Idéal pour un suivi régulier — plus avantageux qu'à la séance.",
-          items: [{ label: "Pack de 10 cours", price: "EUR 690" }],
+          items: [{ label: "Pack de 10 cours (2 h chacun)", price: "EUR 580", note: "58 € par cours — 60 € d'économie vs à la séance" }],
         },
       ],
     },
