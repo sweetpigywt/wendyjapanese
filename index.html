@@ -17,7 +17,21 @@
   <meta name="twitter:description" content="资深日语老师个人主页：JLPT N1 满分认证，提供从五十音到 N1 高级的系统化日语教学，互动式语法、地道口语纠音、AI 辅助学习。">
   <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3b485d32-0f06-4a1b-a318-6784ec08b2eb/id-preview-ff26f976--1c36a4b5-91db-491c-af73-b960586a5f91.lovable.app-1777475098656.png">
   <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3b485d32-0f06-4a1b-a318-6784ec08b2eb/id-preview-ff26f976--1c36a4b5-91db-491c-af73-b960586a5f91.lovable.app-1777475098656.png">
-</head>
+    <script>
+      // Restore deep-link paths handed over by the stub pages in public/
+      // (e.g. /wendyjapanese/?/booking -> /wendyjapanese/booking).
+      (function () {
+        var s = window.location.search;
+        if (s.indexOf('?/') === 0) {
+          var decoded = s.slice(2);
+          var amp = decoded.indexOf('&');
+          var path = amp === -1 ? decoded : decoded.slice(0, amp);
+          var query = amp === -1 ? '' : '?' + decoded.slice(amp + 1).replace(/&/g, '&');
+          window.history.replaceState(null, '', window.location.pathname + path + query + window.location.hash);
+        }
+      })();
+    </script>
+  </head>
 
   <body>
     <div id="root"></div>
