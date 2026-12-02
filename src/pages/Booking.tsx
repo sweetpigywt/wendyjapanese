@@ -52,7 +52,7 @@ const ENTRIES: Entry[] = [
 // NOTE: the matching Supabase table (trial_bookings) exists, but its live RLS
 // policies currently reject anonymous inserts, so email delivery is the
 // reliable path until those policies are applied in the Supabase dashboard.
-const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/wenty_y@hotmail.com";
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/hananihongo@muse.ai";
 const WECHAT_ID = "JP_Teacher_Hana";
 
 // Availability windows by weekday (0 = Sunday), JST — mirrors t.booking.availability
@@ -141,7 +141,7 @@ const Booking = () => {
     }
   };
 
-  const mailtoHref = `mailto:wenty_y@hotmail.com?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:hananihongo@muse.ai?subject=${encodeURIComponent(
     `[Hana Nihongo] Trial booking — ${name} — ${date} ${time} JST`,
   )}&body=${encodeURIComponent(
     `Name: ${name}\nEmail: ${email}\nContact: ${contact}\nPreferred date: ${date}\nPreferred time: ${time} JST\nNotes: ${notes}`,
@@ -258,7 +258,7 @@ const Booking = () => {
                     <p>{error}</p>
                     <p className="mt-2">
                       <a href={mailtoHref} className="font-medium text-sakura underline">
-                        Email: wenty_y@hotmail.com
+                        Email: hananihongo@muse.ai
                       </a>
                       {" · "}
                       <button type="button" onClick={copyWechat} className="font-medium text-sakura underline">
@@ -276,6 +276,7 @@ const Booking = () => {
           </Card>
         </Reveal>
 
+        {lang !== "zh" && (
         <Reveal delay={180}>
           <div className="mt-12">
             <h2 className="mb-4 text-center font-serif text-xl font-bold text-sumi">{t.booking.backupTitle}</h2>
@@ -299,6 +300,7 @@ const Booking = () => {
             </div>
           </div>
         </Reveal>
+        )}
       </section>
 
       <footer className="relative z-10 border-t-[3px] border-ink bg-ink py-10 text-white">
