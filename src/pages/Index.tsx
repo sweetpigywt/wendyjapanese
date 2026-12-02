@@ -689,7 +689,8 @@ const Index = () => {
                   </div>
                   <div>
                     <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.wechatLabel}</div>
-                    <div className="font-display font-extrabold text-ink">{t.contact.scanQr}</div>
+                    <div className="font-display font-extrabold text-ink">JP_Teacher_Hana</div>
+                    <div className="text-xs font-bold text-ink/50">{t.contact.scanQr}</div>
                   </div>
                 </button>
 
