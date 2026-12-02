@@ -57,8 +57,8 @@ export const PRICING = {
     {
       heading: "Free Trial",
       description:
-        "New students can book a 30-minute trial to experience the teaching style.",
-      items: [{ label: "30-minute trial lesson", price: "Free" }],
+        "New students can book a 25-minute trial to experience the teaching style.",
+      items: [{ label: "25-minute trial lesson", price: "Free" }],
     },
     {
       heading: "One-on-One Private Lessons",
