@@ -115,6 +115,9 @@ type Dict = {
     errorRequired: string;
     errorSubmit: string;
     summaryTitle: string;
+    successDetail: string;
+    backupTitle: string;
+    wechatCopyLabel: string;
     timeHint: string;
     pickDateFirst: string;
     dayUnavailable: string;
@@ -171,8 +174,8 @@ const zh: Dict = {
     eyebrow: "先生紹介 · 老师介绍",
     title1: "はじめまして,",
     title2: "我是阿花",
-    bio: "八年专注日语教学，深耕语法体系与口语表达。曾任日企翻译，熟悉商务与生活场景的真实语境。我相信学习语言不只是背单词，而是打开一扇通往文化、电影、文学的门。",
-    credentials: ["JLPT N1 满分认证", "8 年线上线下教学经验", "日本日语教学国家资格证持有者", "可用中 / 日 / 英 三语教学"],
+    bio: "十年专注日语教学，深耕语法体系与口语表达。曾任日企翻译，熟悉商务与生活场景的真实语境。我相信学习语言不只是背单词，而是打开一扇通往文化、电影、文学的门。",
+    credentials: ["JLPT N1 满分认证", "10 年线上线下教学经验", "日本日语教学国家资格证持有者", "可用中 / 日 / 英 三语教学"],
   },
   features: {
     eyebrow: "特色 · 教学方法",
@@ -281,6 +284,9 @@ const zh: Dict = {
     notesPh: "选填",
     submit: "提交预约",
     success: "预约已提交！老师会尽快与你确认 ✿",
+    successDetail: "老师会在 24 小时内通过微信 / LINE 与你确认上课时间，请留意消息。",
+    backupTitle: "备用方式：Google 表单预约",
+    wechatCopyLabel: "微信号（点击复制）：JP_Teacher_Hana",
     errorRequired: "请填写姓名、邮箱、日期与时间段",
     errorSubmit: "预约未发送成功，请稍后再试或直接联系老师。",
     summaryTitle: "你的预约信息",
@@ -360,7 +366,7 @@ const zh: Dict = {
         {
           heading: "免费试听体验",
           description: "新学生可以预约一次半小时的试听课，感受老师的上课风格。",
-          items: [{ label: "30 分钟试听课", price: "免费" }],
+          items: [{ label: "25 分钟试听课", price: "免费" }],
         },
         {
           heading: "一对一个人课程",
@@ -408,7 +414,7 @@ const en: Dict = {
     eyebrow: "先生紹介 · ABOUT SENSEI",
     title1: "Nice to meet you,",
     title2: "I'm Hana",
-    bio: "Eight years devoted to teaching Japanese, with deep focus on grammar systems and spoken expression. Former in-house translator at a Japanese firm. I believe language learning isn't memorising words — it's opening a door to culture, cinema and literature.",
+    bio: "Ten years devoted to teaching Japanese, with deep focus on grammar systems and spoken expression. Former in-house translator at a Japanese firm. I believe language learning isn't memorising words — it's opening a door to culture, cinema and literature.",
     credentials: ["JLPT N1 perfect score", "8 years teaching experience", "Certified Japanese-language teacher (Japan national qualification)", "Teaches in Chinese / Japanese / English"],
   },
   features: {
@@ -518,6 +524,9 @@ const en: Dict = {
     notesPh: "Optional",
     submit: "Submit booking",
     success: "Booking received! I'll confirm shortly ✿",
+    successDetail: "The teacher will confirm your lesson time within 24 hours via WeChat / LINE — please keep an eye on your messages.",
+    backupTitle: "Backup: book via Google Form",
+    wechatCopyLabel: "WeChat ID (tap to copy): JP_Teacher_Hana",
     errorRequired: "Please fill in name, email, date and time slot",
     errorSubmit: "Booking could not be sent. Please try again later or contact me directly.",
     summaryTitle: "Your booking",
@@ -596,8 +605,8 @@ const en: Dict = {
       groups: [
         {
           heading: "Free Trial",
-          description: "New students can book a 30-minute trial to experience my teaching style.",
-          items: [{ label: "30-minute trial lesson", price: "Free" }],
+          description: "New students can book a 25-minute trial to experience my teaching style.",
+          items: [{ label: "25-minute trial lesson", price: "Free" }],
         },
         {
           heading: "One-on-One Private Lessons",
@@ -755,6 +764,9 @@ const ja: Dict = {
     notesPh: "任意",
     submit: "予約を送信",
     success: "予約を受け付けました！まもなくご連絡します ✿",
+    successDetail: "先生が24時間以内にWeChat / LINEで日時確認のご連絡をします。メッセージをご確認ください。",
+    backupTitle: "予備：Googleフォームで予約",
+    wechatCopyLabel: "WeChat ID（タップでコピー）：JP_Teacher_Hana",
     errorRequired: "お名前・メール・日付・時間帯をご入力ください",
     errorSubmit: "予約を送信できませんでした。後ほど再試行するか、直接ご連絡ください。",
     summaryTitle: "ご予約内容",
@@ -833,8 +845,8 @@ const ja: Dict = {
       groups: [
         {
           heading: "無料体験レッスン",
-          description: "新規の方は 30 分の体験レッスンを 1 回ご予約いただけます。",
-          items: [{ label: "30 分体験レッスン", price: "無料" }],
+          description: "新規の方は 25 分の体験レッスンを 1 回ご予約いただけます。",
+          items: [{ label: "25 分体験レッスン", price: "無料" }],
         },
         {
           heading: "マンツーマン個人レッスン",
@@ -992,6 +1004,9 @@ const fr: Dict = {
     notesPh: "Facultatif",
     submit: "Envoyer la réservation",
     success: "Réservation reçue ! Je confirme rapidement ✿",
+    successDetail: "L'enseignante confirmera l'horaire sous 24 heures via WeChat / LINE — surveillez vos messages.",
+    backupTitle: "Autre option : réserver via Google Form",
+    wechatCopyLabel: "ID WeChat (toucher pour copier) : JP_Teacher_Hana",
     errorRequired: "Veuillez renseigner nom, email, date et créneau",
     errorSubmit: "La réservation n'a pas pu être envoyée. Réessayez plus tard ou contactez-moi directement.",
     summaryTitle: "Votre réservation",
@@ -1070,8 +1085,8 @@ const fr: Dict = {
       groups: [
         {
           heading: "Cours d'essai gratuit",
-          description: "Les nouveaux élèves peuvent réserver un cours d'essai de 30 minutes pour découvrir ma méthode.",
-          items: [{ label: "Cours d'essai de 30 min", price: "Gratuit" }],
+          description: "Les nouveaux élèves peuvent réserver un cours d'essai de 25 minutes pour découvrir ma méthode.",
+          items: [{ label: "Cours d'essai de 25 min", price: "Gratuit" }],
         },
         {
           heading: "Cours particuliers individuels",
