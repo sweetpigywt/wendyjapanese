@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
-        serif: ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
-        display: ['"M PLUS Rounded 1c"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],
+        sans: ['"Noto Sans JP"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        serif: ['"Noto Sans JP"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        display: ['"M PLUS Rounded 1c"', '"Noto Sans JP"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-sakura': 'var(--gradient-sakura)',

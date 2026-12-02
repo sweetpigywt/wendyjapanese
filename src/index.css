@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@500;700;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -86,15 +86,15 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Noto Sans JP', system-ui, sans-serif;
+    font-family: 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif;
     font-weight: 400;
   }
   h1, h2 {
-    font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', system-ui, sans-serif;
+    font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif;
     @apply tracking-tight;
   }
   h3, h4 {
-    font-family: 'Noto Sans JP', system-ui, sans-serif;
+    font-family: 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif;
     @apply tracking-tight;
   }
   ::selection {
@@ -104,8 +104,13 @@
 }
 
 @layer utilities {
-  .font-serif-jp { font-family: 'Noto Sans JP', system-ui, sans-serif; }
-  .font-sans-jp { font-family: 'Noto Sans JP', sans-serif; }
+  .font-serif-jp { font-family: 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif; }
+  .font-sans-jp { font-family: 'Noto Sans JP', 'Noto Sans SC', sans-serif; }
+
+  /* Simplified-Chinese display text: one SC font for the whole string, so
+     characters missing from the Japanese rounded font (e.g. 关, 闯, 语)
+     no longer fall back to a smaller/thinner system font mid-word. */
+  .font-display-zh { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans JP', sans-serif; }
 
   .vertical-jp {
     writing-mode: vertical-rl;
@@ -142,6 +147,6 @@
   .ink-stamp {
     @apply inline-flex items-center justify-center text-primary-foreground;
     background: hsl(var(--sakura));
-    font-family: 'Noto Sans JP', system-ui, sans-serif;
+    font-family: 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif;
   }
 }
