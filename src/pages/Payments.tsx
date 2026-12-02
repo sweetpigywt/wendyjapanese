@@ -15,16 +15,16 @@ import wechatQr from "@/assets/wechat-qr.jpg";
 import paypalQr from "@/assets/paypal-qr.png";
 import alipayQr from "@/assets/alipay-qr.png";
 import wiseQr from "@/assets/wise-qr.jpg";
+import paypayQr from "@/assets/paypay-qr.svg";
 
 // Editable payment account details — update to your real handles.
 const ACCOUNTS = {
   paypayLink: "https://qr.paypay.ne.jp/p2p01_dcjYoYxmsgG8Oc23",
 };
 
-// Generate QR via free public API for the PayPay link (no extra deps).
-const paypayQrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=${encodeURIComponent(
-  ACCOUNTS.paypayLink,
-)}`;
+// PayPay QR is a local static image generated from ACCOUNTS.paypayLink
+// (previously rendered at runtime via api.qrserver.com).
+const paypayQrSrc = paypayQr;
 
 const Payments = () => {
   const { t, lang } = useI18n();
@@ -56,6 +56,41 @@ const Payments = () => {
     },
   };
   const forms = formsContent[lang] ?? formsContent.en;
+
+  const priceConfirm: Record<string, string> = {
+    zh: "价格确认：10 节课包 ¥94,500 / $630 / 人民币 ¥4,500 / €580（2 小时 × 10 节）· 付款时请在备注里写上你的姓名",
+    en: "Price check: 10-lesson bundle ¥94,500 / $630 / RMB ¥4,500 / €580 (2 hours × 10 lessons) · Please put your name in the payment note",
+    ja: "料金確認：10回パック ¥94,500 / $630 / 人民元 ¥4,500 / €580（2時間 × 10回）· お支払いの際は備考にお名前をご記入ください",
+    fr: "Vérification du prix : pack de 10 cours ¥94,500 / $630 / RMB ¥4,500 / €580 (2 heures × 10) · Merci d'indiquer votre nom dans le motif du paiement",
+  };
+
+  const afterPay: Record<string, { title: string; primary: string; backup: string; copyLabel: string }> = {
+    zh: {
+      title: "付款后请这样做",
+      primary: "把付款截图发到微信 JP_Teacher_Hana，老师确认后会和你约上课时间。",
+      backup: "也可以用下面的预约表单提交信息（备用）。",
+      copyLabel: "微信号（点击复制）：JP_Teacher_Hana",
+    },
+    en: {
+      title: "After you pay",
+      primary: "Send your payment screenshot to WeChat JP_Teacher_Hana — once confirmed, we'll schedule your lessons.",
+      backup: "Or submit your details via the booking form below (backup).",
+      copyLabel: "WeChat ID (tap to copy): JP_Teacher_Hana",
+    },
+    ja: {
+      title: "お支払い後のご案内",
+      primary: "お支払い画面のスクリーンショットを WeChat「JP_Teacher_Hana」へお送りください。確認後、レッスン日時を調整します。",
+      backup: "下記の予約フォームからもご連絡いただけます（予備）。",
+      copyLabel: "WeChat ID（タップでコピー）：JP_Teacher_Hana",
+    },
+    fr: {
+      title: "Après le paiement",
+      primary: "Envoyez votre capture d'écran de paiement sur WeChat JP_Teacher_Hana — après confirmation, nous fixerons vos cours.",
+      backup: "Ou envoyez vos informations via le formulaire ci-dessous (option de secours).",
+      copyLabel: "ID WeChat (toucher pour copier) : JP_Teacher_Hana",
+    },
+  };
+  const ap = afterPay[lang] ?? afterPay.en;
 
   const copy = async (key: string, value: string) => {
     try {
@@ -108,6 +143,9 @@ const Payments = () => {
             <p className="mb-3 text-xs tracking-[0.3em] text-sakura">{t.payments.eyebrow}</p>
             <h1 className="font-serif text-4xl font-black text-sumi md:text-5xl">{t.payments.title}</h1>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t.payments.subtitle}</p>
+            <p className="mx-auto mt-4 max-w-2xl rounded-xl border border-sakura/40 bg-sakura/5 px-4 py-3 text-sm font-medium text-sumi">
+              {priceConfirm[lang] ?? priceConfirm.en}
+            </p>
           </div>
         </Reveal>
 
@@ -175,9 +213,19 @@ const Payments = () => {
         <Reveal delay={250}>
           <div className="mx-auto mt-16 max-w-2xl">
             <div className="mb-8 text-center">
-              <p className="mb-3 text-xs tracking-[0.3em] text-sakura">FORM</p>
-              <h2 className="font-serif text-2xl font-black text-sumi md:text-3xl">{forms.title}</h2>
-              <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">{forms.subtitle}</p>
+              <p className="mb-3 text-xs tracking-[0.3em] text-sakura">AFTER PAYMENT</p>
+              <h2 className="font-serif text-2xl font-black text-sumi md:text-3xl">{ap.title}</h2>
+              <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-sumi">{ap.primary}</p>
+              <button
+                type="button"
+                onClick={() => copy("wechatid", "JP_Teacher_Hana")}
+                className="mx-auto mt-4 flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm text-sumi transition-colors hover:border-sakura"
+              >
+                <span className="font-mono text-xs">{ap.copyLabel}</span>
+                {copied === "wechatid" ? <Check className="h-4 w-4 text-sakura" /> : <Copy className="h-4 w-4 text-sakura" />}
+              </button>
+              <p className="mx-auto mt-6 max-w-xl text-sm text-muted-foreground">{ap.backup}</p>
+              <p className="mt-4 font-serif text-lg font-bold text-sumi">{forms.title}</p>
             </div>
             <div className="grid gap-4">
               {forms.items.map((item) => (
