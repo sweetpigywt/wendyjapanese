@@ -415,7 +415,7 @@ const en: Dict = {
     title1: "Nice to meet you,",
     title2: "I'm Hana",
     bio: "Ten years devoted to teaching Japanese, with deep focus on grammar systems and spoken expression. Former in-house translator at a Japanese firm. I believe language learning isn't memorising words — it's opening a door to culture, cinema and literature.",
-    credentials: ["JLPT N1 perfect score", "8 years teaching experience", "Certified Japanese-language teacher (Japan national qualification)", "Teaches in Chinese / Japanese / English"],
+    credentials: ["JLPT N1 perfect score", "10 years teaching experience", "Certified Japanese-language teacher (Japan national qualification)", "Teaches in Chinese / Japanese / English"],
   },
   features: {
     eyebrow: "METHOD · TEACHING APPROACH",
@@ -654,8 +654,8 @@ const ja: Dict = {
     eyebrow: "先生紹介 · ABOUT SENSEI",
     title1: "はじめまして,",
     title2: "ハナです",
-    bio: "8年間、日本語教育一筋。文法体系と話し言葉の表現を専門としています。日系企業での翻訳経験もあり、ビジネスから日常まで生きた日本語をお伝えします。言語学習は単語暗記ではなく、文化・映画・文学への扉を開くことだと信じています。",
-    credentials: ["JLPT N1 満点取得", "オンライン・対面 8年指導歴", "日本語教育能力検定 国家資格保持", "中国語・日本語・英語の3言語で指導可能"],
+    bio: "10年間、日本語教育一筋。文法体系と話し言葉の表現を専門としています。日系企業での翻訳経験もあり、ビジネスから日常まで生きた日本語をお伝えします。言語学習は単語暗記ではなく、文化・映画・文学への扉を開くことだと信じています。",
+    credentials: ["JLPT N1 満点取得", "オンライン・対面 10年指導歴", "日本語教育能力検定 国家資格保持", "中国語・日本語・英語の3言語で指導可能"],
   },
   features: {
     eyebrow: "特色 · 教え方",
@@ -895,7 +895,7 @@ const fr: Dict = {
     title1: "Enchantée,",
     title2: "je suis Hana",
     bio: "Huit ans d'enseignement du japonais, avec une attention particulière à la grammaire et à l'expression orale. Ancienne traductrice en entreprise japonaise. Apprendre une langue, ce n'est pas mémoriser des mots — c'est ouvrir une porte sur une culture, un cinéma, une littérature.",
-    credentials: ["Score parfait au JLPT N1", "8 ans d'enseignement", "Diplôme d'État japonais d'enseignement du japonais", "Enseigne en chinois / japonais / anglais"],
+    credentials: ["Score parfait au JLPT N1", "10 ans d'enseignement", "Diplôme d'État japonais d'enseignement du japonais", "Enseigne en chinois / japonais / anglais"],
   },
   features: {
     eyebrow: "MÉTHODE · APPROCHE",
