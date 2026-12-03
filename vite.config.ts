@@ -3,8 +3,10 @@ import react from "@vitejs/plugin-react-swc"
 import path from "path";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 
-const githubRepoName = process.env.GITHUB_REPOSITORY?.split("/")[1];
-const base = process.env.GITHUB_ACTIONS === "true" && githubRepoName ? `/${githubRepoName}/` : "/";
+// The site is served from the root of the custom domain hananihongo.com,
+// so the Vite base must stay "/" (a repo-name base like /wendyjapanese/
+// breaks all asset URLs on the custom domain).
+const base = "/";
 
 export default defineConfig({
   base,
