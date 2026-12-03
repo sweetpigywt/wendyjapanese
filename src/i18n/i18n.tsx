@@ -96,6 +96,15 @@ type Dict = {
     methods: { paypal: string; paypay: string; wechat: string; alipay: string; wise: string };
     descriptions: { paypal: string; paypay: string; wechat: string; alipay: string; wise: string };
   };
+  hub: {
+    gameTitle: string;
+    gameDesc: string;
+    gameCta: string;
+    estTitle: string;
+    estDesc: string;
+    estDescBanner: string;
+    estCta: string;
+  };
   booking: {
     nav: string;
     eyebrow: string;
@@ -269,6 +278,15 @@ const zh: Dict = {
       alipay: "支持中国大陆与多国支付宝，扫码完成转账。",
       wise: "国际汇款首选，费率低、到账快。",
     },
+  },
+  hub: {
+    gameTitle: "🎮 日语闯关",
+    gameDesc: "免费玩游戏学日语 · 五十音到N5",
+    gameCta: "开始闯关 →",
+    estTitle: "🎯 JLPT 估分｜N1-N5",
+    estDesc: "2026年12月6日考完，凭记忆逐题估分",
+    estDescBanner: "2026年12月6日考完当晚，凭记忆逐题估分",
+    estCta: "马上估分 →",
   },
   booking: {
     nav: "预约试听",
@@ -512,6 +530,15 @@ const en: Dict = {
       wise: "Best for international transfers — low fees, fast settlement.",
     },
   },
+  hub: {
+    gameTitle: "🎮 Japanese Quest",
+    gameDesc: "Learn Japanese by playing — free, from kana to N5",
+    gameCta: "Start playing →",
+    estTitle: "🎯 JLPT Score Estimator | N1-N5",
+    estDesc: "After the Dec 6, 2026 exam — estimate question by question from memory",
+    estDescBanner: "On the night of the Dec 6, 2026 exam — estimate question by question from memory",
+    estCta: "Estimate now →",
+  },
   booking: {
     nav: "Book a trial",
     eyebrow: "BOOKING · 予約",
@@ -754,6 +781,15 @@ const ja: Dict = {
       wise: "国際送金に最適。手数料が安く、着金も早いです。",
     },
   },
+  hub: {
+    gameTitle: "🎮 日本語チャレンジ",
+    gameDesc: "ゲームで楽しく日本語 · 五十音からN5まで",
+    gameCta: "チャレンジ開始 →",
+    estTitle: "🎯 JLPT スコア予想｜N1-N5",
+    estDesc: "2026年12月6日の試験後、記憶をもとに一問ずつ予想",
+    estDescBanner: "2026年12月6日の試験当夜、記憶をもとに一問ずつ予想",
+    estCta: "今すぐ予想 →",
+  },
   booking: {
     nav: "体験予約",
     eyebrow: "予約 · BOOKING",
@@ -995,6 +1031,15 @@ const fr: Dict = {
       alipay: "Disponible en Chine continentale et dans de nombreux pays — scannez le QR.",
       wise: "Idéal pour les virements internationaux — frais bas, exécution rapide.",
     },
+  },
+  hub: {
+    gameTitle: "🎮 Défi japonais",
+    gameDesc: "Apprends le japonais en jouant · gratuit, des kana au N5",
+    gameCta: "Commencer →",
+    estTitle: "🎯 Estimation JLPT | N1-N5",
+    estDesc: "Après l'examen du 6 décembre 2026, estime ton score question par question, de mémoire",
+    estDescBanner: "Le soir de l'examen du 6 décembre 2026, estime ton score question par question, de mémoire",
+    estCta: "Estimer →",
   },
   booking: {
     nav: "Réserver",
