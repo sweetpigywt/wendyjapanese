@@ -13,7 +13,6 @@ import {
   Star,
   MessageSquare,
   Phone,
-  Instagram,
   Menu,
   Wallet,
   CalendarCheck,
@@ -27,7 +26,7 @@ import { Reveal } from "@/components/Reveal";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Ticker } from "@/components/Ticker";
 import { CountUp } from "@/components/CountUp";
-import { SocialLinks, TikTokIcon, IG_URL, TIKTOK_URL, IG_HANDLE, TIKTOK_HANDLE } from "@/components/SocialLinks";
+import { SocialLinks, platformsForLang } from "@/components/SocialLinks";
 
 import { useI18n } from "@/i18n/i18n";
 import senseiPhoto from "@/assets/senseiPhoto";
@@ -560,33 +559,23 @@ const Index = () => {
               {t.social.title}
             </h2>
             <p className="mx-auto mt-4 max-w-xl font-bold leading-relaxed text-white/90">{t.social.subtitle}</p>
-            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-              <a
-                href={IG_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-ink px-6 py-4 text-left text-white shadow-[6px_6px_0_rgba(255,255,255,0.9)] transition-transform duration-200 hover:-translate-y-1"
-              >
-                <Instagram className="h-7 w-7 shrink-0" />
-                <span>
-                  <span className="block font-display text-lg font-extrabold leading-tight">{t.social.ig}</span>
-                  <span className="block text-xs font-bold text-white/60">{IG_HANDLE}</span>
-                </span>
-                <ArrowUpRight className="ml-3 h-5 w-5 transition-transform duration-200 group-hover:rotate-45" />
-              </a>
-              <a
-                href={TIKTOK_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-ink px-6 py-4 text-left text-white shadow-[6px_6px_0_rgba(255,255,255,0.9)] transition-transform duration-200 hover:-translate-y-1"
-              >
-                <TikTokIcon className="h-6 w-6 shrink-0" />
-                <span>
-                  <span className="block font-display text-lg font-extrabold leading-tight">{t.social.tiktok}</span>
-                  <span className="block text-xs font-bold text-white/60">{TIKTOK_HANDLE}</span>
-                </span>
-                <ArrowUpRight className="ml-3 h-5 w-5 transition-transform duration-200 group-hover:rotate-45" />
-              </a>
+            <div className="mt-9 flex flex-col flex-wrap justify-center gap-4 sm:flex-row">
+              {platformsForLang(lang).map((p) => (
+                <a
+                  key={p.key}
+                  href={p.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-ink px-6 py-4 text-left text-white shadow-[6px_6px_0_rgba(255,255,255,0.9)] transition-transform duration-200 hover:-translate-y-1"
+                >
+                  {p.icon(26)}
+                  <span>
+                    <span className="block font-display text-lg font-extrabold leading-tight">{p.name}</span>
+                    <span className="block text-xs font-bold text-white/60">{p.handle}</span>
+                  </span>
+                  <ArrowUpRight className="ml-3 h-5 w-5 transition-transform duration-200 group-hover:rotate-45" />
+                </a>
+              ))}
             </div>
           </Reveal>
         </div>
@@ -631,37 +620,25 @@ const Index = () => {
 
             <Reveal delay={150}>
               <div className="flex h-full flex-col gap-4">
+                {platformsForLang(lang).map((p, i) => (
                 <a
-                  href={IG_URL}
+                  key={p.key}
+                  href={p.url}
                   target="_blank"
                   rel="noreferrer"
                   className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-pink text-white">
-                    <Instagram className="h-5 w-5" />
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink ${["bg-pop-pink text-white", "bg-ink text-white", "bg-pop-blue text-ink", "bg-pop-yellow text-ink"][i % 4]}`}>
+                    {p.icon(20)}
                   </div>
                   <div>
-                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.social.ig}</div>
-                    <div className="font-display font-extrabold text-ink">{IG_HANDLE}</div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{p.name}</div>
+                    <div className="font-display font-extrabold text-ink">{p.handle}</div>
                   </div>
                   <ArrowUpRight className="ml-auto h-5 w-5 text-ink/40 transition-transform group-hover:rotate-45" />
                 </a>
+                ))}
 
-                <a
-                  href={TIKTOK_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-ink text-white">
-                    <TikTokIcon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.social.tiktok}</div>
-                    <div className="font-display font-extrabold text-ink">{TIKTOK_HANDLE}</div>
-                  </div>
-                  <ArrowUpRight className="ml-auto h-5 w-5 text-ink/40 transition-transform group-hover:rotate-45" />
-                </a>
 
                 <a href="mailto:wenty_y@hotmail.com" className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-blue text-ink">
