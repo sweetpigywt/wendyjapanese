@@ -14,11 +14,12 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { useI18n } from "@/i18n/i18n";
 import hanaLogo from "@/assets/hana-logo.svg";
 
-// Submissions are emailed straight to the teacher via FormSubmit.
-// NOTE: the matching Supabase table (trial_bookings) exists, but its live RLS
-// policies currently reject anonymous inserts, so email delivery is the
-// reliable path until those policies are applied in the Supabase dashboard.
-const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/hananihongo@muse.ai";
+// Submissions are emailed straight to the teacher via Web3Forms
+// (switched from FormSubmit on 2026-12-04 after repeated FormSubmit
+// server errors and multi-minute hangs). The access key is public by
+// design — it only lets visitors send mail TO the teacher's inbox.
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "543c2bc3-44b1-4d81-9800-c7bf0664404a";
 
 const WECHAT_ID = "JP_Teacher_Hana";
 
@@ -102,14 +103,15 @@ const Booking = () => {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 120000);
     try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: `[Hana Nihongo] Trial booking — ${name} — ${date} ${time} JST`,
-          _template: "table",
-          _cc: "wenty_y@hotmail.com",
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `[Hana Nihongo] Trial booking — ${name} — ${date} ${time} JST`,
+          from_name: "Hana Nihongo Website",
+          replyto: email,
           name,
           email,
           contact: contact || "-",
@@ -117,9 +119,12 @@ const Booking = () => {
           preferred_time: `${time} JST / student local: ${localSlotLabel(date, time)}`,
           notes: notes || "-",
           site_language: lang,
+          botcheck: "",
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json().catch(() => null)) as { success?: boolean } | null;
+      if (!data?.success) throw new Error("submit rejected");
       // Conversion tracking: booking submitted successfully (GA4 + Meta Pixel).
       const w = window as unknown as {
         gtag?: (...args: unknown[]) => void;
