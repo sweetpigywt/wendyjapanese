@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Copy, Check, Send } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -81,6 +81,10 @@ const Booking = () => {
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const successRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (sent) successRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [sent]);
   const [copied, setCopied] = useState(false);
 
   const slots = useMemo(() => slotsFor(date), [date]);
@@ -103,9 +107,12 @@ const Booking = () => {
     }
     setError(null);
     setSending(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 120000);
     try {
       const res = await fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           _subject: `[Hana Nihongo] Trial booking — ${name} — ${date} ${time} JST`,
@@ -130,9 +137,14 @@ const Booking = () => {
       if (typeof w.gtag === "function") w.gtag("event", "generate_lead");
       if (typeof w.fbq === "function") w.fbq("track", "Lead");
       setSent(true);
-    } catch {
-      setError(t.booking.errorSubmit);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        setError(t.booking.errorTimeout);
+      } else {
+        setError(t.booking.errorSubmit);
+      }
     } finally {
+      clearTimeout(timeoutId);
       setSending(false);
     }
   };
@@ -176,7 +188,10 @@ const Booking = () => {
         <Reveal delay={100}>
           <Card className="border-border bg-card p-6 shadow-card md:p-8">
             {sent ? (
-              <div className="text-center">
+              <div ref={successRef} className="text-center">
+                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#22c55e] text-white shadow-pop-sm">
+                  <Check className="h-9 w-9" strokeWidth={3} />
+                </div>
                 <p className="font-serif text-2xl font-bold text-sumi">{t.booking.success}</p>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
                   {t.booking.successDetail}
@@ -263,6 +278,9 @@ const Booking = () => {
                   <Send className="mr-2 h-4 w-4" />
                   {sending ? "…" : t.booking.submit}
                 </Button>
+                {sending && (
+                  <p className="animate-pulse text-center text-sm font-medium text-muted-foreground">{t.booking.sendingHint}</p>
+                )}
               </form>
             )}
           </Card>

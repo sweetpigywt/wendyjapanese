@@ -114,6 +114,8 @@ type Dict = {
     success: string;
     errorRequired: string;
     errorSubmit: string;
+    sendingHint: string;
+    errorTimeout: string;
     summaryTitle: string;
     successDetail: string;
     backupTitle: string;
@@ -289,6 +291,8 @@ const zh: Dict = {
     wechatCopyLabel: "微信号（点击复制）：JP_Teacher_Hana",
     errorRequired: "请填写姓名、邮箱、日期与时间段",
     errorSubmit: "预约未发送成功，请稍后再试或直接联系老师。",
+    sendingHint: "正在提交，请不要关闭页面 — 网络慢时可能需要 1–2 分钟。",
+    errorTimeout: "提交超时，可能已经提交成功了。请不要重复提交 — 请加微信 JP_Teacher_Hana 与老师确认。",
     summaryTitle: "你的预约信息",
     timeHint: "下拉显示的是您当地的时间（括号内为时区），日期按日本时间",
     pickDateFirst: "请先选择日期，可选时间段会根据当天显示。",
@@ -529,6 +533,8 @@ const en: Dict = {
     wechatCopyLabel: "WeChat ID (tap to copy): JP_Teacher_Hana",
     errorRequired: "Please fill in name, email, date and time slot",
     errorSubmit: "Booking could not be sent. Please try again later or contact me directly.",
+    sendingHint: "Submitting… please don't close this page — on a slow connection it can take 1–2 minutes.",
+    errorTimeout: "The submission timed out — it may already have gone through. Please don't submit again; message the teacher on WeChat (JP_Teacher_Hana) to confirm.",
     summaryTitle: "Your booking",
     timeHint: "Times are shown in your local timezone (GMT offset in brackets); dates are Japan dates",
     pickDateFirst: "Please pick a date first — available time slots appear based on the day.",
@@ -769,6 +775,8 @@ const ja: Dict = {
     wechatCopyLabel: "WeChat ID（タップでコピー）：JP_Teacher_Hana",
     errorRequired: "お名前・メール・日付・時間帯をご入力ください",
     errorSubmit: "予約を送信できませんでした。後ほど再試行するか、直接ご連絡ください。",
+    sendingHint: "送信中です。このページを閉じないでください — 回線が遅いと1〜2分かかることがあります。",
+    errorTimeout: "送信がタイムアウトしました — すでに届いている可能性があります。重複送信はせず、WeChat（JP_Teacher_Hana）で先生にご確認ください。",
     summaryTitle: "ご予約内容",
     timeHint: "表示はあなたの現地時間です（括弧内はタイムゾーン）。日付は日本の日付です",
     pickDateFirst: "まず日付を選択してください。曜日に応じて空き枠が表示されます。",
@@ -1009,6 +1017,8 @@ const fr: Dict = {
     wechatCopyLabel: "ID WeChat (toucher pour copier) : JP_Teacher_Hana",
     errorRequired: "Veuillez renseigner nom, email, date et créneau",
     errorSubmit: "La réservation n'a pas pu être envoyée. Réessayez plus tard ou contactez-moi directement.",
+    sendingHint: "Envoi en cours… ne fermez pas cette page — avec une connexion lente, cela peut prendre 1 à 2 minutes.",
+    errorTimeout: "L'envoi a expiré — il est peut-être déjà arrivé. Ne renvoyez pas le formulaire ; contactez la professeure sur WeChat (JP_Teacher_Hana) pour confirmer.",
     summaryTitle: "Votre réservation",
     timeHint: "Heures affichées dans votre fuseau horaire (décalage GMT entre parenthèses) ; dates du Japon",
     pickDateFirst: "Choisissez d'abord une date — les créneaux disponibles s'affichent selon le jour.",
