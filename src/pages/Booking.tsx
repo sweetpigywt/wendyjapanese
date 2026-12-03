@@ -12,7 +12,7 @@ import { Ticker } from "@/components/Ticker";
 import { SocialLinks } from "@/components/SocialLinks";
 
 import { useI18n } from "@/i18n/i18n";
-import hanaLogo from "@/assets/hana-logo.svg";
+import hanaLogo from "@/assets/hana-logo.png";
 
 type Entry = {
   code: string;
@@ -53,6 +53,15 @@ const ENTRIES: Entry[] = [
 // policies currently reject anonymous inserts, so email delivery is the
 // reliable path until those policies are applied in the Supabase dashboard.
 const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/hananihongo@muse.ai";
+
+// Auto-reply sent to the student right after a booking is submitted
+// (FormSubmit _autoresponse), worded per site language.
+const AUTORESPONSE: Record<string, string> = {
+  zh: "您好，我是 Hana 老师，您的免费试听课预约我已经收到啦 ✅ 请您耐心等待，我会在 24 小时内通过您留下的联系方式（微信 / LINE / WhatsApp）或邮箱联系您，确认上课时间。谢谢！—— Hana Nihongo 阿花日语",
+  en: "Hello, this is Hana. I've received your free trial lesson booking ✅ Please wait a little — I will contact you within 24 hours via the contact you provided (WeChat / LINE / WhatsApp) or by email to confirm your lesson time. Thank you! — Hana Nihongo",
+  ja: "こんにちは、ハナです。無料体験レッスンのご予約を受け付けました ✅ 24時間以内に、ご記入いただいた連絡先（WeChat / LINE / WhatsApp）またはメールでご連絡し、レッスンの日時を確定しますので、少しお待ちください。ありがとうございます！ — Hana Nihongo",
+  fr: "Bonjour, c'est Hana. J'ai bien reçu votre réservation de cours d'essai gratuit ✅ Je vous contacterai sous 24 heures via le contact que vous avez indiqué (WeChat / LINE / WhatsApp) ou par e-mail pour confirmer l'heure du cours. Merci de votre patience ! — Hana Nihongo",
+};
 const WECHAT_ID = "JP_Teacher_Hana";
 
 // Availability windows by weekday (0 = Sunday), JST — mirrors t.booking.availability
@@ -123,6 +132,8 @@ const Booking = () => {
         body: JSON.stringify({
           _subject: `[Hana Nihongo] Trial booking — ${name} — ${date} ${time} JST`,
           _template: "table",
+          _cc: "wenty_y@hotmail.com",
+          _autoresponse: AUTORESPONSE[lang] ?? AUTORESPONSE.en,
           name,
           email,
           contact: contact || "-",
