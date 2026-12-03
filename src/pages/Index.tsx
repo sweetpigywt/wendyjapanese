@@ -640,13 +640,13 @@ const Index = () => {
                 ))}
 
 
-                <a href="mailto:wenty_y@hotmail.com" className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
+                <a href="mailto:sweetpigywt@gmail.com" className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-blue text-ink">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
                     <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.emailLabel}</div>
-                    <div className="font-display font-extrabold text-ink">wenty_y@hotmail.com</div>
+                    <div className="font-display font-extrabold text-ink">sweetpigywt@gmail.com</div>
                   </div>
                 </a>
 
