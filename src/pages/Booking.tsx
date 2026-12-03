@@ -64,31 +64,44 @@ const AUTORESPONSE: Record<string, string> = {
 };
 const WECHAT_ID = "JP_Teacher_Hana";
 
-// Availability windows by weekday (0 = Sunday), JST — mirrors t.booking.availability
-const WINDOWS: Record<number, [number, number] | null> = {
-  0: [8 * 60, 23 * 60], // Sun 08:00–23:00
-  1: null, // Mon
-  2: [17 * 60 + 30, 23 * 60], // Tue 17:30–23:00
-  3: [17 * 60 + 30, 23 * 60], // Wed 17:30–23:00
-  4: null, // Thu
-  5: [17 * 60 + 30, 23 * 60], // Fri 17:30–23:00
-  6: [15 * 60, 23 * 60], // Sat 15:00–23:00
-};
+// Booking window: every day of the week, 09:00–22:00 JST.
+// Slot values stay in JST; the dropdown labels convert each slot into the
+// visitor's own local timezone with its GMT offset.
+const OPEN_MIN = 9 * 60; // 09:00 JST
+const CLOSE_MIN = 22 * 60; // 22:00 JST
 
 function slotsFor(dateStr: string): string[] {
   if (!dateStr) return [];
   const d = new Date(`${dateStr}T12:00:00`);
   if (Number.isNaN(d.getTime())) return [];
-  const win = WINDOWS[d.getDay()];
-  if (!win) return [];
-  const [start, end] = win;
   const out: string[] = [];
-  for (let m = start; m + 25 <= end; m += 30) {
+  for (let m = OPEN_MIN; m + 25 <= CLOSE_MIN; m += 30) {
     const hh = String(Math.floor(m / 60)).padStart(2, "0");
     const mm = String(m % 60).padStart(2, "0");
     out.push(`${hh}:${mm}`);
   }
   return out;
+}
+
+// Render one JST slot in the visitor's local timezone, e.g. "19:00 (GMT+8)".
+// When the local calendar date differs from the JST date, it is prefixed.
+function localSlotLabel(dateStr: string, jstTime: string): string {
+  const [y, mo, da] = dateStr.split("-").map(Number);
+  const [hh, mi] = jstTime.split(":").map(Number);
+  // JST is UTC+9 year-round, so the UTC instant is (JST minutes - 540).
+  const instant = new Date(Date.UTC(y, mo - 1, da, 0, hh * 60 + mi - 540));
+  const lhh = String(instant.getHours()).padStart(2, "0");
+  const lmi = String(instant.getMinutes()).padStart(2, "0");
+  const offMin = -instant.getTimezoneOffset();
+  const sign = offMin < 0 ? "-" : "+";
+  const abs = Math.abs(offMin);
+  const offH = Math.floor(abs / 60);
+  const offM = abs % 60;
+  const gmt = `GMT${sign}${offH}${offM ? `:${String(offM).padStart(2, "0")}` : ""}`;
+  const sameDay =
+    instant.getFullYear() === y && instant.getMonth() === mo - 1 && instant.getDate() === da;
+  const dayPrefix = sameDay ? "" : `${instant.getMonth() + 1}/${instant.getDate()} `;
+  return `${dayPrefix}${lhh}:${lmi} (${gmt})`;
 }
 
 const Booking = () => {
@@ -105,7 +118,6 @@ const Booking = () => {
   const [copied, setCopied] = useState(false);
 
   const slots = useMemo(() => slotsFor(date), [date]);
-  const dayClosed = date !== "" && slots.length === 0;
 
   const copyWechat = async () => {
     try {
@@ -138,7 +150,7 @@ const Booking = () => {
           email,
           contact: contact || "-",
           preferred_date: date,
-          preferred_time: `${time} JST`,
+          preferred_time: `${time} JST / student local: ${localSlotLabel(date, time)}`,
           notes: notes || "-",
           site_language: lang,
         }),
@@ -207,7 +219,7 @@ const Booking = () => {
                   <p className="mb-2 font-bold text-sumi">{t.booking.summaryTitle}</p>
                   <p>{t.booking.name}: {name}</p>
                   <p>{t.booking.date}: {date}</p>
-                  <p>{t.booking.time}: {time} JST</p>
+                  <p>{t.booking.time}: {time} JST (= {localSlotLabel(date, time)})</p>
                 </div>
                 <button
                   type="button"
@@ -252,21 +264,17 @@ const Booking = () => {
                       value={time}
                       onChange={(e) => setTime(e.target.value)}
                       required
-                      disabled={!date || dayClosed}
+                      disabled={!date}
                       className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <option value="">{date ? "" : t.booking.pickDateFirst}</option>
                       {slots.map((s) => (
-                        <option key={s} value={s}>{s}</option>
+                        <option key={s} value={s}>{localSlotLabel(date, s)}</option>
                       ))}
                     </select>
                   </div>
                 </div>
-                {dayClosed ? (
-                  <p className="text-sm text-sakura">{t.booking.dayUnavailable}</p>
-                ) : (
-                  <p className="text-xs text-muted-foreground">{t.booking.timeHint}</p>
-                )}
+                <p className="text-xs text-muted-foreground">{t.booking.timeHint}</p>
                 <div className="grid gap-2">
                   <Label htmlFor="bk-notes">{t.booking.notes}</Label>
                   <Textarea id="bk-notes" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t.booking.notesPh} rows={3} />
