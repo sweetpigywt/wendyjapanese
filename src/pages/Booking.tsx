@@ -12,7 +12,7 @@ import { Ticker } from "@/components/Ticker";
 import { SocialLinks } from "@/components/SocialLinks";
 
 import { useI18n } from "@/i18n/i18n";
-import hanaLogo from "@/assets/hana-logo.png";
+import hanaLogo from "@/assets/hana-logo.svg";
 
 type Entry = {
   code: string;
