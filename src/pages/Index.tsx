@@ -5,14 +5,11 @@ import {
   Mic,
   Sparkles,
   Mail,
-  MessageCircle,
   ArrowRight,
   ArrowUpRight,
   GraduationCap,
   Globe2,
   Star,
-  MessageSquare,
-  Phone,
   Menu,
   Wallet,
   CalendarCheck,
@@ -26,7 +23,7 @@ import { Reveal } from "@/components/Reveal";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Ticker } from "@/components/Ticker";
 import { CountUp } from "@/components/CountUp";
-import { SocialLinks, platformsForLang } from "@/components/SocialLinks";
+import { SocialLinks, platformsForLang, LineIcon, WeChatIcon, WhatsAppIcon } from "@/components/SocialLinks";
 
 import { useI18n } from "@/i18n/i18n";
 import senseiPhoto from "@/assets/senseiPhoto";
@@ -632,6 +629,37 @@ const Index = () => {
 
             <Reveal delay={150} className="order-1 md:order-2">
               <div className="flex h-full flex-col gap-4">
+                <a href="https://line.me/ti/p/QQ17Cz-yW_" target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-[#00C300] text-white">
+                    <LineIcon className="h-7 w-7" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.lineLabel}</div>
+                    <div className="font-display font-extrabold text-ink">QQ17Cz-yW_</div>
+                  </div>
+                </a>
+
+                <button type="button" onClick={() => setQrOpen("wechat")} className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 text-left shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-[#07C160] text-white">
+                    <WeChatIcon className="h-7 w-7" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.wechatLabel}</div>
+                    <div className="font-display font-extrabold text-ink">JP_Teacher_Hana</div>
+                    <div className="text-xs font-bold text-ink/50">{t.contact.scanQr}</div>
+                  </div>
+                </button>
+
+                <button type="button" onClick={() => setQrOpen("whatsapp")} className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 text-left shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-[#25D366] text-white">
+                    <WhatsAppIcon className="h-7 w-7" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.whatsappLabel}</div>
+                    <div className="font-display font-extrabold text-ink">Wendy FLORITA · {t.contact.scanQr}</div>
+                  </div>
+                </button>
+
                 {platformsForLang(lang).map((p, i) => (
                 <a
                   key={p.key}
@@ -661,37 +689,6 @@ const Index = () => {
                     <div className="font-display font-extrabold text-ink">sweetpigywt@gmail.com</div>
                   </div>
                 </a>
-
-                <a href="https://line.me/ti/p/QQ17Cz-yW_" target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-yellow text-ink">
-                    <MessageSquare className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.lineLabel}</div>
-                    <div className="font-display font-extrabold text-ink">QQ17Cz-yW_</div>
-                  </div>
-                </a>
-
-                <button type="button" onClick={() => setQrOpen("wechat")} className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 text-left shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-pink text-white">
-                    <MessageCircle className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.wechatLabel}</div>
-                    <div className="font-display font-extrabold text-ink">JP_Teacher_Hana</div>
-                    <div className="text-xs font-bold text-ink/50">{t.contact.scanQr}</div>
-                  </div>
-                </button>
-
-                <button type="button" onClick={() => setQrOpen("whatsapp")} className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 text-left shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-blue text-ink">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.whatsappLabel}</div>
-                    <div className="font-display font-extrabold text-ink">Wendy FLORITA · {t.contact.scanQr}</div>
-                  </div>
-                </button>
 
                 <Card className="mt-auto rounded-[1.4rem] border-[3px] border-ink bg-pop-blue p-6 shadow-pop">
                   <p className="font-display text-base font-extrabold leading-relaxed text-ink">{t.contact.quote}</p>
