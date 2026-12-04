@@ -412,7 +412,7 @@ const zh: Dict = {
           heading: "零基础小班团课",
           description: "专为零基础新手准备的小班课，需满 3 人成班，互动氛围更轻松。",
           items: [
-            { label: "2 小时团课（3 人）", price: "RMB 500", note: "三人总价" },
+            { label: "2 小时团课（3 人）", price: "RMB 400", note: "三人总价" },
             { label: "每增加 1 人", price: "RMB 50", note: "在单次课价格基础上加收" },
           ],
         },
@@ -673,7 +673,7 @@ const en: Dict = {
           heading: "Beginner Small-Group Class",
           description: "A small group designed for absolute beginners — minimum 3 students to open the class.",
           items: [
-            { label: "2-hour group lesson (3 students)", price: "USD 75", note: "Total price for 3 people" },
+            { label: "2-hour group lesson (3 students)", price: "USD 60", note: "Total price for 3 people" },
             { label: "Each additional student", price: "USD 7", note: "Added to the single-lesson price" },
           ],
         },
@@ -934,7 +934,7 @@ const ja: Dict = {
           heading: "初心者向け少人数グループレッスン",
           description: "完全初心者の方を対象とした少人数クラス。3 名集まると開講でき、和やかな雰囲気で学べます。",
           items: [
-            { label: "2 時間グループレッスン（3 名）", price: "JPY 12,000", note: "3 名分の合計" },
+            { label: "2 時間グループレッスン（3 名）", price: "JPY 9,600", note: "3 名分の合計" },
             { label: "1 名追加ごと", price: "JPY 1,200", note: "単発レッスン料金に追加" },
           ],
         },
@@ -1195,7 +1195,7 @@ const fr: Dict = {
           heading: "Cours en petit groupe pour débutants",
           description: "Cours conçu pour les vrais débutants — minimum 3 élèves pour ouvrir la classe, ambiance conviviale.",
           items: [
-            { label: "Cours en groupe de 2 h (3 élèves)", price: "EUR 69", note: "Prix total pour 3 personnes" },
+            { label: "Cours en groupe de 2 h (3 élèves)", price: "EUR 55", note: "Prix total pour 3 personnes" },
             { label: "Par élève supplémentaire", price: "EUR 7", note: "En plus du prix du cours à la séance" },
           ],
         },
