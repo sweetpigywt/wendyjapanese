@@ -592,6 +592,18 @@ const Index = () => {
             </div>
           </Reveal>
 
+          <Reveal>
+            <Card className="mx-auto mb-10 max-w-3xl rounded-[1.4rem] border-[3px] border-ink bg-pop-yellow p-6 text-left shadow-pop">
+              <h3 className="font-display text-lg font-extrabold text-ink md:text-xl">{t.contact.addMeTitle}</h3>
+              <p className="mt-2 font-medium leading-relaxed text-ink/70">{t.contact.addMeIntro}</p>
+              <ul className="mt-3 space-y-1.5 font-medium leading-relaxed text-ink">
+                {t.contact.addMeItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Card>
+          </Reveal>
+
           <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
             <Reveal className="order-2 md:order-1">
               <Card className="overflow-hidden rounded-[1.4rem] border-[3px] border-ink bg-white p-0 shadow-pop">
