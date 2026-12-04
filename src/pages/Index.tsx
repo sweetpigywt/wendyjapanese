@@ -4,7 +4,6 @@ import {
   BookOpen,
   Mic,
   Sparkles,
-  Mail,
   ArrowRight,
   ArrowUpRight,
   GraduationCap,
@@ -23,7 +22,7 @@ import { Reveal } from "@/components/Reveal";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Ticker } from "@/components/Ticker";
 import { CountUp } from "@/components/CountUp";
-import { SocialLinks, platformsForLang, LineIcon, WeChatIcon, WhatsAppIcon } from "@/components/SocialLinks";
+import { SocialLinks, platformsForLang, LineIcon, WeChatIcon, WhatsAppIcon, GmailIcon } from "@/components/SocialLinks";
 
 import { useI18n } from "@/i18n/i18n";
 import senseiPhoto from "@/assets/senseiPhoto";
@@ -668,8 +667,8 @@ const Index = () => {
                   rel="noreferrer"
                   className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink ${["bg-pop-pink text-white", "bg-ink text-white", "bg-pop-blue text-ink", "bg-pop-yellow text-ink"][i % 4]}`}>
-                    {p.icon(20)}
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink ${p.tile}`}>
+                    {p.icon(28)}
                   </div>
                   <div>
                     <div className="text-xs font-bold tracking-wider text-ink/50">{p.name}</div>
@@ -681,8 +680,8 @@ const Index = () => {
 
 
                 <a href="mailto:sweetpigywt@gmail.com" className="group flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-white p-5 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pop-blue text-ink">
-                    <Mail className="h-5 w-5" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-[#EA4335] text-white">
+                    <GmailIcon className="h-7 w-7" />
                   </div>
                   <div>
                     <div className="text-xs font-bold tracking-wider text-ink/50">{t.contact.emailLabel}</div>
