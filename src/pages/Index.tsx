@@ -593,7 +593,7 @@ const Index = () => {
           </Reveal>
 
           <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
-            <Reveal>
+            <Reveal className="order-2 md:order-1">
               <Card className="overflow-hidden rounded-[1.4rem] border-[3px] border-ink bg-white p-0 shadow-pop">
                 <div className="flex items-center justify-between gap-3 border-b-[3px] border-ink bg-pop-yellow px-5 py-3">
                   <span className="font-display text-xs font-extrabold tracking-wider text-ink">Google Form</span>
@@ -618,7 +618,7 @@ const Index = () => {
               </Card>
             </Reveal>
 
-            <Reveal delay={150}>
+            <Reveal delay={150} className="order-1 md:order-2">
               <div className="flex h-full flex-col gap-4">
                 {platformsForLang(lang).map((p, i) => (
                 <a
