@@ -226,12 +226,6 @@ button { font: inherit; cursor: pointer; }
   margin: 10px 0 2px;
   word-break: keep-all;
 }
-.question-reading {
-  text-align: center;
-  color: var(--muted);
-  font-size: 16px;
-  margin: 0 0 4px;
-}
 .question-prompt { text-align: center; margin: 6px 0 18px; }
 
 .options {

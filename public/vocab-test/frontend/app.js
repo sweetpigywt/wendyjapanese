@@ -475,7 +475,6 @@ function renderQuestion() {
   $("progress-fill").style.width = ((currentIndex + 1) / TOTAL_QUESTIONS * 100) + "%";
   $("progress-bar").setAttribute("aria-valuenow", String(currentIndex + 1));
   $("quiz-word").textContent = q.word.word;
-  $("quiz-reading").textContent = q.word.reading || "";
   const ul = $("quiz-options");
   ul.innerHTML = "";
   q.options.forEach(opt => {
