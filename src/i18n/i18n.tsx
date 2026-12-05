@@ -107,6 +107,9 @@ type Dict = {
     estDesc: string;
     estDescBanner: string;
     estCta: string;
+    vocabTitle: string;
+    vocabDesc: string;
+    vocabCta: string;
   };
   booking: {
     nav: string;
@@ -297,6 +300,9 @@ const zh: Dict = {
     estDesc: "2026年12月6日考完，凭记忆逐题估分",
     estDescBanner: "2026年12月6日考完当晚，凭记忆逐题估分",
     estCta: "马上估分 →",
+    vocabTitle: "📚 日语词汇量测试",
+    vocabDesc: "60 道题，从 N5 到 N1 逐级测一测，估算你的日语词汇量",
+    vocabCta: "开始测试 →",
   },
   booking: {
     nav: "预约试听",
@@ -558,6 +564,9 @@ const en: Dict = {
     estDesc: "After the Dec 6, 2026 exam — estimate question by question from memory",
     estDescBanner: "On the night of the Dec 6, 2026 exam — estimate question by question from memory",
     estCta: "Estimate now →",
+    vocabTitle: "📚 Japanese Vocabulary Test",
+    vocabDesc: "60 questions from N5 to N1 — estimate your Japanese vocabulary size",
+    vocabCta: "Take the test →",
   },
   booking: {
     nav: "Book a trial",
@@ -819,6 +828,9 @@ const ja: Dict = {
     estDesc: "2026年12月6日の試験後、記憶をもとに一問ずつ予想",
     estDescBanner: "2026年12月6日の試験当夜、記憶をもとに一問ずつ予想",
     estCta: "今すぐ予想 →",
+    vocabTitle: "📚 日本語語彙量テスト",
+    vocabDesc: "N5からN1まで60問、あなたの日本語の語彙量を推定します",
+    vocabCta: "テスト開始 →",
   },
   booking: {
     nav: "体験予約",
@@ -1080,6 +1092,9 @@ const fr: Dict = {
     estDesc: "Après l'examen du 6 décembre 2026, estime ton score question par question, de mémoire",
     estDescBanner: "Le soir de l'examen du 6 décembre 2026, estime ton score question par question, de mémoire",
     estCta: "Estimer →",
+    vocabTitle: "📚 Test de vocabulaire japonais",
+    vocabDesc: "60 questions du N5 au N1 — estimez votre vocabulaire japonais",
+    vocabCta: "Commencer le test →",
   },
   booking: {
     nav: "Réserver",

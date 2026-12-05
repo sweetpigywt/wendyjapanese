@@ -239,6 +239,20 @@ const Index = () => {
                     {t.hub.estCta}
                   </span>
                 </a>
+                <a
+                  href="/vocab-test/"
+                  className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1 sm:col-span-2"
+                >
+                  <p className="font-display-zh text-2xl font-extrabold leading-tight text-ink">
+                    {t.hub.vocabTitle}
+                  </p>
+                  <p className="font-display-zh mt-2 text-sm font-bold leading-relaxed text-ink/70">
+                    {t.hub.vocabDesc}
+                  </p>
+                  <span className="mt-4 inline-block rounded-full border-[3px] border-ink bg-pop-blue px-5 py-2 font-display-zh text-sm font-extrabold text-white shadow-pop-sm">
+                    {t.hub.vocabCta}
+                  </span>
+                </a>
               </div>
             </Reveal>
 
@@ -273,31 +287,6 @@ const Index = () => {
               </div>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* JLPT score estimator entry */}
-      <section className="relative z-10 border-b-[3px] border-ink bg-white py-10 md:py-12">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <Reveal>
-            <a
-              href="https://sweetpigywt.github.io/hana-pack/?tab=jlpt"
-              className="block -rotate-1 rounded-[1.4rem] border-4 border-ink bg-pop-yellow p-6 text-center shadow-pop-lg transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 md:p-8"
-            >
-              <p className="font-display-zh text-3xl font-extrabold leading-tight text-[#E60012] md:text-5xl">
-                {t.hub.estTitle.replace("🎯 ", "")}
-              </p>
-              <p className="mt-3 font-display-zh text-base font-bold text-ink md:text-xl">
-                {t.hub.estDescBanner}
-              </p>
-              <p className="mt-1 text-xs font-bold tracking-wider text-ink/60">
-                JLPT SCORE ESTIMATOR · FILL IN FROM MEMORY, SEE IF YOU PASS
-              </p>
-              <span className="mt-5 inline-block rounded-full border-[3px] border-ink bg-[#E60012] px-6 py-2.5 font-display-zh text-base font-extrabold text-white shadow-pop">
-                {t.hub.estCta}
-              </span>
-            </a>
-          </Reveal>
         </div>
       </section>
 

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="meta.title">日语词汇量测试 | HanaNihongo</title>
+<meta name="description" content="60 道题，N5–N1 每级 12 题，估算你的日语词汇量。答完领取详细分析报告。">
+<link rel="stylesheet" href="styles.css">
+<!--
+  HanaNihongo 日语词汇量测试 — 独立运行版（无框架、无构建步骤）
+  使用方法：直接用浏览器打开本文件，或部署到任意静态托管。
+  词库：优先加载 ../lexicon/vocab-10000.json（完整词库，约 10000 词）；
+        若该文件暂时不存在，自动使用 app.js 内置的 60 条演示词跑通全流程。
+        正式运行时请确保完整词库已就位（见 README.md）。
+  密码门：密码不以明文写进前端，只校验 SHA-256 哈希占位符
+        （app.js 中的 PASSWORD_HASH）。纯前端密码门只是引流门槛，
+        不是强安全机制——有心人可查看本地存储与源码，详见 README.md。
+  引流链接：全站唯一对外链接在锁定页，指向 https://hananihongo.com/#contact。
+-->
+</head>
+<body>
+<main class="page">
+  <header class="topbar">
+    <div class="brand">HanaNihongo<small data-i18n="brand.sub">日语词汇量测试 · Japanese Vocabulary Test</small></div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" id="lang-zh" aria-pressed="true">中文</button>
+      <button type="button" id="lang-en" aria-pressed="false">English</button>
+      <button type="button" id="lang-ja" disabled title="待校对 / TODO - pending review">日本語</button>
+      <button type="button" id="lang-fr" disabled title="待校对 / TODO - pending review">Français</button>
+    </div>
+  </header>
+
+  <!-- ============ 开始页 ============ -->
+  <section id="screen-start" class="card" aria-labelledby="start-title">
+    <span class="eyebrow" data-i18n="start.eyebrow">N5 – N1 · 60 题</span>
+    <h1 id="start-title" data-i18n="start.title">测一测，你的日语词汇量有多少？</h1>
+    <p data-i18n="start.intro">60 道四选一词义题，从 N5 到 N1 逐级进行。每级 12 题，答题中不会告诉你对错，答完生成详细分析报告。</p>
+    <ul class="meta-list">
+      <li data-i18n="start.metaQuestions">60 道题</li>
+      <li data-i18n="start.metaTime">约 10 分钟</li>
+      <li data-i18n="start.metaLevels">N5–N1 各 12 题</li>
+      <li data-i18n="start.metaNoPeek">答题中不公布答案</li>
+    </ul>
+
+    <div class="model-box">
+      <strong data-i18n="model.title">估算方法（透明公开）</strong>
+      <p data-i18n="model.body">我们按各级别的增量词池（N5 约 800、N4 约 700、N3 约 2,250、N2 约 2,250、N1 约 4,000，合计约 10,000）乘以该级别的校正后答对率来估算总词汇量，并对四选一猜测做校正。</p>
+      <p><code data-i18n="model.formula">校正后得分 = (答对数 − 0.25 × 作答数) ÷ 0.75，负值按 0 计</code></p>
+      <p class="small muted" data-i18n="model.note">“作答数”指排除了“不知道”的四选一作答数；选“不知道”不计入猜测校正，但计为该词未掌握。每级只抽 12 题，样本很小，所以报告给出的是估计值与不确定范围，不是精确词数，请按区间理解。</p>
+    </div>
+
+    <p class="source-note"><span id="lexicon-status" data-i18n="start.lexiconLoading">正在加载词库…</span></p>
+
+    <div class="btn-row">
+      <button type="button" id="btn-start" class="btn btn-primary btn-block" data-i18n="start.cta">开始测试 →</button>
+    </div>
+    <p class="small muted" id="resume-note" hidden></p>
+  </section>
+
+  <!-- ============ 答题页 ============ -->
+  <section id="screen-quiz" class="card hidden" aria-labelledby="quiz-word">
+    <div class="progress-wrap">
+      <div class="progress-text">
+        <span><span class="level-badge" id="quiz-level">N5</span> <span id="quiz-counter">第 1 / 60 题</span></span>
+        <span id="quiz-level-progress">N5：1 / 12</span>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="1" id="progress-bar"><div id="progress-fill" style="width: 1.6%"></div></div>
+    </div>
+
+    <p class="question-word" id="quiz-word">—</p>
+    <p class="question-reading" id="quiz-reading">—</p>
+    <p class="question-prompt" data-i18n="quiz.prompt">这个词是什么意思？请选择一个最接近的释义。</p>
+
+    <ul class="options" id="quiz-options"></ul>
+    <button type="button" id="btn-dont-know" class="dont-know-btn" data-i18n="quiz.dontKnow">不知道</button>
+    <p class="small muted quiz-note" data-i18n="quiz.note">选完自动进入下一题；答题中不公布正确答案。</p>
+  </section>
+
+  <!-- ============ 锁定页 ============ -->
+  <!-- 锁定页只显示“报告已生成”，不提前显示估算词汇量、级别分布、错词等。
+       全页唯一对外链接：指向 https://hananihongo.com/#contact 的引流按钮。
+       密码输入框与解锁按钮不算引流链接。不要在此页添加其他社交或推广链接。 -->
+  <section id="screen-locked" class="card locked-card hidden" aria-labelledby="locked-title">
+    <div class="locked-icon" aria-hidden="true">🔒</div>
+    <h2 id="locked-title" data-i18n="locked.title">详细分析报告已生成</h2>
+    <p data-i18n="locked.body">你的 60 题已全部完成，详细分析报告已生成。请加阿花老师领取报告密码，输入密码后即可查看完整报告。</p>
+    <p>
+      <a class="btn btn-primary" id="contact-link" href="https://hananihongo.com/#contact" data-i18n="locked.contactCta">加阿花老师领取报告密码 →</a>
+    </p>
+    <form id="unlock-form" autocomplete="off">
+      <div class="password-row">
+        <label class="hidden" for="password-input" data-i18n="locked.passwordLabel">报告密码</label>
+        <input type="password" id="password-input" data-i18n-ph="locked.passwordPlaceholder" placeholder="请输入报告密码" autocomplete="off">
+        <button type="submit" id="btn-unlock" class="btn btn-primary" data-i18n="locked.unlock">解锁报告</button>
+      </div>
+      <p class="form-error" id="unlock-error" role="alert" aria-live="polite"></p>
+    </form>
+    <p class="small muted" id="locked-meta"></p>
+    <div class="btn-row">
+      <button type="button" id="btn-retake-locked" class="btn btn-ghost" data-i18n="common.retake">重新测试</button>
+    </div>
+  </section>
+
+  <!-- ============ 完整报告页 ============ -->
+  <section id="screen-report" class="card hidden" aria-labelledby="report-title">
+    <span class="eyebrow" data-i18n="report.eyebrow">你的详细分析报告</span>
+    <h2 id="report-title" data-i18n="report.title">词汇量报告</h2>
+    <div class="report-hero">
+      <div class="big-number" id="report-total">—</div>
+      <p class="range" id="report-range">—</p>
+      <p class="small muted" data-i18n="report.rangeNote">这是估计值与不确定范围，不是精确词数；每级只抽 12 题，请按区间理解。</p>
+    </div>
+
+    <h3 data-i18n="report.levelTitle">各级别掌握率</h3>
+    <table class="level-table">
+      <thead>
+        <tr>
+          <th data-i18n="report.colLevel">级别</th>
+          <th data-i18n="report.colMastery">掌握率（校正后）</th>
+          <th data-i18n="report.colRaw">原始答对</th>
+          <th data-i18n="report.colEstimate">估算掌握词数</th>
+        </tr>
+      </thead>
+      <tbody id="report-levels"></tbody>
+    </table>
+    <p id="report-weak"></p>
+
+    <h3 data-i18n="report.reviewTitle">需要复习的词</h3>
+    <p class="small muted" data-i18n="report.reviewNote">以下为答错或选了“不知道”的词，含读音与释义。</p>
+    <ul class="review-list" id="report-review"></ul>
+    <p id="report-review-empty" class="muted" hidden></p>
+
+    <h3 data-i18n="report.adviceTitle">学习建议</h3>
+    <ul class="advice-list" id="report-advice"></ul>
+
+    <div class="model-box">
+      <strong data-i18n="model.titleShort">估算方法</strong>
+      <p class="small" data-i18n="model.bodyShort">按各级别增量词池乘以校正后答对率求和；四选一猜测校正公式为 (答对数 − 0.25 × 作答数) ÷ 0.75，负值按 0 计；范围由每级 12 题的二项抽样误差合成。</p>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="btn-retake-report" class="btn btn-ghost" data-i18n="common.retake">重新测试</button>
+      <button type="button" id="btn-back-start" class="btn btn-ghost" data-i18n="common.backStart">返回首页</button>
+    </div>
+  </section>
+
+  <p class="footer" data-i18n="footer.note">HanaNihongo · 词汇量测试结果仅供学习参考</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
