@@ -378,3 +378,7 @@ button { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* 声音开关 */
+.sound-toggle { position: fixed; right: 14px; bottom: 14px; z-index: 50; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #2b2118; background: #ffde00; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 2px 2px 0 #2b2118; }
+.sound-toggle:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #2b2118; }

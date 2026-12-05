@@ -706,3 +706,104 @@ document.addEventListener("DOMContentLoaded", async () => {
     note.after(goBtn);
   }
 });
+
+/* ===== 点击音效 + 背景音乐（quiz 系列 BGM） ===== */
+(function () {
+  var MUTE_KEY = "hananihongo_vocab_muted";
+  var muted = false;
+  try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch (e) {}
+  var audioCtx = null;
+  var bgm = null;
+  var bgmStarted = false;
+
+  function ensureCtx() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playPop(isOption) {
+    if (muted) return;
+    var ctx = ensureCtx();
+    if (!ctx) return;
+    var t = ctx.currentTime;
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(isOption ? 740 : 620, t);
+    osc.frequency.exponentialRampToValueAtTime(isOption ? 520 : 440, t + 0.07);
+    gain.gain.setValueAtTime(0.12, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.1);
+  }
+
+  var bgmLoading = false;
+  function startBgm() {
+    if (muted || bgmStarted || bgmLoading) return;
+    if (bgm) { playBgm(); return; }
+    bgmLoading = true;
+    var s = document.createElement("script");
+    s.src = "bgm-data.js";
+    s.onload = function () {
+      bgmLoading = false;
+      if (window.__VOCAB_BGM__) {
+        bgm = new Audio(window.__VOCAB_BGM__);
+        bgm.loop = true;
+        bgm.volume = 0.18;
+        playBgm();
+      }
+    };
+    s.onerror = function () { bgmLoading = false; };
+    document.head.appendChild(s);
+  }
+
+  function playBgm() {
+    if (muted || !bgm) return;
+    var p = bgm.play();
+    if (p && p.then) {
+      p.then(function () { bgmStarted = true; }).catch(function () {});
+    } else {
+      bgmStarted = true;
+    }
+  }
+
+  function updateToggle() {
+    var btn = document.getElementById("btn-sound");
+    if (!btn) return;
+    btn.textContent = muted ? "🔇" : "🔊";
+    btn.setAttribute("aria-pressed", muted ? "true" : "false");
+    btn.title = muted ? "取消静音 / Unmute" : "静音 / Mute";
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("button") : null;
+    if (!btn || btn.disabled) return;
+    if (btn.id === "btn-sound") return;
+    playPop(btn.classList.contains("option-btn") || btn.id === "btn-dont-know");
+    startBgm();
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    updateToggle();
+    var btn = document.getElementById("btn-sound");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        muted = !muted;
+        try { localStorage.setItem(MUTE_KEY, muted ? "1" : "0"); } catch (e) {}
+        if (muted) {
+          if (bgm) bgm.pause();
+          bgmStarted = false;
+        } else {
+          playPop(false);
+          startBgm();
+        }
+        updateToggle();
+      });
+    }
+  });
+})();
