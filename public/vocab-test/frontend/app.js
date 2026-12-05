@@ -747,7 +747,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (bgm) { playBgm(); return; }
     bgmLoading = true;
     var s = document.createElement("script");
-    s.src = "bgm-data.js?v=20261206c";
+    s.src = "bgm-data.js?v=20261206d";
     s.onload = function () {
       bgmLoading = false;
       if (window.__VOCAB_BGM__) {
