@@ -212,7 +212,7 @@ const Index = () => {
               {/* Big first-screen entries: game + JLPT estimator */}
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <a
-                  href="https://sweetpigywt.github.io/hana-pack/"
+                  href="https://hananihongo.com/learn/"
                   className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
                 >
                   <p className="font-display-zh text-2xl font-extrabold leading-tight text-ink">
@@ -226,7 +226,7 @@ const Index = () => {
                   </span>
                 </a>
                 <a
-                  href="https://sweetpigywt.github.io/hana-pack/?tab=jlpt"
+                  href="https://hananihongo.com/learn/?tab=jlpt"
                   className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
                 >
                   <p className="font-display-zh text-2xl font-extrabold leading-tight text-[#E60012]">
