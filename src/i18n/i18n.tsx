@@ -99,6 +99,46 @@ type Dict = {
     methods: { paypal: string; paypay: string; wechat: string; alipay: string; wise: string };
     descriptions: { paypal: string; paypay: string; wechat: string; alipay: string; wise: string };
   };
+  buy: {
+    nav: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    back: string;
+    popular: string;
+    validity: string;
+    courses: { name: string; detail: string; price: string; note: string }[];
+    togetherTitle: string;
+    togetherSubtitle: string;
+    togetherItems: string[];
+    togetherNote: string;
+    groupTitle: string;
+    groupText: string;
+    referralTitle: string;
+    referralSubtitle: string;
+    referralHead: { buy: string; referrer: string; friend: string };
+    referralRows: { buy: string; referrer: string; friend: string }[];
+    referralRules: string[];
+    payTitle: string;
+    paySubtitle: string;
+    steps: string[];
+    termsTitle: string;
+    terms: string[];
+    legal: string;
+    stepLabels: string[];
+    next: string;
+    prev: string;
+    paidBtn: string;
+    amountLabel: string;
+    perHourLabel: string;
+    noteReminder: string;
+    freeText: string;
+    doneTitle: string;
+    doneText: string;
+    bookCta: string;
+    duoCourse: { name: string; detail: string; price: string; note: string };
+    duoPack: { name: string; detail: string; price: string; note: string };
+  };
   hub: {
     gameTitle: string;
     gameDesc: string;
@@ -314,6 +354,76 @@ const zh: Dict = {
       alipay: "支持中国大陆与多国支付宝，扫码完成转账。",
       wise: "国际汇款首选，费率低、到账快。",
     },
+  },
+  buy: {
+    nav: "购买课程",
+    eyebrow: "购买 · BUY",
+    title: "购买课程",
+    subtitle: "选好课包，扫码付款，备注写上姓名就可以开课。所有课包有效期 6 个月（自付款确认之日起）。",
+    back: "← 返回首页",
+    popular: "最受欢迎",
+    validity: "有效期 6 个月",
+    courses: [
+      { name: "体验课", detail: "25 分钟 · 1 对 1", price: "免费", note: "先预约，不用付款" },
+      { name: "单次课 · 1 小时", detail: "1 小时 · 1 对 1", price: "CNY ¥200 · JPY ¥4,800 · USD $30 · EUR €28", note: "" },
+      { name: "单次课 · 2 小时", detail: "2 小时 · 1 对 1", price: "CNY ¥400 · JPY ¥9,600 · USD $60 · EUR €55", note: "" },
+      { name: "10 小时课包", detail: "10 小时 · 可排 10×1 小时或 5×2 小时", price: "CNY ¥1,900 · JPY ¥45,600 · USD $285 · EUR €266", note: "比单买省 CNY ¥100" },
+      { name: "20 小时课包", detail: "20 小时 · 10×2 小时", price: "CNY ¥3,800 · JPY ¥91,200 · USD $567 · EUR €526", note: "比单买省 CNY ¥200" },
+      { name: "40 小时课包", detail: "40 小时 · 20×2 小时", price: "CNY ¥7,200 · JPY ¥172,800 · USD $1,075 · EUR €1,007", note: "比单买省 CNY ¥800" },
+    ],
+    togetherTitle: "和朋友一起学",
+    togetherSubtitle: "同上一节课，按总价平摊，人越多越划算。",
+    togetherItems: [
+      "双人班：2 人同上 2 小时，总价 CNY ¥400，两人平摊每人 ¥200",
+      "3 人小班：2 小时总价 CNY ¥400",
+      "第 4 人起：每增加 1 人，每节 +CNY ¥50",
+      "20 小时双人包：总价 CNY ¥3,800，两人平摊每人 ¥1,900，有效期 6 个月",
+    ],
+    togetherNote: "双人班 / 小班需要水平接近、同一进度一起上课；一人请假不单独补课，课时照常消耗。",
+    groupTitle: "双人成团 · 各上各的课",
+    groupText: "两个人一起报名，各自购买 10 小时或 20 小时课包，每人各送 1 小时。双人成团赠课不可与推荐奖励叠加，同一订单只能选一种优惠。",
+    referralTitle: "推荐有礼",
+    referralSubtitle: "把你的专属推荐码发给朋友，朋友首购课包，你们都有奖励课时。",
+    referralHead: { buy: "朋友首购", referrer: "介绍人得", friend: "朋友得" },
+    referralRows: [
+      { buy: "10 小时课包", referrer: "+1 小时免费课时", friend: "+30 分钟" },
+      { buy: "20 小时课包", referrer: "+2 小时免费课时", friend: "+1 小时" },
+      { buy: "40 小时课包", referrer: "+3 小时免费课时（封顶）", friend: "+1 小时" },
+    ],
+    referralRules: [
+      "仅限新学员的首次购买，每位新学员只能被推荐一次。",
+      "朋友完成第一节正式课、且付款满 7 天后，奖励课时到账。",
+      "奖励课时不可转赠、不可折现；付款时请在备注里写上推荐码，漏写无法补登。",
+    ],
+    payTitle: "付款方式",
+    paySubtitle: "暂不接受信用卡，请使用下面 5 种方式扫码付款。",
+    steps: [
+      "选好课程，确认对应金额",
+      "在下方选一种方式扫码付款（PayPal / PayPay / 微信支付 / 支付宝 / Wise）",
+      "付款备注里写上你的姓名，有推荐码请一并写上",
+      "把付款截图发给老师（微信 JP_Teacher_Hana）",
+      "老师确认到账后，课时记入你的账户，即可预约上课",
+    ],
+    termsTitle: "购买条款",
+    terms: [
+      "课包有效期：自付款确认之日起 6 个月，请在有效期内上完。",
+      "退款：未开课的课包，付款后 14 天内可全额退款；已开始上课的，按单次价 CNY ¥200 / 小时扣除已上课时后，退还余额。",
+      "推荐与赠送的奖励课时不可折现、不可转让。",
+    ],
+    legal: "根据日本《特定商取引法》，经营者信息与详细交易条件可在购买前向老师索取确认。",
+    stepLabels: ["选课程", "确认金额", "扫码付款", "完成确认"],
+    next: "下一步",
+    prev: "返回上一步",
+    paidBtn: "我已完成付款",
+    amountLabel: "应付金额",
+    perHourLabel: "折合每小时约",
+    noteReminder: "付款时请在备注里写上你的姓名，有推荐码请一并写上",
+    freeText: "体验课免费，不用付款，直接去预约页选时间就可以了。",
+    doneTitle: "最后一步：把付款截图发给老师确认",
+    doneText: "把付款截图发给老师即可（微信 JP_Teacher_Hana，或 LINE / WhatsApp 均可）。老师确认到账后，课时记入你的账户，有效期从确认日起 6 个月，之后就可以预约上课了。",
+    bookCta: "去预约上课",
+    duoCourse: { name: "双人班 · 2 小时", detail: "2 人同上 · 2 小时 · 总价", price: "CNY ¥400 · JPY ¥9,600 · USD $60 · EUR €55", note: "两人平摊每人 CNY ¥200" },
+    duoPack: { name: "双人 20 小时课包", detail: "2 人同上 · 20 小时 · 总价", price: "CNY ¥3,800 · JPY ¥91,200 · USD $567 · EUR €526", note: "两人平摊每人 CNY ¥1,900 · 有效期 6 个月" },
   },
   hub: {
     gameTitle: "🎮 日语闯关",
@@ -602,6 +712,76 @@ const en: Dict = {
       wise: "Best for international transfers — low fees, fast settlement.",
     },
   },
+  buy: {
+    nav: "Buy lessons",
+    eyebrow: "BUY · 購入",
+    title: "Buy lessons",
+    subtitle: "Pick a package, scan to pay, and put your name in the payment note — that's it. All packages are valid for 6 months from the day payment is confirmed.",
+    back: "← Back to home",
+    popular: "Most popular",
+    validity: "Valid 6 months",
+    courses: [
+      { name: "Trial lesson", detail: "25 minutes · 1-on-1", price: "Free", note: "Book first — no payment needed" },
+      { name: "Single lesson · 1 hour", detail: "1 hour · 1-on-1", price: "CNY ¥200 · JPY ¥4,800 · USD $30 · EUR €28", note: "" },
+      { name: "Single lesson · 2 hours", detail: "2 hours · 1-on-1", price: "CNY ¥400 · JPY ¥9,600 · USD $60 · EUR €55", note: "" },
+      { name: "10-hour package", detail: "10 hours · 10×1 hour or 5×2 hours", price: "CNY ¥1,900 · JPY ¥45,600 · USD $285 · EUR €266", note: "Save CNY ¥100 vs single lessons" },
+      { name: "20-hour package", detail: "20 hours · 10×2 hours", price: "CNY ¥3,800 · JPY ¥91,200 · USD $567 · EUR €526", note: "Save CNY ¥200 vs single lessons" },
+      { name: "40-hour package", detail: "40 hours · 20×2 hours", price: "CNY ¥7,200 · JPY ¥172,800 · USD $1,075 · EUR €1,007", note: "Save CNY ¥800 vs single lessons" },
+    ],
+    togetherTitle: "Learn together with a friend",
+    togetherSubtitle: "Share the same lesson and split one total price — the more friends, the better the deal.",
+    togetherItems: [
+      "Duo class: 2 people, 2 hours together — CNY ¥400 total, split CNY ¥200 each",
+      "3-person small group: 2 hours — CNY ¥400 total",
+      "From the 4th person: +CNY ¥50 per person, per lesson",
+      "20-hour duo package: CNY ¥3,800 total, split CNY ¥1,900 each, valid 6 months",
+    ],
+    togetherNote: "Duo / small-group lessons need a similar level and the same pace in one shared lesson; if one person is absent there is no separate make-up lesson and the lesson hour is still counted as used.",
+    groupTitle: "Pair up · separate lessons",
+    groupText: "Sign up together and each buy a 10-hour or 20-hour package — you each get 1 extra hour free. This bonus cannot be combined with referral rewards; one offer per order.",
+    referralTitle: "Refer a friend",
+    referralSubtitle: "Share your personal referral code — when your friend buys their first package, you both earn free lesson time.",
+    referralHead: { buy: "Friend's first purchase", referrer: "You get", friend: "Friend gets" },
+    referralRows: [
+      { buy: "10-hour package", referrer: "+1 free hour", friend: "+30 minutes" },
+      { buy: "20-hour package", referrer: "+2 free hours", friend: "+1 hour" },
+      { buy: "40-hour package", referrer: "+3 free hours (max)", friend: "+1 hour" },
+    ],
+    referralRules: [
+      "New students' first purchase only; each new student can be referred only once.",
+      "Rewards are credited after your friend completes their first regular lesson and 7 days have passed since payment.",
+      "Reward hours cannot be transferred or exchanged for cash. Put the referral code in the payment note — it cannot be added afterwards.",
+    ],
+    payTitle: "Payment methods",
+    paySubtitle: "Credit cards are not accepted — please pay by scanning one of the 5 QR options below.",
+    steps: [
+      "Choose your course and check the amount",
+      "Scan to pay with one of the methods below (PayPal / PayPay / WeChat Pay / Alipay / Wise)",
+      "Put your name in the payment note — and your referral code if you have one",
+      "Send the payment screenshot to the teacher (WeChat: JP_Teacher_Hana)",
+      "Once payment is confirmed, the hours are added to your account and you can book lessons",
+    ],
+    termsTitle: "Terms",
+    terms: [
+      "Package validity: 6 months from the day payment is confirmed — please use your hours within that period.",
+      "Refunds: packages that have not started can be refunded in full within 14 days of payment. Once lessons have started, completed hours are deducted at the single-lesson rate of CNY ¥200/hour and the balance is refunded.",
+      "Referral and bonus hours cannot be exchanged for cash or transferred.",
+    ],
+    legal: "Under Japan's Act on Specified Commercial Transactions, the seller's details and full transaction terms are available from the teacher on request before purchase.",
+    stepLabels: ["Choose a course", "Check the amount", "Scan to pay", "Confirmation"],
+    next: "Next",
+    prev: "Back",
+    paidBtn: "I've paid",
+    amountLabel: "Amount due",
+    perHourLabel: "That's about per hour",
+    noteReminder: "Please put your name in the payment note — and your referral code if you have one",
+    freeText: "The trial lesson is free — no payment needed. Just pick a time on the booking page.",
+    doneTitle: "Last step: send your payment screenshot to the teacher",
+    doneText: "Send the payment screenshot to the teacher (WeChat: JP_Teacher_Hana, or LINE / WhatsApp). Once payment is confirmed, the hours are added to your account, valid for 6 months from the confirmation day, and you can book your lessons.",
+    bookCta: "Book a lesson",
+    duoCourse: { name: "Duo class · 2 hours", detail: "2 people together · 2 hours · total price", price: "CNY ¥400 · JPY ¥9,600 · USD $60 · EUR €55", note: "Split: CNY ¥200 each" },
+    duoPack: { name: "Duo 20-hour package", detail: "2 people together · 20 hours · total price", price: "CNY ¥3,800 · JPY ¥91,200 · USD $567 · EUR €526", note: "Split: CNY ¥1,900 each · valid 6 months" },
+  },
   hub: {
     gameTitle: "🎮 Japanese Quest",
     gameDesc: "Learn Japanese by playing — free, from kana to N5",
@@ -889,6 +1069,76 @@ const ja: Dict = {
       wise: "国際送金に最適。手数料が安く、着金も早いです。",
     },
   },
+  buy: {
+    nav: "レッスン購入",
+    eyebrow: "BUY · 購入",
+    title: "レッスンを購入する",
+    subtitle: "パックを選んでQRでお支払い、備考にお名前を書くだけでOKです。すべてのパックはお支払い確認日から6か月有効です。",
+    back: "← トップへ戻る",
+    popular: "一番人気",
+    validity: "有効期限6か月",
+    courses: [
+      { name: "体験レッスン", detail: "25分 · マンツーマン", price: "無料", note: "まずは予約だけ・お支払い不要" },
+      { name: "単発レッスン · 1時間", detail: "1時間 · マンツーマン", price: "CNY ¥200 · JPY ¥4,800 · USD $30 · EUR €28", note: "" },
+      { name: "単発レッスン · 2時間", detail: "2時間 · マンツーマン", price: "CNY ¥400 · JPY ¥9,600 · USD $60 · EUR €55", note: "" },
+      { name: "10時間パック", detail: "10時間 · 1時間×10回または2時間×5回", price: "CNY ¥1,900 · JPY ¥45,600 · USD $285 · EUR €266", note: "単発よりCNY ¥100お得" },
+      { name: "20時間パック", detail: "20時間 · 2時間×10回", price: "CNY ¥3,800 · JPY ¥91,200 · USD $567 · EUR €526", note: "単発よりCNY ¥200お得" },
+      { name: "40時間パック", detail: "40時間 · 2時間×20回", price: "CNY ¥7,200 · JPY ¥172,800 · USD $1,075 · EUR €1,007", note: "単発よりCNY ¥800お得" },
+    ],
+    togetherTitle: "友だちと一緒に学ぶ",
+    togetherSubtitle: "同じレッスンを一緒に受けて、合計料金を割り勘。人数が多いほどお得です。",
+    togetherItems: [
+      "ペアレッスン：2人で2時間、合計CNY ¥400（1人あたりCNY ¥200）",
+      "3人少人数クラス：2時間、合計CNY ¥400",
+      "4人目から：1人追加ごとに1回あたり+CNY ¥50",
+      "20時間ペアパック：合計CNY ¥3,800（1人あたりCNY ¥1,900）、有効期限6か月",
+    ],
+    togetherNote: "ペア／少人数レッスンは、レベルが近く同じ進度で一緒に受講することが条件です。1人が欠席した場合、個別の振替はなく、レッスン時間は消化扱いとなります。",
+    groupTitle: "ペア申込み · 別々のレッスン",
+    groupText: "2人で一緒に申し込み、それぞれ10時間または20時間パックを購入すると、お互いに1時間プレゼント。紹介特典との併用はできません（1注文につき1つの特典のみ）。",
+    referralTitle: "紹介特典",
+    referralSubtitle: "あなたの紹介コードを友だちに送って、友だちが初めてパックを購入すると、2人とも無料レッスン時間がもらえます。",
+    referralHead: { buy: "友だちの初回購入", referrer: "紹介者の特典", friend: "友だちの特典" },
+    referralRows: [
+      { buy: "10時間パック", referrer: "無料レッスン+1時間", friend: "+30分" },
+      { buy: "20時間パック", referrer: "無料レッスン+2時間", friend: "+1時間" },
+      { buy: "40時間パック", referrer: "無料レッスン+3時間（上限）", friend: "+1時間" },
+    ],
+    referralRules: [
+      "新規生徒の初回購入のみ対象です。1人の新規生徒が紹介を受けられるのは1回までです。",
+      "特典は、友だちが最初の通常レッスンを受講し、お支払いから7日が経過した後に付与されます。",
+      "特典時間の譲渡・現金化はできません。お支払いの備考に紹介コードをご記入ください（後からの追加はできません）。",
+    ],
+    payTitle: "お支払い方法",
+    paySubtitle: "クレジットカードはご利用いただけません。下記5つのQR決済からお選びください。",
+    steps: [
+      "コースを選んで金額を確認する",
+      "下記のいずれかの方法でQRを読み取ってお支払い（PayPal / PayPay / WeChat Pay / Alipay / Wise）",
+      "備考にお名前をご記入ください（紹介コードがある場合はあわせてご記入ください）",
+      "お支払い画面のスクリーンショットを先生へ送る（WeChat：JP_Teacher_Hana）",
+      "着金確認後、レッスン時間がアカウントに加算され、予約できるようになります",
+    ],
+    termsTitle: "ご購入にあたって",
+    terms: [
+      "パックの有効期限：お支払い確認日から6か月です。期限内にご受講ください。",
+      "返金：未受講のパックはお支払い後14日以内であれば全額返金します。受講開始後は、単発料金CNY ¥200／時間で受講済み分を差し引き、残額を返金します。",
+      "紹介・プレゼントの特典時間は現金化・譲渡できません。",
+    ],
+    legal: "特定商取引法に基づく事業者情報および取引条件の詳細は、ご購入前に先生へお問い合わせいただければご提示します。",
+    stepLabels: ["コースを選ぶ", "金額の確認", "QRで支払う", "確認して完了"],
+    next: "次へ",
+    prev: "戻る",
+    paidBtn: "支払いが完了しました",
+    amountLabel: "お支払い金額",
+    perHourLabel: "1時間あたり約",
+    noteReminder: "お支払いの際は備考にお名前をご記入ください。紹介コードがある場合はあわせてご記入ください",
+    freeText: "体験レッスンは無料です。お支払いは不要ですので、そのまま予約ページで日時をお選びください。",
+    doneTitle: "最後のステップ：支払い画面のスクリーンショットを先生へ送ってください",
+    doneText: "お支払い画面のスクリーンショットを先生へお送りください（WeChat：JP_Teacher_Hana、LINE／WhatsAppでも可）。着金確認後、レッスン時間がアカウントに加算されます（有効期限は確認日から6か月）。その後、レッスンを予約できます。",
+    bookCta: "レッスンを予約する",
+    duoCourse: { name: "ペアレッスン · 2時間", detail: "2人で受講 · 2時間 · 合計料金", price: "CNY ¥400 · JPY ¥9,600 · USD $60 · EUR €55", note: "割り勘で1人あたりCNY ¥200" },
+    duoPack: { name: "ペア20時間パック", detail: "2人で受講 · 20時間 · 合計料金", price: "CNY ¥3,800 · JPY ¥91,200 · USD $567 · EUR €526", note: "割り勘で1人あたりCNY ¥1,900 · 有効期限6か月" },
+  },
   hub: {
     gameTitle: "🎮 日本語チャレンジ",
     gameDesc: "ゲームで楽しく日本語 · 五十音からN5まで",
@@ -1175,6 +1425,76 @@ const fr: Dict = {
       alipay: "Disponible en Chine continentale et dans de nombreux pays — scannez le QR.",
       wise: "Idéal pour les virements internationaux — frais bas, exécution rapide.",
     },
+  },
+  buy: {
+    nav: "Acheter des cours",
+    eyebrow: "ACHAT · BUY",
+    title: "Acheter des cours",
+    subtitle: "Choisissez un pack, scannez pour payer et indiquez votre nom dans le motif du paiement. Tous les packs sont valables 6 mois à compter de la confirmation du paiement.",
+    back: "← Retour à l'accueil",
+    popular: "Le plus populaire",
+    validity: "Valable 6 mois",
+    courses: [
+      { name: "Cours d'essai", detail: "25 minutes · individuel", price: "Gratuit", note: "Réservez d'abord — aucun paiement requis" },
+      { name: "Cours unique · 1 heure", detail: "1 heure · individuel", price: "CNY ¥200 · JPY ¥4,800 · USD $30 · EUR €28", note: "" },
+      { name: "Cours unique · 2 heures", detail: "2 heures · individuel", price: "CNY ¥400 · JPY ¥9,600 · USD $60 · EUR €55", note: "" },
+      { name: "Pack 10 heures", detail: "10 heures · 10×1 heure ou 5×2 heures", price: "CNY ¥1,900 · JPY ¥45,600 · USD $285 · EUR €266", note: "CNY ¥100 de moins qu'à l'unité" },
+      { name: "Pack 20 heures", detail: "20 heures · 10×2 heures", price: "CNY ¥3,800 · JPY ¥91,200 · USD $567 · EUR €526", note: "CNY ¥200 de moins qu'à l'unité" },
+      { name: "Pack 40 heures", detail: "40 heures · 20×2 heures", price: "CNY ¥7,200 · JPY ¥172,800 · USD $1,075 · EUR €1,007", note: "CNY ¥800 de moins qu'à l'unité" },
+    ],
+    togetherTitle: "Apprendre avec un ami",
+    togetherSubtitle: "Suivez le même cours ensemble et partagez un prix total unique — plus vous êtes nombreux, plus c'est avantageux.",
+    togetherItems: [
+      "Cours en duo : 2 personnes, 2 heures ensemble — CNY ¥400 au total, soit CNY ¥200 par personne",
+      "Petit groupe de 3 : 2 heures — CNY ¥400 au total",
+      "À partir de la 4e personne : +CNY ¥50 par personne et par cours",
+      "Pack duo 20 heures : CNY ¥3,800 au total, soit CNY ¥1,900 par personne, valable 6 mois",
+    ],
+    togetherNote: "Les cours en duo / petit groupe supposent un niveau proche et une progression commune dans un même cours ; en cas d'absence d'une personne, il n'y a pas de cours de rattrapage séparé et l'heure est comptée comme utilisée.",
+    groupTitle: "Inscription à deux · cours séparés",
+    groupText: "Inscrivez-vous ensemble et achetez chacun un pack de 10 ou 20 heures : vous recevez chacun 1 heure offerte. Ce bonus n'est pas cumulable avec les récompenses de parrainage ; une seule offre par commande.",
+    referralTitle: "Parrainage",
+    referralSubtitle: "Partagez votre code de parrainage personnel : quand votre ami achète son premier pack, vous gagnez tous les deux des heures offertes.",
+    referralHead: { buy: "Premier achat de l'ami", referrer: "Vous recevez", friend: "L'ami reçoit" },
+    referralRows: [
+      { buy: "Pack 10 heures", referrer: "+1 heure offerte", friend: "+30 minutes" },
+      { buy: "Pack 20 heures", referrer: "+2 heures offertes", friend: "+1 heure" },
+      { buy: "Pack 40 heures", referrer: "+3 heures offertes (max)", friend: "+1 heure" },
+    ],
+    referralRules: [
+      "Premier achat des nouveaux élèves uniquement ; chaque nouvel élève ne peut être parrainé qu'une seule fois.",
+      "Les récompenses sont créditées après le premier cours régulier de votre ami et 7 jours après son paiement.",
+      "Les heures offertes ne sont ni transférables ni échangeables contre de l'argent. Indiquez le code de parrainage dans le motif du paiement — il ne pourra pas être ajouté après coup.",
+    ],
+    payTitle: "Moyens de paiement",
+    paySubtitle: "Les cartes bancaires ne sont pas acceptées — merci de payer en scannant l'une des 5 options QR ci-dessous.",
+    steps: [
+      "Choisissez votre cours et vérifiez le montant",
+      "Scannez pour payer avec l'un des moyens ci-dessous (PayPal / PayPay / WeChat Pay / Alipay / Wise)",
+      "Indiquez votre nom dans le motif du paiement — et votre code de parrainage si vous en avez un",
+      "Envoyez la capture d'écran du paiement à l'enseignante (WeChat : JP_Teacher_Hana)",
+      "Une fois le paiement confirmé, les heures sont ajoutées à votre compte et vous pouvez réserver vos cours",
+    ],
+    termsTitle: "Conditions",
+    terms: [
+      "Validité des packs : 6 mois à compter de la confirmation du paiement — merci d'utiliser vos heures dans ce délai.",
+      "Remboursements : les packs non commencés sont remboursables intégralement dans les 14 jours suivant le paiement. Une fois les cours commencés, les heures effectuées sont déduites au tarif unitaire de CNY ¥200/heure et le solde est remboursé.",
+      "Les heures de parrainage et les heures offertes ne sont ni échangeables contre de l'argent ni transférables.",
+    ],
+    legal: "Conformément à la loi japonaise sur les transactions commerciales spécifiées, les coordonnées du vendeur et les conditions complètes de vente peuvent être obtenues auprès de l'enseignante sur demande avant l'achat.",
+    stepLabels: ["Choisir un cours", "Vérifier le montant", "Scanner pour payer", "Confirmation"],
+    next: "Suivant",
+    prev: "Retour",
+    paidBtn: "J'ai payé",
+    amountLabel: "Montant à payer",
+    perHourLabel: "Soit environ par heure",
+    noteReminder: "Merci d'indiquer votre nom dans le motif du paiement — ainsi que votre code de parrainage si vous en avez un",
+    freeText: "Le cours d'essai est gratuit — aucun paiement requis. Choisissez simplement un horaire sur la page de réservation.",
+    doneTitle: "Dernière étape : envoyez votre capture de paiement à l'enseignante",
+    doneText: "Envoyez la capture d'écran du paiement à l'enseignante (WeChat : JP_Teacher_Hana, ou LINE / WhatsApp). Une fois le paiement confirmé, les heures sont ajoutées à votre compte, valables 6 mois à compter de la confirmation, et vous pouvez réserver vos cours.",
+    bookCta: "Réserver un cours",
+    duoCourse: { name: "Cours en duo · 2 heures", detail: "2 personnes ensemble · 2 heures · prix total", price: "CNY ¥400 · JPY ¥9,600 · USD $60 · EUR €55", note: "Soit CNY ¥200 par personne" },
+    duoPack: { name: "Pack duo 20 heures", detail: "2 personnes ensemble · 20 heures · prix total", price: "CNY ¥3,800 · JPY ¥91,200 · USD $567 · EUR €526", note: "Soit CNY ¥1,900 par personne · valable 6 mois" },
   },
   hub: {
     gameTitle: "🎮 Défi japonais",
