@@ -560,7 +560,7 @@ async function tryUnlock(event) {
   const err = $("unlock-error");
   const pw = input.value || "";
   if (!pw) { err.textContent = t("locked.emptyPassword"); return; }
-  if (!PASSWORD_HASH || PASSWORD_HASH === "9ded3c533be2b3f7bb090933900b3b70dba18bccddad962db1425d47a8561bbf") {
+  if (!PASSWORD_HASH || PASSWORD_HASH === "REPLACE_WITH_SHA256_HEX") {
     err.textContent = t("locked.notConfigured"); return;
   }
   const btn = $("btn-unlock");
