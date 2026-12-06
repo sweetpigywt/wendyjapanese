@@ -290,6 +290,31 @@ const Index = () => {
         </div>
       </section>
 
+      {/* New book entry (replaces the former JLPT estimator banner slot) */}
+      <section className="relative z-10 border-b-[3px] border-ink bg-white py-10 md:py-12">
+        <div className="mx-auto max-w-6xl px-4 md:px-6">
+          <Reveal>
+            <a
+              href="#books"
+              className="block -rotate-1 rounded-[1.4rem] border-4 border-ink bg-pop-yellow p-6 text-center shadow-pop-lg transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 md:p-8"
+            >
+              <p className="font-display-zh text-3xl font-extrabold leading-tight text-[#E60012] md:text-5xl">
+                {t.books.bannerTitle}
+              </p>
+              <p className="mt-3 font-display-zh text-base font-bold text-ink md:text-xl">
+                {t.books.bannerDesc}
+              </p>
+              <p className="mt-1 text-xs font-bold tracking-wider text-ink/60">
+                {t.books.bannerKicker}
+              </p>
+              <span className="mt-5 inline-block rounded-full border-[3px] border-ink bg-pop-pink px-6 py-2.5 font-display-zh text-base font-extrabold text-white shadow-pop">
+                {t.books.bannerCta}
+              </span>
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
       <Ticker />
 
       {/* About */}
@@ -528,6 +553,60 @@ const Index = () => {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Books */}
+      <section id="books" className="relative z-10 border-t-[3px] border-ink bg-white py-20 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 md:px-6">
+          <Reveal>
+            <div className="mb-14 text-center">
+              <Eyebrow color="bg-pop-pink">{t.books.sectionTag}</Eyebrow>
+              <h2 className="mt-5 font-display-zh text-3xl font-extrabold text-ink md:text-4xl">{t.books.sectionTitle}</h2>
+              <p className="mx-auto mt-4 max-w-2xl font-display-zh text-base font-bold leading-relaxed text-ink/70">
+                {t.books.sectionDesc}
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <Reveal>
+              <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-pop-yellow p-6 shadow-pop transition-transform duration-300 hover:-translate-y-1">
+                <span className="w-fit rounded-full border-2 border-ink bg-ink px-3 py-1 font-display-zh text-xs font-extrabold text-pop-yellow">
+                  {t.books.status}
+                </span>
+                <h3 className="mt-4 font-display-zh text-xl font-extrabold leading-snug text-ink">{t.books.b1Title}</h3>
+                <p className="mt-3 flex-1 text-sm font-medium leading-relaxed text-ink/70">{t.books.b1Desc}</p>
+                <p className="mt-5 font-display-zh text-lg font-extrabold text-[#E60012]">{t.books.b1Price}</p>
+                <p className="mt-1 text-xs font-bold text-ink/60">{t.books.b1Note}</p>
+              </Card>
+            </Reveal>
+            <Reveal delay={80}>
+              <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop transition-transform duration-300 hover:-translate-y-1">
+                <span className="w-fit rounded-full border-2 border-ink bg-ink px-3 py-1 font-display-zh text-xs font-extrabold text-white">
+                  {t.books.status}
+                </span>
+                <h3 className="mt-4 font-display-zh text-xl font-extrabold leading-snug text-ink">{t.books.b2Title}</h3>
+                <p className="mt-3 flex-1 text-sm font-medium leading-relaxed text-ink/70">{t.books.b2Desc}</p>
+                <div className="mt-5 space-y-1 font-display-zh text-base font-extrabold text-ink">
+                  <p>{t.books.b2PriceStd}</p>
+                  <p>{t.books.b2PriceDl}</p>
+                  <p className="text-[#E60012]">{t.books.b2PriceAudio}</p>
+                </div>
+              </Card>
+            </Reveal>
+            <Reveal delay={160}>
+              <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop transition-transform duration-300 hover:-translate-y-1">
+                <span className="w-fit rounded-full border-2 border-ink bg-ink px-3 py-1 font-display-zh text-xs font-extrabold text-white">
+                  {t.books.status}
+                </span>
+                <h3 className="mt-4 font-display-zh text-xl font-extrabold leading-snug text-ink">{t.books.b3Title}</h3>
+                <p className="mt-3 flex-1 text-sm font-medium leading-relaxed text-ink/70">{t.books.b3Desc}</p>
+                <p className="mt-5 font-display-zh text-lg font-extrabold text-[#E60012]">{t.books.b3Price}</p>
+                <p className="mt-1 text-xs font-bold text-ink/60">{t.books.b3Note}</p>
+              </Card>
+            </Reveal>
           </div>
         </div>
       </section>

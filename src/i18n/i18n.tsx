@@ -111,6 +111,29 @@ type Dict = {
     vocabDesc: string;
     vocabCta: string;
   };
+  books: {
+    bannerTitle: string;
+    bannerDesc: string;
+    bannerKicker: string;
+    bannerCta: string;
+    sectionTag: string;
+    sectionTitle: string;
+    sectionDesc: string;
+    status: string;
+    b1Title: string;
+    b1Desc: string;
+    b1Price: string;
+    b1Note: string;
+    b2Title: string;
+    b2Desc: string;
+    b2PriceStd: string;
+    b2PriceDl: string;
+    b2PriceAudio: string;
+    b3Title: string;
+    b3Desc: string;
+    b3Price: string;
+    b3Note: string;
+  };
   booking: {
     nav: string;
     eyebrow: string;
@@ -303,6 +326,29 @@ const zh: Dict = {
     vocabTitle: "📚 日语词汇量测试",
     vocabDesc: "60 道题，从 N5 到 N1 逐级测一测，估算你的日语词汇量",
     vocabCta: "开始测试 →",
+  },
+  books: {
+    bannerTitle: "《去日本玩，带这本就够了》",
+    bannerDesc: "来日本旅游必看的日语书 · 阿花日语 / Hana Nihongo 新书出炉",
+    bannerKicker: "NEW BOOK · 阿花日语新书",
+    bannerCta: "看看新书 →",
+    sectionTag: "新书 · BOOKS",
+    sectionTitle: "阿花日语的书",
+    sectionDesc: "都是阿花老师自己写的原创教材，即将开售，先睹为快。",
+    status: "即将开售",
+    b1Title: "《去日本玩，带这本就够了》",
+    b1Desc: "来日本旅游必看的日语书：全 8 章 96 句，按行程顺序排——机场入境、交通、酒店、吃饭、购物退税、问路、生病应急，翻到哪页用哪页。",
+    b1Price: "¥980 日元（KDP 电子书）",
+    b1Note: "语音版正在规划中",
+    b2Title: "配套《旅游日语背后的语法与单词》",
+    b2Desc: "把正本的每一句拆开讲透：71 个语法点逐个精讲，515 个场景单词。买正本的，建议一起带上。",
+    b2PriceStd: "标准版 ¥980 日元",
+    b2PriceDl: "官网下载版 ¥1,280 日元",
+    b2PriceAudio: "语音版 ¥1,780 日元",
+    b3Title: "《JLPT N4 汉字卡与书写练习包》",
+    b3Desc: "80 个 N4 汉字、8 个主题单元：汉字卡 + 笔顺描红 + 原创例句 + 单元自测，打印出来就能练。",
+    b3Price: "¥980 日元",
+    b3Note: "首发两周特价 ¥780 日元",
   },
   booking: {
     nav: "预约试听",
@@ -568,6 +614,29 @@ const en: Dict = {
     vocabDesc: "60 questions from N5 to N1 — estimate your Japanese vocabulary size",
     vocabCta: "Take the test →",
   },
+  books: {
+    bannerTitle: "Going to Japan? This Book Is All You Need",
+    bannerDesc: "Must-Know Japanese for Your Japan Trip — a brand-new book by Hana Nihongo",
+    bannerKicker: "NEW BOOK · BY HANA NIHONGO",
+    bannerCta: "See the book →",
+    sectionTag: "NEW BOOKS",
+    sectionTitle: "Books by Hana Nihongo",
+    sectionDesc: "Original study materials written by Hana herself — on sale very soon.",
+    status: "Coming soon",
+    b1Title: "Going to Japan? This Book Is All You Need",
+    b1Desc: "Must-know Japanese for your Japan trip: 8 chapters and 96 essential sentences in trip order — airport & immigration, transport, hotel, food, shopping & tax-free, directions, illness & emergencies.",
+    b1Price: "¥980 JPY (Kindle ebook)",
+    b1Note: "An audio edition is planned",
+    b2Title: "Companion: The Grammar & Words Behind Travel Japanese",
+    b2Desc: "Every sentence from the main book, taken apart: 71 grammar points explained one by one, plus 515 scene-based words. The perfect partner to the main book.",
+    b2PriceStd: "Standard edition ¥980 JPY",
+    b2PriceDl: "Website download edition ¥1,280 JPY",
+    b2PriceAudio: "Audio edition ¥1,780 JPY",
+    b3Title: "JLPT N4 Kanji Cards & Writing Practice Pack",
+    b3Desc: "80 N4 kanji in 8 themed units: kanji cards, stroke-order tracing, original example sentences and unit quizzes — print and practise.",
+    b3Price: "¥980 JPY",
+    b3Note: "Launch special: ¥780 JPY for the first two weeks",
+  },
   booking: {
     nav: "Book a trial",
     eyebrow: "BOOKING · 予約",
@@ -832,6 +901,29 @@ const ja: Dict = {
     vocabDesc: "N5からN1まで60問、あなたの日本語の語彙量を推定します",
     vocabCta: "テスト開始 →",
   },
+  books: {
+    bannerTitle: "『日本へ行くなら、この一冊で十分』",
+    bannerDesc: "日本旅行に必携の日本語ブック — ハナの日本語教室の新刊",
+    bannerKicker: "NEW BOOK · 阿花日语の新刊",
+    bannerCta: "本を見てみる →",
+    sectionTag: "新刊 · BOOKS",
+    sectionTitle: "阿花日语の本",
+    sectionDesc: "阿花先生自身が書いたオリジナル教材です。まもなく発売します。",
+    status: "近日発売",
+    b1Title: "『日本へ行くなら、この一冊で十分』",
+    b1Desc: "日本旅行必携の日本語：全8章・96の必須フレーズを旅程順に収録——空港・入国、交通、ホテル、食事、買い物と免税、道案内、病気と緊急時まで。",
+    b1Price: "980円（KDP電子書籍）",
+    b1Note: "音声版も計画中です",
+    b2Title: "配套『旅の日本語を解きほぐす 文法と単語』",
+    b2Desc: "正本の全センテンスを分解して解説：文法71項目を一つずつ丁寧に説明し、場面別単語515語を収録。正本とあわせてどうぞ。",
+    b2PriceStd: "標準版 980円",
+    b2PriceDl: "公式サイト・ダウンロード版 1,280円",
+    b2PriceAudio: "音声版 1,780円",
+    b3Title: "『JLPT N4 漢字カード＆書写練習パック』",
+    b3Desc: "N4必須漢字80字を8ユニットに：漢字カード、筆順なぞり書き、オリジナル例文、ユニットテスト付き。印刷してすぐ練習できます。",
+    b3Price: "980円",
+    b3Note: "発売記念：最初の2週間は780円",
+  },
   booking: {
     nav: "体験予約",
     eyebrow: "予約 · BOOKING",
@@ -1095,6 +1187,29 @@ const fr: Dict = {
     vocabTitle: "📚 Test de vocabulaire japonais",
     vocabDesc: "60 questions du N5 au N1 — estimez votre vocabulaire japonais",
     vocabCta: "Commencer le test →",
+  },
+  books: {
+    bannerTitle: "Going to Japan? This Book Is All You Need",
+    bannerDesc: "Le japonais indispensable pour votre voyage au Japon — le nouveau livre de Hana Nihongo",
+    bannerKicker: "NEW BOOK · BY HANA NIHONGO",
+    bannerCta: "Découvrir le livre →",
+    sectionTag: "NOUVEAUTÉS · BOOKS",
+    sectionTitle: "Les livres de Hana Nihongo",
+    sectionDesc: "Des supports originaux écrits par Hana elle-même — bientôt en vente.",
+    status: "Bientôt disponible",
+    b1Title: "Going to Japan? This Book Is All You Need",
+    b1Desc: "Le japonais essentiel pour votre voyage : 8 chapitres et 96 phrases indispensables, dans l'ordre du voyage — aéroport, transports, hôtel, repas, shopping et détaxe, directions, urgences.",
+    b1Price: "980 ¥ JPY (ebook Kindle)",
+    b1Note: "Une édition audio est prévue",
+    b2Title: "Companion: The Grammar & Words Behind Travel Japanese",
+    b2Desc: "Chaque phrase du livre principal décortiquée : 71 points de grammaire expliqués un par un et 515 mots classés par situation.",
+    b2PriceStd: "Édition standard 980 ¥ JPY",
+    b2PriceDl: "Édition téléchargeable 1 280 ¥ JPY",
+    b2PriceAudio: "Édition audio 1 780 ¥ JPY",
+    b3Title: "JLPT N4 Kanji Cards & Writing Practice Pack",
+    b3Desc: "80 kanji du N4 en 8 unités thématiques : cartes, tracé des traits, phrases d'exemple originales et quiz — à imprimer et à pratiquer.",
+    b3Price: "980 ¥ JPY",
+    b3Note: "Offre de lancement : 780 ¥ JPY pendant deux semaines",
   },
   booking: {
     nav: "Réserver",
