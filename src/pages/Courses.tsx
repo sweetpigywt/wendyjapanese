@@ -138,6 +138,14 @@ const Courses = () => {
             </Button>
           </div>
         </Reveal>
+
+        <Reveal>
+          <div className="mt-8 flex justify-center">
+            <Button asChild size="lg" className="bg-sakura px-10 py-6 text-base font-bold text-primary-foreground shadow-card transition-transform hover:-translate-y-0.5 hover:bg-sakura/90">
+              <Link to="/buy">{t.buy.nav} →</Link>
+            </Button>
+          </div>
+        </Reveal>
       </section>
 
       <footer className="relative z-10 border-t-[3px] border-ink bg-ink py-10 text-white">

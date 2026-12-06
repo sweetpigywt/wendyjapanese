@@ -92,7 +92,6 @@ const Index = () => {
       <Link to="/courses" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.courses}</Link>
       <a href="#contact" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.contact}</a>
       <Link to="/booking" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.booking.nav}</Link>
-      <Link to="/payments" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.payments.nav}</Link>
       <Link to="/buy" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.buy.nav}</Link>
     </>
   );
