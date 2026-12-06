@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Payments from "./pages/Payments.tsx";
+import Buy from "./pages/Buy.tsx";
 import Booking from "./pages/Booking.tsx";
 import Courses from "./pages/Courses.tsx";
 import Auth from "./pages/Auth.tsx";
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/wendyjapanese" element={<Index />} />
             <Route path="/payments" element={<Payments />} />
+            <Route path="/buy" element={<Buy />} />
             <Route path="/booking" element={<Booking />} />
             <Route path="/courses" element={<Courses />} />
             <Route path="/auth" element={<Auth />} />
