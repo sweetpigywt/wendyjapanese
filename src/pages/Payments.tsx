@@ -58,10 +58,10 @@ const Payments = () => {
   const forms = formsContent[lang] ?? formsContent.en;
 
   const priceConfirm: Record<string, string> = {
-    zh: "价格确认：10 节课包 ¥94,500 / $630 / 人民币 ¥4,500 / €580（2 小时 × 10 节）· 付款时请在备注里写上你的姓名",
-    en: "Price check: 10-lesson bundle ¥94,500 / $630 / RMB ¥4,500 / €580 (2 hours × 10 lessons) · Please put your name in the payment note",
-    ja: "料金確認：10回パック ¥94,500 / $630 / 人民元 ¥4,500 / €580（2時間 × 10回）· お支払いの際は備考にお名前をご記入ください",
-    fr: "Vérification du prix : pack de 10 cours ¥94,500 / $630 / RMB ¥4,500 / €580 (2 heures × 10) · Merci d'indiquer votre nom dans le motif du paiement",
+    zh: "价格确认：20 小时课包 ¥91,200 / $567 / 人民币 ¥3,800 / €526（2 小时 × 10 节，有效期 6 个月）· 付款时请在备注里写上你的姓名，有推荐码请一并写上",
+    en: "Price check: 20-hour package ¥91,200 / $567 / RMB ¥3,800 / €526 (2 hours × 10 lessons, valid 6 months) · Please put your name in the payment note, and your referral code if you have one",
+    ja: "料金確認：20時間パック ¥91,200 / $567 / 人民元 ¥3,800 / €526（2時間 × 10回、有効期限6か月）· お支払いの際は備考にお名前をご記入ください。紹介コードがある場合はあわせてご記入ください",
+    fr: "Vérification du prix : pack de 20 heures ¥91,200 / $567 / RMB ¥3,800 / €526 (2 heures × 10, valable 6 mois) · Merci d'indiquer votre nom dans le motif du paiement, ainsi que votre code de parrainage si vous en avez un",
   };
 
   const afterPay: Record<string, { title: string; primary: string; backup: string; copyLabel: string }> = {
@@ -146,6 +146,11 @@ const Payments = () => {
             <p className="mx-auto mt-4 max-w-2xl rounded-xl border border-sakura/40 bg-sakura/5 px-4 py-3 text-sm font-medium text-sumi">
               {priceConfirm[lang] ?? priceConfirm.en}
             </p>
+            <div className="mt-5">
+              <Button asChild className="bg-sakura text-primary-foreground hover:bg-sakura/90">
+                <Link to="/buy">{t.buy.nav} →</Link>
+              </Button>
+            </div>
           </div>
         </Reveal>
 
