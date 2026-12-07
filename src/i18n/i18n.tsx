@@ -150,6 +150,9 @@ type Dict = {
     vocabTitle: string;
     vocabDesc: string;
     vocabCta: string;
+    verbTitle: string;
+    verbDesc: string;
+    verbCta: string;
   };
   books: {
     bannerTitle: string;
@@ -436,6 +439,9 @@ const zh: Dict = {
     vocabTitle: "📚 日语词汇量测试",
     vocabDesc: "60 道题，从 N5 到 N1 逐级测一测，估算你的日语词汇量",
     vocabCta: "开始测试 →",
+    verbTitle: "🔤 动词变形训练器",
+    verbDesc: "40 个常用动词 · 7 种变形随机练，错题自动收录 — 带变形表和音效",
+    verbCta: "开始练习 →",
   },
   books: {
     bannerTitle: "《去日本玩，带这本就够了》",
@@ -793,6 +799,9 @@ const en: Dict = {
     vocabTitle: "📚 Japanese Vocabulary Test",
     vocabDesc: "60 questions from N5 to N1 — estimate your Japanese vocabulary size",
     vocabCta: "Take the test →",
+    verbTitle: "🔤 Verb Conjugation Trainer",
+    verbDesc: "40 common verbs · 7 forms in random drills, mistakes auto-saved — with a full conjugation table and sound effects",
+    verbCta: "Start training →",
   },
   books: {
     bannerTitle: "Going to Japan? This Book Is All You Need",
@@ -1150,6 +1159,9 @@ const ja: Dict = {
     vocabTitle: "📚 日本語語彙量テスト",
     vocabDesc: "N5からN1まで60問、あなたの日本語の語彙量を推定します",
     vocabCta: "テスト開始 →",
+    verbTitle: "🔤 動詞活用トレーナー",
+    verbDesc: "よく使う動詞40語 · 7つの活用をランダム練習、間違いは自動で記録 — 活用表とサウンド付き",
+    verbCta: "練習開始 →",
   },
   books: {
     bannerTitle: "『日本へ行くなら、この一冊で十分』",
@@ -1507,6 +1519,9 @@ const fr: Dict = {
     vocabTitle: "📚 Test de vocabulaire japonais",
     vocabDesc: "60 questions du N5 au N1 — estimez votre vocabulaire japonais",
     vocabCta: "Commencer le test →",
+    verbTitle: "🔤 Entraîneur de conjugaison",
+    verbDesc: "40 verbes courants · 7 formes en exercices aléatoires, erreurs enregistrées automatiquement — avec tableau de conjugaison et effets sonores",
+    verbCta: "Commencer →",
   },
   books: {
     bannerTitle: "Going to Japan? This Book Is All You Need",

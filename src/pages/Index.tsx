@@ -257,6 +257,20 @@ const Index = () => {
                     {t.hub.vocabCta}
                   </span>
                 </a>
+                <a
+                  href="/verb-trainer/"
+                  className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1 sm:col-span-2"
+                >
+                  <p className="font-display-zh text-2xl font-extrabold leading-tight text-ink">
+                    {t.hub.verbTitle}
+                  </p>
+                  <p className="font-display-zh mt-2 text-sm font-bold leading-relaxed text-ink/70">
+                    {t.hub.verbDesc}
+                  </p>
+                  <span className="mt-4 inline-block rounded-full border-[3px] border-ink bg-pop-yellow px-5 py-2 font-display-zh text-sm font-extrabold text-ink shadow-pop-sm">
+                    {t.hub.verbCta}
+                  </span>
+                </a>
               </div>
             </Reveal>
 
