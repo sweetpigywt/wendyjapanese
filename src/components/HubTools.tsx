@@ -16,6 +16,13 @@ const PER_PAGE = 2;
 /**
  * First-screen learning-tools hub: category tabs + per-category paging.
  * To add a tool later, just append a card to the matching category below.
+ * Cards use a fixed height (sized for the longest title/desc across all
+ * languages) with the CTA pinned to the bottom, so every card frame is
+ * exactly the same size no matter how its text wraps. The two-column
+ * layout only starts at lg: below that the hero column is too narrow
+ * for half-width cards and their text would overflow the fixed frame.
+ * The lg frame is slightly taller (300px) because the half-width cards
+ * are narrowest in that range; from xl up the standard 280px fits.
  */
 export const HubTools = () => {
   const { t } = useI18n();
@@ -115,7 +122,7 @@ export const HubTools = () => {
 
       {/* Cards of the current page */}
       <div
-        className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2"
+        className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2"
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
         }}
@@ -130,16 +137,16 @@ export const HubTools = () => {
           <a
             key={card.href + card.title}
             href={card.href}
-            className={`block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1 ${
-              card.wide || pageCards.length === 1 ? "sm:col-span-2" : ""
+            className={`flex h-[280px] flex-col overflow-hidden rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1 lg:h-[300px] xl:h-[280px] ${
+              card.wide || pageCards.length === 1 ? "lg:col-span-2" : ""
             }`}
           >
             <p className={`font-display-zh text-2xl font-extrabold leading-tight ${card.titleClass ?? "text-ink"}`}>
               {card.title}
             </p>
-            <p className="font-display-zh mt-2 text-sm font-bold leading-relaxed text-ink/70">{card.desc}</p>
+            <p className="font-display-zh mb-4 mt-2 text-sm font-bold leading-relaxed text-ink/70">{card.desc}</p>
             <span
-              className={`mt-4 inline-block rounded-full border-[3px] border-ink ${card.ctaClass} px-5 py-2 font-display-zh text-sm font-extrabold shadow-pop-sm`}
+              className={`mt-auto inline-block self-start rounded-full border-[3px] border-ink ${card.ctaClass} px-5 py-2 font-display-zh text-sm font-extrabold shadow-pop-sm`}
             >
               {card.cta}
             </span>
