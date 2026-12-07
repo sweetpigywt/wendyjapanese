@@ -65,6 +65,13 @@ export const HubTools = () => {
           ctaClass: "bg-pop-blue text-ink",
           wide: true,
         },
+        {
+          href: "/mock-exam/",
+          title: t.hub.mockTitle,
+          desc: t.hub.mockDesc,
+          cta: t.hub.mockCta,
+          ctaClass: "bg-[#7AC74F] text-ink",
+        },
       ],
     },
     {

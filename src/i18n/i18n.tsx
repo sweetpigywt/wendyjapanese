@@ -159,6 +159,9 @@ type Dict = {
     tableTitle: string;
     tableDesc: string;
     tableCta: string;
+    mockTitle: string;
+    mockDesc: string;
+    mockCta: string;
     pagerPrev: string;
     pagerNext: string;
   };
@@ -448,7 +451,7 @@ const zh: Dict = {
     vocabDesc: "60 道题，从 N5 到 N1 逐级测一测，估算你的日语词汇量",
     vocabCta: "开始测试 →",
     verbTitle: "🔤 动词变形训练器",
-    verbDesc: "40 个常用动词 · 7 种变形随机练，错题自动收录 — 带变形表和音效",
+    verbDesc: "40 个常用动词 · 13 种变形随机练，错题自动收录 — 带变形表和音效",
     verbCta: "开始练习 →",
     catGame: "🎮 游戏",
     catAssess: "🎯 测评",
@@ -456,6 +459,9 @@ const zh: Dict = {
     tableTitle: "🗂️ 动词变形对照表",
     tableDesc: "一类 · 二类 · 三类，全部变形一表看全",
     tableCta: "查看对照表 →",
+    mockTitle: "📝 JLPT 模拟考",
+    mockDesc: "N4 全真样板卷 · 85 题 — 文字词汇免费先练，快速 / 学习两种模式",
+    mockCta: "开始模考 →",
     pagerPrev: "← 上一页",
     pagerNext: "下一页 →",
   },
@@ -515,7 +521,7 @@ const zh: Dict = {
   courses: {
     nav: "课程介绍",
     eyebrow: "課程 · COURSES",
-    title: "课程介绍",
+    title: "课程说明及费用",
     subtitle: "从零基础发音到 JLPT 冲刺、再到职场敬语与商务实战，每一门课都为你量身设计。下方附上详细的费用说明。",
     back: "← 返回首页",
     sessionsLabel: "课程明细",
@@ -816,7 +822,7 @@ const en: Dict = {
     vocabDesc: "60 questions from N5 to N1 — estimate your Japanese vocabulary size",
     vocabCta: "Take the test →",
     verbTitle: "🔤 Verb Conjugation Trainer",
-    verbDesc: "40 common verbs · 7 forms in random drills, mistakes auto-saved — with a full conjugation table and sound effects",
+    verbDesc: "40 common verbs · 13 forms in random drills, mistakes auto-saved — with a full conjugation table and sound effects",
     verbCta: "Start training →",
     catGame: "🎮 Games",
     catAssess: "🎯 Tests",
@@ -824,6 +830,9 @@ const en: Dict = {
     tableTitle: "🗂️ Verb Conjugation Chart",
     tableDesc: "Groups 1 · 2 · 3 — every form in one chart",
     tableCta: "View the chart →",
+    mockTitle: "📝 JLPT Mock Exam",
+    mockDesc: "Full N4 sample paper · 85 questions — vocabulary free, quick & study modes",
+    mockCta: "Start the mock →",
     pagerPrev: "← Prev",
     pagerNext: "Next →",
   },
@@ -883,7 +892,7 @@ const en: Dict = {
   courses: {
     nav: "Courses",
     eyebrow: "COURSES · 課程",
-    title: "Courses",
+    title: "Courses & Pricing",
     subtitle: "From the very first kana to JLPT prep, business Japanese and keigo for the workplace — each course is built around a real goal. Detailed pricing is shown below.",
     back: "← Back to home",
     sessionsLabel: "Course outline",
@@ -1184,7 +1193,7 @@ const ja: Dict = {
     vocabDesc: "N5からN1まで60問、あなたの日本語の語彙量を推定します",
     vocabCta: "テスト開始 →",
     verbTitle: "🔤 動詞活用トレーナー",
-    verbDesc: "よく使う動詞40語 · 7つの活用をランダム練習、間違いは自動で記録 — 活用表とサウンド付き",
+    verbDesc: "よく使う動詞40語 · 13の活用をランダム練習、間違いは自動で記録 — 活用表とサウンド付き",
     verbCta: "練習開始 →",
     catGame: "🎮 ゲーム",
     catAssess: "🎯 テスト",
@@ -1192,6 +1201,9 @@ const ja: Dict = {
     tableTitle: "🗂️ 動詞活用対照表",
     tableDesc: "一類 · 二類 · 三類、すべての活用を一表で確認",
     tableCta: "対照表を見る →",
+    mockTitle: "📝 JLPT 模擬試験",
+    mockDesc: "N4 本番形式サンプル · 85問 — 語彙は無料、クイック／学習モード",
+    mockCta: "模試をはじめる →",
     pagerPrev: "← 前へ",
     pagerNext: "次へ →",
   },
@@ -1251,7 +1263,7 @@ const ja: Dict = {
   courses: {
     nav: "コース紹介",
     eyebrow: "コース · COURSES",
-    title: "コース紹介",
+    title: "コース紹介と料金",
     subtitle: "ゼロからの発音特訓、JLPT対策、敬語、ビジネス日本語まで、目的別に設計しています。下記に料金もまとめています。",
     back: "← トップへ戻る",
     sessionsLabel: "コース内容",
@@ -1552,7 +1564,7 @@ const fr: Dict = {
     vocabDesc: "60 questions du N5 au N1 — estimez votre vocabulaire japonais",
     vocabCta: "Commencer le test →",
     verbTitle: "🔤 Entraîneur de conjugaison",
-    verbDesc: "40 verbes courants · 7 formes en exercices aléatoires, erreurs enregistrées automatiquement — avec tableau de conjugaison et effets sonores",
+    verbDesc: "40 verbes courants · 13 formes en exercices aléatoires, erreurs enregistrées automatiquement — avec tableau de conjugaison et effets sonores",
     verbCta: "Commencer →",
     catGame: "🎮 Jeux",
     catAssess: "🎯 Tests",
@@ -1560,6 +1572,9 @@ const fr: Dict = {
     tableTitle: "🗂️ Tableau de conjugaison des verbes",
     tableDesc: "Groupes 1 · 2 · 3 — toutes les formes en un seul tableau",
     tableCta: "Voir le tableau →",
+    mockTitle: "📝 Examen blanc JLPT",
+    mockDesc: "Sujet blanc N4 complet · 85 questions — vocabulaire gratuit, modes rapide et étude",
+    mockCta: "Commencer l'examen →",
     pagerPrev: "← Précédent",
     pagerNext: "Suivant →",
   },
@@ -1619,7 +1634,7 @@ const fr: Dict = {
   courses: {
     nav: "Cours",
     eyebrow: "COURS · COURSES",
-    title: "Cours",
+    title: "Cours et tarifs",
     subtitle: "Des kana à la préparation au JLPT, du keigo au japonais des affaires — chaque cours répond à un vrai objectif. Les tarifs détaillés figurent ci-dessous.",
     back: "← Retour à l'accueil",
     sessionsLabel: "Programme du cours",
