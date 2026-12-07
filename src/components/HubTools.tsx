@@ -79,7 +79,7 @@ export const HubTools = () => {
           wide: true,
         },
         {
-          href: "/verb-trainer/#table",
+          href: "/verb-table/",
           title: t.hub.tableTitle,
           desc: t.hub.tableDesc,
           cta: t.hub.tableCta,
