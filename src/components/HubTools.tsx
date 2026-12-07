@@ -16,16 +16,21 @@ const PER_PAGE = 2;
 /**
  * First-screen learning-tools hub: category tabs + per-category paging.
  * To add a tool later, just append a card to the matching category below.
- * Cards use a fixed height (sized for the longest title/desc across all
- * languages) with the CTA pinned to the bottom, and every card spans the
- * full width of the hub column (single-column grid), so every card frame
- * is exactly the same size — same width AND same height — no matter how
- * its text wraps. The cards area keeps a constant min-height of two
- * cards plus the gap, so tabs with a single card occupy the same frame
- * as tabs with two.
+ * Cards use a fixed height with the CTA pinned to the bottom, and every
+ * card spans the full width of the hub column (single-column grid), so
+ * every card frame is exactly the same size — same width AND same
+ * height — no matter how its text wraps. The height is sized per
+ * language to the tallest card's natural content height in that
+ * language (measured: zh 190 / ja 220 / en 242 / fr 265, plus a few px
+ * of headroom), so the frames stay compact with no big blank area. The
+ * cards area keeps a constant min-height of two cards plus the gap, so
+ * tabs with a single card occupy the same frame as tabs with two.
  */
+const CARD_HEIGHT: Record<string, number> = { zh: 196, ja: 226, en: 248, fr: 272 };
+
 export const HubTools = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const cardH = CARD_HEIGHT[lang] ?? 248;
 
   const categories: { label: string; cards: HubCard[] }[] = [
     {
@@ -122,7 +127,8 @@ export const HubTools = () => {
 
       {/* Cards of the current page */}
       <div
-        className="mt-4 grid min-h-[576px] grid-cols-1 content-start gap-4"
+        className="mt-4 grid grid-cols-1 content-start gap-4"
+        style={{ minHeight: cardH * 2 + 16 }}
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
         }}
@@ -137,7 +143,8 @@ export const HubTools = () => {
           <a
             key={card.href + card.title}
             href={card.href}
-            className="flex h-[280px] flex-col overflow-hidden rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
+            className="flex flex-col overflow-hidden rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
+            style={{ height: cardH }}
           >
             <p className={`font-display-zh text-2xl font-extrabold leading-tight ${card.titleClass ?? "text-ink"}`}>
               {card.title}
