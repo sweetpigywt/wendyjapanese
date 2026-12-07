@@ -16,17 +16,18 @@ const PER_PAGE = 2;
 /**
  * First-screen learning-tools hub: category tabs + per-category paging.
  * To add a tool later, just append a card to the matching category below.
- * Cards use a fixed height with the CTA pinned to the bottom, and every
- * card spans the full width of the hub column (single-column grid), so
- * every card frame is exactly the same size — same width AND same
- * height — no matter how its text wraps. The height is sized per
- * language to the tallest card's natural content height in that
- * language (measured: zh 190 / ja 220 / en 242 / fr 265, plus a few px
- * of headroom), so the frames stay compact with no big blank area. The
- * cards area keeps a constant min-height of two cards plus the gap, so
- * tabs with a single card occupy the same frame as tabs with two.
+ * Cards are small half-width squares in a two-column grid (user's
+ * choice: one card only needs to be big enough for its content, and
+ * the grid leaves room to add more tools later). Every card has the
+ * same fixed height with the CTA pinned to the bottom, so all frames
+ * are exactly the same size — same width AND same height — no matter
+ * how the text wraps. The height is sized per language to the tallest
+ * card's natural content height at half width with compact typography
+ * (measured: zh 219 / ja 253 / en 333 / fr 394, plus a few px of
+ * headroom). The cards area keeps a constant min-height of one row,
+ * so tabs with a single card occupy the same frame as tabs with two.
  */
-const CARD_HEIGHT: Record<string, number> = { zh: 196, ja: 226, en: 248, fr: 272 };
+const CARD_HEIGHT: Record<string, number> = { zh: 225, ja: 259, en: 339, fr: 400 };
 
 export const HubTools = () => {
   const { t, lang } = useI18n();
@@ -127,8 +128,8 @@ export const HubTools = () => {
 
       {/* Cards of the current page */}
       <div
-        className="mt-4 grid grid-cols-1 content-start gap-4"
-        style={{ minHeight: cardH * 2 + 16 }}
+        className="mt-4 grid grid-cols-2 content-start gap-4"
+        style={{ minHeight: cardH }}
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
         }}
@@ -143,15 +144,15 @@ export const HubTools = () => {
           <a
             key={card.href + card.title}
             href={card.href}
-            className="flex flex-col overflow-hidden rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
+            className="flex flex-col overflow-hidden rounded-[1.2rem] border-4 border-ink bg-white p-4 shadow-pop transition-transform duration-300 hover:-translate-y-1"
             style={{ height: cardH }}
           >
-            <p className={`font-display-zh text-2xl font-extrabold leading-tight ${card.titleClass ?? "text-ink"}`}>
+            <p className={`font-display-zh text-xl font-extrabold leading-tight ${card.titleClass ?? "text-ink"}`}>
               {card.title}
             </p>
-            <p className="font-display-zh mb-4 mt-2 text-sm font-bold leading-relaxed text-ink/70">{card.desc}</p>
+            <p className="font-display-zh mb-3 mt-1.5 text-[13px] font-bold leading-snug text-ink/70">{card.desc}</p>
             <span
-              className={`mt-auto inline-block self-start rounded-full border-[3px] border-ink ${card.ctaClass} px-5 py-2 font-display-zh text-sm font-extrabold shadow-pop-sm`}
+              className={`mt-auto inline-block self-start rounded-full border-[3px] border-ink ${card.ctaClass} px-4 py-1.5 font-display-zh text-[13px] font-extrabold shadow-pop-sm`}
             >
               {card.cta}
             </span>
