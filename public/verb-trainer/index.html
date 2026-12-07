@@ -2427,20 +2427,40 @@
         dom.toggleBankBtn.textContent = isHidden ? '展开词库' : '收起词库';
       });
 
-      dom.toggleTableBtn.addEventListener('click', () => {
-        const isHidden = dom.conjPanel.classList.toggle('hidden');
-        dom.toggleTableBtn.textContent = isHidden ? '展开变形表' : '收起变形表';
-        dom.toggleTableBtn.setAttribute('aria-expanded', String(!isHidden));
-      });
+      function setTableExpanded(expanded) {
+        dom.conjPanel.classList.toggle('hidden', !expanded);
+        dom.toggleTableBtn.textContent = expanded ? '收起变形表' : '展开变形表';
+        dom.toggleTableBtn.setAttribute('aria-expanded', String(expanded));
+      }
 
-      dom.jumpTableBtn.addEventListener('click', () => {
+      function expandAndScrollToTable() {
         if (dom.conjPanel.classList.contains('hidden')) {
-          dom.conjPanel.classList.remove('hidden');
-          dom.toggleTableBtn.textContent = '收起变形表';
-          dom.toggleTableBtn.setAttribute('aria-expanded', 'true');
+          setTableExpanded(true);
         }
         dom.conjSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function handleTableHash() {
+        if (window.location.hash !== '#table') return;
+        if (dom.conjPanel.classList.contains('hidden')) {
+          setTableExpanded(true);
+        }
+        if (typeof window.requestAnimationFrame === 'function') {
+          window.requestAnimationFrame(() => {
+            expandAndScrollToTable();
+          });
+        } else {
+          expandAndScrollToTable();
+        }
+      }
+
+      dom.toggleTableBtn.addEventListener('click', () => {
+        setTableExpanded(dom.conjPanel.classList.contains('hidden'));
       });
+
+      dom.jumpTableBtn.addEventListener('click', expandAndScrollToTable);
+
+      window.addEventListener('hashchange', handleTableHash);
 
       // Keyboard shortcuts (1-4 to pick, Enter/Space for next)
       document.addEventListener('keydown', (e) => {
@@ -2466,6 +2486,7 @@
       updateStatsUI();
       state.currentQuestion = pickNextQuestion();
       renderQuestion();
+      handleTableHash();
     })();
   </script>
 </body>
