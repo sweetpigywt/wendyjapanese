@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>动词变形对照表 | Hana Nihongo</title>
+<meta name="description" content="45 个常用日语动词的完整变形对照表：辞書形、ます形、て形、た形、ない形、可能形、意向形、命令形，特殊变形逐个标出。">
+<link rel="icon" href="/hana-logo.svg">
+<style>
+  :root{ --yellow:#ffde00; --ink:#111; --pink:#ffe3ec; --sp:#ffdce5; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--yellow); color:var(--ink);
+    font-family:"Resource Han Rounded CN","Hiragino Maru Gothic ProN","Yu Gothic UI","Microsoft YaHei",sans-serif; }
+  .wrap{ max-width:1060px; margin:0 auto; padding:20px 14px 48px; }
+  .topbar{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .btn{ display:inline-block; background:#fff; color:var(--ink); border:3px solid var(--ink); border-radius:999px;
+    padding:8px 18px; font-weight:800; text-decoration:none; box-shadow:3px 3px 0 var(--ink); font-size:15px; }
+  .btn.dark{ background:var(--ink); color:var(--yellow); }
+  h1{ font-size:clamp(26px,5vw,40px); margin:18px 0 4px; font-weight:900; }
+  .sub{ font-weight:700; opacity:.75; margin:0 0 14px; }
+  .card{ background:#fff; border:4px solid var(--ink); border-radius:1.2rem; box-shadow:6px 6px 0 var(--ink);
+    padding:18px; margin-top:18px; }
+  .legend{ display:flex; gap:14px; flex-wrap:wrap; font-weight:700; font-size:14px; }
+  .legend .sw{ display:inline-block; width:16px; height:16px; border:2px solid var(--ink); border-radius:4px; vertical-align:-2px; margin-right:5px; }
+  h2{ margin:4px 0 10px; font-size:22px; }
+  .count{ float:right; font-size:14px; opacity:.6; font-weight:700; }
+  .tblwrap{ overflow-x:auto; }
+  table{ border-collapse:separate; border-spacing:0; width:100%; min-width:880px; }
+  th,td{ border:1px solid #d9d9d9; padding:8px 10px; text-align:center; font-weight:700; white-space:nowrap; background:#fff; }
+  thead th{ background:#fff7cc; position:sticky; top:0; z-index:2; }
+  th:first-child, td:first-child{ position:sticky; left:0; z-index:1; text-align:left; }
+  thead th:first-child{ z-index:3; background:#ffe45e; }
+  td small{ display:block; font-weight:700; opacity:.55; font-size:11px; }
+  td.sp{ background:var(--sp); }
+  td.none{ color:#999; }
+  .star{ color:#d6006d; font-size:12px; vertical-align:super; }
+  .badge{ display:inline-block; background:var(--ink); color:var(--yellow); border-radius:999px;
+    font-size:11px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
+  .badge.warn{ background:#d6006d; color:#fff; }
+  .notes li{ margin:7px 0; font-weight:600; line-height:1.65; }
+  ruby rt{ font-size:.52em; font-weight:700; }
+  .foot{ text-align:center; margin-top:26px; font-weight:700; opacity:.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="btn" href="/">← 回到主页</a>
+    <a class="btn dark" href="/verb-trainer/">开始练习 →</a>
+  </div>
+  <h1>动词变形对照表</h1>
+  <p class="sub">45 个常用动词 × 8 种变形，全部带注音。特殊变形用粉色标出，逐条说明在页面下方。</p>
+
+  <div class="card">
+    <div class="legend">
+      <span><span class="sw" style="background:var(--sp)"></span>★ = 特殊变形，要单独记</span>
+      <span>「—」= 没有这个形</span>
+      <span><span class="badge warn">⚠一类</span> 以「る」结尾但是一类（五段）动词</span>
+    </div>
+  </div>
+
+  <div id="tables"></div>
+
+  <div class="card">
+    <h2>特殊ポイント（必看）</h2>
+    <ol class="notes">
+      <li><b>ある</b>：ない形是「<b>ない</b>」，不是「あらない」；可能形「あり得る（ありうる）」是书面语，日常几乎不用；命令形也基本不用，所以是「—」。</li>
+      <li><b>行く</b>：て形・た形是「行って・行った」，不按「く」的规则变成「行いて・行いた」。</li>
+      <li><b>する</b>：可能形是「<b>できる</b>」，整个词都换掉（勉強する→勉強できる、散歩する→散歩できる）；来る的可能形是「来られる（こられる）」。</li>
+      <li><b>没有可能形的动词</b>：分かる（本身就是「能懂」的意思）、見える・聞こえる（本身就是見る・聞く的可能形／自发形）、できる（本身就是する的可能形）——这四个的可能形一栏是「—」，别再往后加「られる」。</li>
+      <li><b>死ぬ</b>：常用动词里唯一以「ぬ」结尾的，て形是「死んで」。</li>
+      <li><b>帰る・切る・入る・走る・分かる</b>：都以「る」结尾，看着像二类，其实是一类（五段），变形别用错规则。</li>
+    </ol>
+  </div>
+
+  <p class="foot">Hana Nihongo · 阿花日语 — <a href="/verb-trainer/">去动词变形训练器练一练 →</a></p>
+</div>
+
+<script>
+function rb(kanji, kana){ return `<ruby>${kanji}<rt>${kana}</rt></ruby>`; }
+
+const GODAN_TABLE = {
+  'う': { i:'い', a:'わ', e:'え', o:'お', te:'って', ta:'った' },
+  'く': { i:'き', a:'か', e:'け', o:'こ', te:'いて', ta:'いた' },
+  'ぐ': { i:'ぎ', a:'が', e:'げ', o:'ご', te:'いで', ta:'いだ' },
+  'す': { i:'し', a:'さ', e:'せ', o:'そ', te:'して', ta:'した' },
+  'つ': { i:'ち', a:'た', e:'て', o:'と', te:'って', ta:'った' },
+  'ぬ': { i:'に', a:'な', e:'ね', o:'の', te:'んで', ta:'んだ' },
+  'ぶ': { i:'び', a:'ば', e:'べ', o:'ぼ', te:'んで', ta:'んだ' },
+  'む': { i:'み', a:'ま', e:'め', o:'も', te:'んで', ta:'んだ' },
+  'る': { i:'り', a:'ら', e:'れ', o:'ろ', te:'って', ta:'った' }
+};
+
+const VERBS = [
+        // 一类（五段）23个
+        { id: 'kaku',    group: 1, stemHtml: rb('書', 'か'),     stemPlain: '書',   stemKana: 'か',     end: 'く', meaning: '写' },
+        { id: 'oyogu',   group: 1, stemHtml: rb('泳', 'およ'),   stemPlain: '泳',   stemKana: 'およ',   end: 'ぐ', meaning: '游泳' },
+        { id: 'hanasu',  group: 1, stemHtml: rb('話', 'はな'),   stemPlain: '話',   stemKana: 'はな',   end: 'す', meaning: '说话' },
+        { id: 'tatsu',   group: 1, stemHtml: rb('立', 'た'),     stemPlain: '立',   stemKana: 'た',     end: 'つ', meaning: '站立' },
+        { id: 'shinu',   group: 1, stemHtml: rb('死', 'し'),     stemPlain: '死',   stemKana: 'し',     end: 'ぬ', meaning: '死' },
+        { id: 'asobu',   group: 1, stemHtml: rb('遊', 'あそ'),   stemPlain: '遊',   stemKana: 'あそ',   end: 'ぶ', meaning: '玩耍' },
+        { id: 'yomu',    group: 1, stemHtml: rb('読', 'よ'),     stemPlain: '読',   stemKana: 'よ',     end: 'む', meaning: '读、阅读' },
+        { id: 'kaeru',   group: 1, stemHtml: rb('帰', 'かえ'),   stemPlain: '帰',   stemKana: 'かえ',   end: 'る', meaning: '回家', trickyGodanRu: true },
+        { id: 'kau',     group: 1, stemHtml: rb('買', 'か'),     stemPlain: '買',   stemKana: 'か',     end: 'う', meaning: '买' },
+        { id: 'au',      group: 1, stemHtml: rb('会', 'あ'),     stemPlain: '会',   stemKana: 'あ',     end: 'う', meaning: '见面' },
+        { id: 'iku',     group: 1, stemHtml: rb('行', 'い'),     stemPlain: '行',   stemKana: 'い',     end: 'く', meaning: '去', special: 'iku' },
+        { id: 'nomu',    group: 1, stemHtml: rb('飲', 'の'),     stemPlain: '飲',   stemKana: 'の',     end: 'む', meaning: '喝' },
+        { id: 'kiku',    group: 1, stemHtml: rb('聞', 'き'),     stemPlain: '聞',   stemKana: 'き',     end: 'く', meaning: '听、问' },
+        { id: 'matsu',   group: 1, stemHtml: rb('待', 'ま'),     stemPlain: '待',   stemKana: 'ま',     end: 'つ', meaning: '等待' },
+        { id: 'tsukau',  group: 1, stemHtml: rb('使', 'つか'),   stemPlain: '使',   stemKana: 'つか',   end: 'う', meaning: '使用' },
+        { id: 'tsukuru', group: 1, stemHtml: rb('作', 'つく'),   stemPlain: '作',   stemKana: 'つく',   end: 'る', meaning: '制作' },
+        { id: 'hairu',   group: 1, stemHtml: rb('入', 'はい'),   stemPlain: '入',   stemKana: 'はい',   end: 'る', meaning: '进入', trickyGodanRu: true },
+        { id: 'kiru',    group: 1, stemHtml: rb('切', 'き'),     stemPlain: '切',   stemKana: 'き',     end: 'る', meaning: '切', trickyGodanRu: true },
+        { id: 'hashiru', group: 1, stemHtml: rb('走', 'はし'),   stemPlain: '走',   stemKana: 'はし',   end: 'る', meaning: '跑', trickyGodanRu: true },
+        { id: 'isogu',   group: 1, stemHtml: rb('急', 'いそ'),   stemPlain: '急',   stemKana: 'いそ',   end: 'ぐ', meaning: '着急、赶快' },
+        { id: 'yobu',    group: 1, stemHtml: rb('呼', 'よ'),     stemPlain: '呼',   stemKana: 'よ',     end: 'ぶ', meaning: '叫、呼唤' },
+        { id: 'dasu',    group: 1, stemHtml: rb('出', 'だ'),     stemPlain: '出',   stemKana: 'だ',     end: 'す', meaning: '拿出、寄出' },
+        { id: 'motsu',   group: 1, stemHtml: rb('持', 'も'),     stemPlain: '持',   stemKana: 'も',     end: 'つ', meaning: '拿、持有' },
+
+        // 二类（一段）12个
+        { id: 'taberu',  group: 2, stemHtml: rb('食', 'た') + 'べ',   stemPlain: '食べ', stemKana: 'たべ',   meaning: '吃' },
+        { id: 'miru',    group: 2, stemHtml: rb('見', 'み'),          stemPlain: '見',   stemKana: 'み',     meaning: '看' },
+        { id: 'okiru',   group: 2, stemHtml: rb('起', 'お') + 'き',   stemPlain: '起き', stemKana: 'おき',   meaning: '起床' },
+        { id: 'neru',    group: 2, stemHtml: rb('寝', 'ね'),          stemPlain: '寝',   stemKana: 'ね',     meaning: '睡觉' },
+        { id: 'oshieru', group: 2, stemHtml: rb('教', 'おし') + 'え', stemPlain: '教え', stemKana: 'おしえ', meaning: '教' },
+        { id: 'kariru',  group: 2, stemHtml: rb('借', 'か') + 'り',   stemPlain: '借り', stemKana: 'かり',   meaning: '借入', trickyIchidan: true },
+        { id: 'akeru',   group: 2, stemHtml: rb('開', 'あ') + 'け',   stemPlain: '開け', stemKana: 'あけ',   meaning: '打开' },
+        { id: 'shimeru', group: 2, stemHtml: rb('閉', 'し') + 'め',   stemPlain: '閉め', stemKana: 'しめ',   meaning: '关闭' },
+        { id: 'oboeru',  group: 2, stemHtml: rb('覚', 'おぼ') + 'え', stemPlain: '覚え', stemKana: 'おぼえ', meaning: '记住' },
+        { id: 'wasureru',group: 2, stemHtml: rb('忘', 'わす') + 'れ', stemPlain: '忘れ', stemKana: 'わすれ', meaning: '忘记' },
+        { id: 'deru',    group: 2, stemHtml: rb('出', 'で'),          stemPlain: '出',   stemKana: 'で',     meaning: '出去' },
+        { id: 'oriru',   group: 2, stemHtml: rb('降', 'お') + 'り',   stemPlain: '降り', stemKana: 'おり',   meaning: '下车', trickyIchidan: true },
+
+        // 三类（不规则）5个
+        { id: 'suru',        group: 3, irregular: 'suru', prefixHtml: '',                                    prefixPlain: '',     prefixKana: '',           meaning: '做' },
+        { id: 'kuru',        group: 3, irregular: 'kuru', prefixHtml: '',                                    prefixPlain: '',     prefixKana: '',           meaning: '来' },
+        { id: 'benkyousuru', group: 3, irregular: 'suru', prefixHtml: rb('勉', 'べん') + rb('強', 'きょう'), prefixPlain: '勉強', prefixKana: 'べんきょう', meaning: '学习' },
+        { id: 'mottekuru',   group: 3, irregular: 'kuru', prefixHtml: rb('持', 'も') + 'って',               prefixPlain: '持って', prefixKana: 'もって',   meaning: '拿来' },
+        { id: 'sanposuru',   group: 3, irregular: 'suru', prefixHtml: rb('散', 'さん') + rb('歩', 'ぽ'),     prefixPlain: '散歩', prefixKana: 'さんぽ',     meaning: '散步' }
+      ];
+
+// 特殊词（不在 40 词练习库里，但变形最容易错）
+const SPECIAL_VERBS = [
+  { id:'wakaru', group:1, stemHtml: rb('分','わか'), stemPlain:'分', stemKana:'わか', end:'る', meaning:'懂、明白', trickyGodanRu:true, noPotential:true },
+  { id:'aru', group:0, meaning:'有、在（无生物）', manual:{
+      dict:['ある','ある'], masu:['あります','あります'], te:['あって','あって'], ta:['あった','あった'],
+      nai:['ない','ない'], pot:['あり'+rb('得','う')+'る','ありうる'], vol:['あろう','あろう'], imp:null },
+    marks:{ nai:1, pot:1 } },
+  { id:'mieru', group:2, stemHtml: rb('見','み')+'え', stemPlain:'見え', stemKana:'みえ', meaning:'看得见', noPotential:true },
+  { id:'kikoeru', group:2, stemHtml: rb('聞','き')+'こえ', stemPlain:'聞こえ', stemKana:'きこえ', meaning:'听得见', noPotential:true },
+  { id:'dekiru', group:2, stemHtml:'でき', stemPlain:'でき', stemKana:'でき', meaning:'能、会', noPotential:true }
+];
+
+// 特殊格标记（粉色 + ★）
+const MARKS = {
+  iku:{ te:1, ta:1 },
+  suru:{ pot:1 }, benkyousuru:{ pot:1 }, sanposuru:{ pot:1 }
+};
+
+function makeItem(html, plain, kana){ return { html, plain, kana }; }
+
+function conjugateAll(verb){
+  if (verb.manual){
+    const m = verb.manual, out = {};
+    for (const k of ['dict','masu','te','ta','nai','pot','vol','imp']){
+      out[k] = m[k] ? makeItem(m[k][0], m[k][0].replace(/<[^>]+>/g,''), m[k][1]) : null;
+    }
+    return out;
+  }
+  if (verb.group === 1){
+    const row = GODAN_TABLE[verb.end];
+    const teSuf = verb.special === 'iku' ? 'って' : row.te;
+    const taSuf = verb.special === 'iku' ? 'った' : row.ta;
+    const sH = verb.stemHtml, sP = verb.stemPlain, sK = verb.stemKana;
+    return {
+      dict: makeItem(sH + verb.end, sP + verb.end, sK + verb.end),
+      masu: makeItem(sH + row.i + 'ます', sP + row.i + 'ます', sK + row.i + 'ます'),
+      te:   makeItem(sH + teSuf, sP + teSuf, sK + teSuf),
+      ta:   makeItem(sH + taSuf, sP + taSuf, sK + taSuf),
+      nai:  makeItem(sH + row.a + 'ない', sP + row.a + 'ない', sK + row.a + 'ない'),
+      pot:  verb.noPotential ? null : makeItem(sH + row.e + 'る', sP + row.e + 'る', sK + row.e + 'る'),
+      vol:  makeItem(sH + row.o + 'う', sP + row.o + 'う', sK + row.o + 'う'),
+      imp:  makeItem(sH + row.e, sP + row.e, sK + row.e)
+    };
+  }
+  if (verb.group === 2){
+    const sH = verb.stemHtml, sP = verb.stemPlain, sK = verb.stemKana;
+    return {
+      dict: makeItem(sH + 'る', sP + 'る', sK + 'る'),
+      masu: makeItem(sH + 'ます', sP + 'ます', sK + 'ます'),
+      te:   makeItem(sH + 'て', sP + 'て', sK + 'て'),
+      ta:   makeItem(sH + 'た', sP + 'た', sK + 'た'),
+      nai:  makeItem(sH + 'ない', sP + 'ない', sK + 'ない'),
+      pot:  verb.noPotential ? null : makeItem(sH + 'られる', sP + 'られる', sK + 'られる'),
+      vol:  makeItem(sH + 'よう', sP + 'よう', sK + 'よう'),
+      imp:  makeItem(sH + 'ろ', sP + 'ろ', sK + 'ろ')
+    };
+  }
+  const pH = verb.prefixHtml, pP = verb.prefixPlain, pK = verb.prefixKana;
+  if (verb.irregular === 'suru'){
+    return {
+      dict: makeItem(pH + 'する', pP + 'する', pK + 'する'),
+      masu: makeItem(pH + 'します', pP + 'します', pK + 'します'),
+      te:   makeItem(pH + 'して', pP + 'して', pK + 'して'),
+      ta:   makeItem(pH + 'した', pP + 'した', pK + 'した'),
+      nai:  makeItem(pH + 'しない', pP + 'しない', pK + 'しない'),
+      pot:  makeItem(pH + 'できる', pP + 'できる', pK + 'できる'),
+      vol:  makeItem(pH + 'しよう', pP + 'しよう', pK + 'しよう'),
+      imp:  makeItem(pH + 'しろ', pP + 'しろ', pK + 'しろ')
+    };
+  }
+  return {
+    dict: makeItem(pH + rb('来','く') + 'る', pP + '来る', pK + 'くる'),
+    masu: makeItem(pH + rb('来','き') + 'ます', pP + '来ます', pK + 'きます'),
+    te:   makeItem(pH + rb('来','き') + 'て', pP + '来て', pK + 'きて'),
+    ta:   makeItem(pH + rb('来','き') + 'た', pP + '来た', pK + 'きた'),
+    nai:  makeItem(pH + rb('来','こ') + 'ない', pP + '来ない', pK + 'こない'),
+    pot:  makeItem(pH + rb('来','こ') + 'られる', pP + '来られる', pK + 'こられる'),
+    vol:  makeItem(pH + rb('来','こ') + 'よう', pP + '来よう', pK + 'こよう'),
+    imp:  makeItem(pH + rb('来','こ') + 'い', pP + '来い', pK + 'こい')
+  };
+}
+
+const COLS = [
+  ['dict','辞書形'], ['masu','ます形'], ['te','て形'], ['ta','た形'],
+  ['nai','ない形'], ['pot','可能形'], ['vol','意向形'], ['imp','命令形']
+];
+
+function cellHtml(verb, forms, key){
+  const it = forms[key];
+  const marks = Object.assign({}, MARKS[verb.id] || {}, verb.marks || {});
+  if (!it) return '<td class="none">—</td>';
+  const sp = marks[key] ? ' class="sp"' : '';
+  const star = marks[key] ? '<span class="star">★</span>' : '';
+  return `<td${sp}>${it.html}${star}</td>`;
+}
+
+function rowHtml(verb){
+  const forms = conjugateAll(verb);
+  let badges = '';
+  if (verb.trickyGodanRu) badges += '<span class="badge warn">⚠一类</span>';
+  if (verb.id === 'shinu') badges += '<span class="badge">唯一ぬ尾</span>';
+  if (verb.noPotential) badges += '<span class="badge">无可能形</span>';
+  const tds = COLS.map(([k]) => cellHtml(verb, forms, k)).join('');
+  return `<tr><td>${forms.dict.html}${badges}</td>${tds.slice(tds.indexOf('</td>')+5)}<td>${verb.meaning}</td></tr>`;
+}
+
+function sectionHtml(title, list){
+  const head = COLS.map(([,label], i) => i === 0 ? '' : `<th>${label}</th>`).join('');
+  const rows = list.map(rowHtml).join('');
+  return `<div class="card"><h2>${title}<span class="count">${list.length} 个动词</span></h2>
+    <div class="tblwrap"><table><thead><tr><th>辞書形</th>${head}<th>中文意思</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></div>`;
+}
+
+document.getElementById('tables').innerHTML =
+  sectionHtml('一类（五段）', VERBS.filter(v => v.group === 1)) +
+  sectionHtml('二类（一段）', VERBS.filter(v => v.group === 2)) +
+  sectionHtml('三类（不规则）', VERBS.filter(v => v.group === 3)) +
+  sectionHtml('特殊词（变形最容易错）', SPECIAL_VERBS);
+</script>
+</body>
+</html>
