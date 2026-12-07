@@ -20,6 +20,7 @@ import { Card } from "@/components/ui/card";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Link } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
+import { HubTools } from "@/components/HubTools";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Ticker } from "@/components/Ticker";
 import { CountUp } from "@/components/CountUp";
@@ -213,64 +214,9 @@ const Index = () => {
                 </div>
               </div>
 
-              {/* Big first-screen entries: game + JLPT estimator */}
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <a
-                  href="https://hananihongo.com/learn/"
-                  className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <p className="font-display-zh text-2xl font-extrabold leading-tight text-ink">
-                    {t.hub.gameTitle}
-                  </p>
-                  <p className="font-display-zh mt-2 text-sm font-bold leading-relaxed text-ink/70">
-                    {t.hub.gameDesc}
-                  </p>
-                  <span className="mt-4 inline-block rounded-full border-[3px] border-ink bg-pop-pink px-5 py-2 font-display-zh text-sm font-extrabold text-white shadow-pop-sm">
-                    {t.hub.gameCta}
-                  </span>
-                </a>
-                <a
-                  href="https://hananihongo.com/learn/?tab=jlpt"
-                  className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <p className="font-display-zh text-2xl font-extrabold leading-tight text-[#E60012]">
-                    {t.hub.estTitle}
-                  </p>
-                  <p className="font-display-zh mt-2 text-sm font-bold leading-relaxed text-ink/70">
-                    {t.hub.estDesc}
-                  </p>
-                  <span className="mt-4 inline-block rounded-full border-[3px] border-ink bg-[#E60012] px-5 py-2 font-display-zh text-sm font-extrabold text-white shadow-pop-sm">
-                    {t.hub.estCta}
-                  </span>
-                </a>
-                <a
-                  href="/vocab-test/"
-                  className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1 sm:col-span-2"
-                >
-                  <p className="font-display-zh text-2xl font-extrabold leading-tight text-ink">
-                    {t.hub.vocabTitle}
-                  </p>
-                  <p className="font-display-zh mt-2 text-sm font-bold leading-relaxed text-ink/70">
-                    {t.hub.vocabDesc}
-                  </p>
-                  <span className="mt-4 inline-block rounded-full border-[3px] border-ink bg-pop-blue px-5 py-2 font-display-zh text-sm font-extrabold text-white shadow-pop-sm">
-                    {t.hub.vocabCta}
-                  </span>
-                </a>
-                <a
-                  href="/verb-trainer/"
-                  className="block rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop transition-transform duration-300 hover:-translate-y-1 sm:col-span-2"
-                >
-                  <p className="font-display-zh text-2xl font-extrabold leading-tight text-ink">
-                    {t.hub.verbTitle}
-                  </p>
-                  <p className="font-display-zh mt-2 text-sm font-bold leading-relaxed text-ink/70">
-                    {t.hub.verbDesc}
-                  </p>
-                  <span className="mt-4 inline-block rounded-full border-[3px] border-ink bg-pop-yellow px-5 py-2 font-display-zh text-sm font-extrabold text-ink shadow-pop-sm">
-                    {t.hub.verbCta}
-                  </span>
-                </a>
+              {/* Learning-tools hub: category tabs + per-category paging */}
+              <div className="mt-8">
+                <HubTools />
               </div>
             </Reveal>
 

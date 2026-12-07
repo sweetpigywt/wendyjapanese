@@ -153,6 +153,14 @@ type Dict = {
     verbTitle: string;
     verbDesc: string;
     verbCta: string;
+    catGame: string;
+    catAssess: string;
+    catPractice: string;
+    tableTitle: string;
+    tableDesc: string;
+    tableCta: string;
+    pagerPrev: string;
+    pagerNext: string;
   };
   books: {
     bannerTitle: string;
@@ -442,6 +450,14 @@ const zh: Dict = {
     verbTitle: "🔤 动词变形训练器",
     verbDesc: "40 个常用动词 · 7 种变形随机练，错题自动收录 — 带变形表和音效",
     verbCta: "开始练习 →",
+    catGame: "🎮 游戏",
+    catAssess: "🎯 测评",
+    catPractice: "🔤 练习",
+    tableTitle: "🗂️ 动词变形对照表",
+    tableDesc: "一类 · 二类 · 三类，全部变形一表看全",
+    tableCta: "查看对照表 →",
+    pagerPrev: "← 上一页",
+    pagerNext: "下一页 →",
   },
   books: {
     bannerTitle: "《去日本玩，带这本就够了》",
@@ -802,6 +818,14 @@ const en: Dict = {
     verbTitle: "🔤 Verb Conjugation Trainer",
     verbDesc: "40 common verbs · 7 forms in random drills, mistakes auto-saved — with a full conjugation table and sound effects",
     verbCta: "Start training →",
+    catGame: "🎮 Games",
+    catAssess: "🎯 Tests",
+    catPractice: "🔤 Practice",
+    tableTitle: "🗂️ Verb Conjugation Chart",
+    tableDesc: "Groups 1 · 2 · 3 — every form in one chart",
+    tableCta: "View the chart →",
+    pagerPrev: "← Prev",
+    pagerNext: "Next →",
   },
   books: {
     bannerTitle: "Going to Japan? This Book Is All You Need",
@@ -1162,6 +1186,14 @@ const ja: Dict = {
     verbTitle: "🔤 動詞活用トレーナー",
     verbDesc: "よく使う動詞40語 · 7つの活用をランダム練習、間違いは自動で記録 — 活用表とサウンド付き",
     verbCta: "練習開始 →",
+    catGame: "🎮 ゲーム",
+    catAssess: "🎯 テスト",
+    catPractice: "🔤 練習",
+    tableTitle: "🗂️ 動詞活用対照表",
+    tableDesc: "一類 · 二類 · 三類、すべての活用を一表で確認",
+    tableCta: "対照表を見る →",
+    pagerPrev: "← 前へ",
+    pagerNext: "次へ →",
   },
   books: {
     bannerTitle: "『日本へ行くなら、この一冊で十分』",
@@ -1522,6 +1554,14 @@ const fr: Dict = {
     verbTitle: "🔤 Entraîneur de conjugaison",
     verbDesc: "40 verbes courants · 7 formes en exercices aléatoires, erreurs enregistrées automatiquement — avec tableau de conjugaison et effets sonores",
     verbCta: "Commencer →",
+    catGame: "🎮 Jeux",
+    catAssess: "🎯 Tests",
+    catPractice: "🔤 Pratique",
+    tableTitle: "🗂️ Tableau de conjugaison des verbes",
+    tableDesc: "Groupes 1 · 2 · 3 — toutes les formes en un seul tableau",
+    tableCta: "Voir le tableau →",
+    pagerPrev: "← Précédent",
+    pagerNext: "Suivant →",
   },
   books: {
     bannerTitle: "Going to Japan? This Book Is All You Need",
