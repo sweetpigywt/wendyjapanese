@@ -7,73 +7,71 @@
 <meta name="description" content="45 个常用日语动词的完整变形对照表：辞書形、ます形、て形、た形、ない形、可能形、意向形、命令形，特殊变形逐个标出。">
 <link rel="icon" href="/hana-logo.svg">
 <style>
-  :root{ --yellow:#ffde00; --ink:#111; --pink:#ffe3ec; --sp:#ffdce5; }
+  :root{ --yellow:#ffde00; --ink:#111; --sp:#ffdce5; }
   *{ box-sizing:border-box; }
+  html,body{ overflow-x:hidden; }
   body{ margin:0; background:var(--yellow); color:var(--ink);
     font-family:"Resource Han Rounded CN","Hiragino Maru Gothic ProN","Yu Gothic UI","Microsoft YaHei",sans-serif; }
-  .wrap{ max-width:1060px; margin:0 auto; padding:20px 14px 48px; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:20px 14px 48px; }
   .topbar{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
   .btn{ display:inline-block; background:#fff; color:var(--ink); border:3px solid var(--ink); border-radius:999px;
     padding:8px 18px; font-weight:800; text-decoration:none; box-shadow:3px 3px 0 var(--ink); font-size:15px; }
   .btn.dark{ background:var(--ink); color:var(--yellow); }
+  .langs{ display:flex; gap:6px; flex-wrap:wrap; }
+  .langs button{ background:#fff; border:3px solid var(--ink); border-radius:999px; padding:6px 13px;
+    font-weight:800; font-size:13px; cursor:pointer; font-family:inherit; }
+  .langs button.on{ background:var(--ink); color:var(--yellow); }
   h1{ font-size:clamp(26px,5vw,40px); margin:18px 0 4px; font-weight:900; }
   .sub{ font-weight:700; opacity:.75; margin:0 0 14px; }
   .card{ background:#fff; border:4px solid var(--ink); border-radius:1.2rem; box-shadow:6px 6px 0 var(--ink);
     padding:18px; margin-top:18px; }
-  .legend{ display:flex; gap:14px; flex-wrap:wrap; font-weight:700; font-size:14px; }
+  .legend{ display:flex; gap:8px 16px; flex-wrap:wrap; font-weight:700; font-size:14px; }
   .legend .sw{ display:inline-block; width:16px; height:16px; border:2px solid var(--ink); border-radius:4px; vertical-align:-2px; margin-right:5px; }
   h2{ margin:4px 0 10px; font-size:22px; }
   .count{ float:right; font-size:14px; opacity:.6; font-weight:700; }
   .tblwrap{ overflow-x:auto; }
-  table{ border-collapse:separate; border-spacing:0; width:100%; min-width:880px; }
-  th,td{ border:1px solid #d9d9d9; padding:8px 10px; text-align:center; font-weight:700; white-space:nowrap; background:#fff; }
+  table{ border-collapse:separate; border-spacing:0; width:100%; }
+  th,td{ border:1px solid #d9d9d9; padding:7px 5px; text-align:center; font-weight:700; white-space:nowrap; background:#fff; font-size:15px; }
   thead th{ background:#fff7cc; position:sticky; top:0; z-index:2; }
   th:first-child, td:first-child{ position:sticky; left:0; z-index:1; text-align:left; }
   thead th:first-child{ z-index:3; background:#ffe45e; }
-  td small{ display:block; font-weight:700; opacity:.55; font-size:11px; }
   td.sp{ background:var(--sp); }
   td.none{ color:#999; }
   .star{ color:#d6006d; font-size:12px; vertical-align:super; }
   .badge{ display:inline-block; background:var(--ink); color:var(--yellow); border-radius:999px;
-    font-size:11px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
+    font-size:11px; padding:1px 8px; margin-left:6px; vertical-align:2px; white-space:nowrap; }
   .badge.warn{ background:#d6006d; color:#fff; }
   .notes li{ margin:7px 0; font-weight:600; line-height:1.65; }
   ruby rt{ font-size:.52em; font-weight:700; }
   .foot{ text-align:center; margin-top:26px; font-weight:700; opacity:.7; }
+  .scrollhint{ display:none; font-size:12px; font-weight:700; opacity:.55; margin:0 0 6px; }
+  @media (max-width: 900px){
+    table{ min-width:840px; }
+    .scrollhint{ display:block; }
+    .card{ padding:12px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a class="btn" href="/">← 回到主页</a>
-    <a class="btn dark" href="/verb-trainer/">开始练习 →</a>
+    <a class="btn" href="/" id="btnHome"></a>
+    <div class="langs" id="langs"></div>
+    <a class="btn dark" href="/verb-trainer/" id="btnPractice"></a>
   </div>
-  <h1>动词变形对照表</h1>
-  <p class="sub">45 个常用动词 × 8 种变形，全部带注音。特殊变形用粉色标出，逐条说明在页面下方。</p>
+  <h1 id="pageTitle"></h1>
+  <p class="sub" id="pageSub"></p>
 
-  <div class="card">
-    <div class="legend">
-      <span><span class="sw" style="background:var(--sp)"></span>★ = 特殊变形，要单独记</span>
-      <span>「—」= 没有这个形</span>
-      <span><span class="badge warn">⚠一类</span> 以「る」结尾但是一类（五段）动词</span>
-    </div>
-  </div>
+  <div class="card"><div class="legend" id="legend"></div></div>
 
   <div id="tables"></div>
 
   <div class="card">
-    <h2>特殊ポイント（必看）</h2>
-    <ol class="notes">
-      <li><b>ある</b>：ない形是「<b>ない</b>」，不是「あらない」；可能形「あり得る（ありうる）」是书面语，日常几乎不用；命令形也基本不用，所以是「—」。</li>
-      <li><b>行く</b>：て形・た形是「行って・行った」，不按「く」的规则变成「行いて・行いた」。</li>
-      <li><b>する</b>：可能形是「<b>できる</b>」，整个词都换掉（勉強する→勉強できる、散歩する→散歩できる）；来る的可能形是「来られる（こられる）」。</li>
-      <li><b>没有可能形的动词</b>：分かる（本身就是「能懂」的意思）、見える・聞こえる（本身就是見る・聞く的可能形／自发形）、できる（本身就是する的可能形）——这四个的可能形一栏是「—」，别再往后加「られる」。</li>
-      <li><b>死ぬ</b>：常用动词里唯一以「ぬ」结尾的，て形是「死んで」。</li>
-      <li><b>帰る・切る・入る・走る・分かる</b>：都以「る」结尾，看着像二类，其实是一类（五段），变形别用错规则。</li>
-    </ol>
+    <h2 id="notesTitle"></h2>
+    <ol class="notes" id="notes"></ol>
   </div>
 
-  <p class="foot">Hana Nihongo · 阿花日语 — <a href="/verb-trainer/">去动词变形训练器练一练 →</a></p>
+  <p class="foot" id="foot"></p>
 </div>
 
 <script>
@@ -139,7 +137,6 @@ const VERBS = [
         { id: 'sanposuru',   group: 3, irregular: 'suru', prefixHtml: rb('散', 'さん') + rb('歩', 'ぽ'),     prefixPlain: '散歩', prefixKana: 'さんぽ',     meaning: '散步' }
       ];
 
-// 特殊词（不在 40 词练习库里，但变形最容易错）
 const SPECIAL_VERBS = [
   { id:'wakaru', group:1, stemHtml: rb('分','わか'), stemPlain:'分', stemKana:'わか', end:'る', meaning:'懂、明白', trickyGodanRu:true, noPotential:true },
   { id:'aru', group:0, meaning:'有、在（无生物）', manual:{
@@ -151,10 +148,97 @@ const SPECIAL_VERBS = [
   { id:'dekiru', group:2, stemHtml:'でき', stemPlain:'でき', stemKana:'でき', meaning:'能、会', noPotential:true }
 ];
 
-// 特殊格标记（粉色 + ★）
-const MARKS = {
-  iku:{ te:1, ta:1 },
-  suru:{ pot:1 }, benkyousuru:{ pot:1 }, sanposuru:{ pot:1 }
+const MARKS = { iku:{ te:1, ta:1 }, suru:{ pot:1 }, benkyousuru:{ pot:1 }, sanposuru:{ pot:1 } };
+
+const MEANINGS = {
+  kaku:['to write','écrire'], oyogu:['to swim','nager'], hanasu:['to speak','parler'],
+  tatsu:['to stand','être debout'], shinu:['to die','mourir'], asobu:['to play','jouer'],
+  yomu:['to read','lire'], kaeru:['to go home','rentrer (chez soi)'], kau:['to buy','acheter'],
+  au:['to meet','rencontrer'], iku:['to go','aller'], nomu:['to drink','boire'],
+  kiku:['to listen; to ask','écouter ; demander'], matsu:['to wait','attendre'],
+  tsukau:['to use','utiliser'], tsukuru:['to make','fabriquer, faire'], hairu:['to enter','entrer'],
+  kiru:['to cut','couper'], hashiru:['to run','courir'], isogu:['to hurry','se dépêcher'],
+  yobu:['to call','appeler'], dasu:['to take out; to send','sortir ; envoyer'],
+  motsu:['to hold; to have','tenir ; avoir'], taberu:['to eat','manger'],
+  miru:['to see; to watch','voir ; regarder'], okiru:['to get up','se lever'],
+  neru:['to sleep','dormir'], oshieru:['to teach; to tell','enseigner'], kariru:['to borrow','emprunter'],
+  akeru:['to open','ouvrir'], shimeru:['to close','fermer'], oboeru:['to memorize','mémoriser'],
+  wasureru:['to forget','oublier'], deru:['to leave; to exit','sortir, partir'], oriru:['to get off','descendre'],
+  suru:['to do','faire'], kuru:['to come','venir'], benkyousuru:['to study','étudier'],
+  mottekuru:['to bring','apporter'], sanposuru:['to take a walk','se promener'],
+  wakaru:['to understand','comprendre'], aru:['to exist (inanimate)','exister (inanimé)'],
+  mieru:['to be visible','être visible'], kikoeru:['to be audible',"s'entendre"], dekiru:['to be able to','pouvoir']
+};
+
+const STRINGS = {
+  zh: { home:'← 回到主页', practice:'开始练习 →', title:'动词变形对照表',
+    sub:'45 个常用动词 × 8 种变形，全部带注音。特殊变形用粉色标出，逐条说明在页面下方。',
+    legendSp:'★ = 特殊变形，要单独记', legendNone:'「—」= 没有这个形', legendWarn:'以「る」结尾但是一类（五段）动词',
+    cols:['辞書形','ます形','て形','た形','ない形','可能形','意向形','命令形','中文意思'],
+    g1:'一类（五段）', g2:'二类（一段）', g3:'三类（不规则）', gS:'特殊词（变形最容易错）',
+    count:n=>`${n} 个动词`, warnBadge:'⚠一类', nuBadge:'唯一ぬ尾', noPotBadge:'无可能形',
+    scrollhint:'← 表格可以左右滑动 →',
+    notesTitle:'特殊ポイント（必看）',
+    notes:[
+      '<b>ある</b>：ない形是「<b>ない</b>」，不是「あらない」；可能形「あり得る（ありうる）」是书面语，日常几乎不用；命令形也基本不用，所以是「—」。',
+      '<b>行く</b>：て形・た形是「行って・行った」，不按「く」的规则变成「行いて・行いた」。',
+      '<b>する</b>：可能形是「<b>できる</b>」，整个词都换掉（勉強する→勉強できる、散歩する→散歩できる）；来る的可能形是「来られる（こられる）」。',
+      '<b>没有可能形的动词</b>：分かる（本身就是「能懂」的意思）、見える・聞こえる（本身就是見る・聞く的可能形／自发形）、できる（本身就是する的可能形）——这四个的可能形一栏是「—」，别再往后加「られる」。',
+      '<b>死ぬ</b>：常用动词里唯一以「ぬ」结尾的，て形是「死んで」。',
+      '<b>帰る・切る・入る・走る・分かる</b>：都以「る」结尾，看着像二类，其实是一类（五段），变形别用错规则。'
+    ],
+    foot:'Hana Nihongo · 阿花日语 — ', footLink:'去动词变形训练器练一练 →' },
+  en: { home:'← Home', practice:'Start practicing →', title:'Verb Conjugation Chart',
+    sub:'45 common verbs × 8 forms, all with furigana. Special forms are highlighted in pink and explained below.',
+    legendSp:'★ = special form — memorize it separately', legendNone:'"—" = this form does not exist', legendWarn:'Ends in る but is a Group 1 (godan) verb',
+    cols:['Dictionary','Masu','Te','Ta','Nai','Potential','Volitional','Imperative','Meaning'],
+    g1:'Group 1 (Godan)', g2:'Group 2 (Ichidan)', g3:'Group 3 (Irregular)', gS:'Special verbs (easiest to get wrong)',
+    count:n=>`${n} verbs`, warnBadge:'⚠Grp 1', nuBadge:'only -nu verb', noPotBadge:'no potential',
+    scrollhint:'← Swipe the table sideways →',
+    notesTitle:'Special points (must-read)',
+    notes:[
+      '<b>ある</b>: its nai-form is 「<b>ない</b>」, not あらない. The potential 「あり得る (ありうる)」 is literary and rarely used in daily speech; the imperative is also basically unused, hence "—".',
+      '<b>行く</b>: te-form and ta-form are 「行って・行った」, not the regular く pattern 行いて・行いた.',
+      '<b>する</b>: the potential is 「<b>できる</b>」 — the whole word changes (勉強する→勉強できる, 散歩する→散歩できる). The potential of 来る is 「来られる (こられる)」.',
+      '<b>Verbs with no potential form</b>: 分かる (already means "can understand"), 見える・聞こえる (they are themselves the potential/spontaneous forms of 見る・聞く), できる (itself the potential of する). Their potential column is "—" — never add られる.',
+      '<b>死ぬ</b>: the only common verb ending in ぬ; its te-form is 「死んで」.',
+      '<b>帰る・切る・入る・走る・分かる</b>: all end in る and look like Group 2, but they are Group 1 (godan) — do not conjugate them with Group 2 rules.'
+    ],
+    foot:'Hana Nihongo — ', footLink:'Practice with the Verb Trainer →' },
+  ja: { home:'← ホームへ戻る', practice:'練習をはじめる →', title:'動詞活用表',
+    sub:'よく使う動詞45語 × 8つの活用形、すべてふりがな付き。特殊な活用はピンクで表示し、下に説明があります。',
+    legendSp:'★ = 特殊な活用、別に覚えましょう', legendNone:'「—」= その形はありません', legendWarn:'「る」で終わりますが一類（五段）動詞です',
+    cols:['辞書形','ます形','て形','た形','ない形','可能形','意向形','命令形','意味'],
+    g1:'一类（五段）', g2:'二类（一段）', g3:'三类（不规则）', gS:'特殊な動詞（間違えやすい）',
+    count:n=>`${n} 語`, warnBadge:'⚠一类', nuBadge:'唯一ぬ尾', noPotBadge:'可能形なし',
+    scrollhint:'← 表は左右にスワイプできます →',
+    notesTitle:'特殊ポイント（必読）',
+    notes:[
+      '<b>ある</b>：ない形は「<b>ない</b>」で、「あらない」ではありません。可能形「あり得る（ありうる）」は書き言葉で、日常ではほぼ使いません。命令形も基本的に使わないので「—」です。',
+      '<b>行く</b>：て形・た形は「行って・行った」で、「く」の規則どおりの「行いて・行いた」にはなりません。',
+      '<b>する</b>：可能形は「<b>できる</b>」で、単語ごと変わります（勉強する→勉強できる、散歩する→散歩できる）。来るの可能形は「来られる（こられる）」です。',
+      '<b>可能形がない動詞</b>：分かる（自体が「理解できる」の意味）、見える・聞こえる（自体が見る・聞くの可能形／自発形）、できる（自体がするの可能形）——この4語の可能形は「—」で、後ろに「られる」を付けません。',
+      '<b>死ぬ</b>：よく使う動詞で唯一「ぬ」で終わり、て形は「死んで」です。',
+      '<b>帰る・切る・入る・走る・分かる</b>：すべて「る」で終わり二类に見えますが、一类（五段）です。活用を間違えないようにしましょう。'
+    ],
+    foot:'Hana Nihongo — ', footLink:'動詞変形トレーナーで練習する →' },
+  fr: { home:'← Accueil', practice:"S'entraîner →", title:'Tableau de conjugaison des verbes',
+    sub:'45 verbes courants × 8 formes, tous avec furigana. Les formes spéciales sont en rose et expliquées ci-dessous.',
+    legendSp:'★ = forme spéciale, à mémoriser à part', legendNone:'« — » = cette forme n\'existe pas', legendWarn:'Se termine en る mais verbe du groupe 1 (godan)',
+    cols:['Dictionnaire','Masu','Te','Ta','Nai','Potentiel','Volitif','Impératif','Sens'],
+    g1:'Groupe 1 (godan)', g2:'Groupe 2 (ichidan)', g3:'Groupe 3 (irréguliers)', gS:'Verbes spéciaux (les plus trompeurs)',
+    count:n=>`${n} verbes`, warnBadge:'⚠Grp 1', nuBadge:'seul verbe en -nu', noPotBadge:'pas de potentiel',
+    scrollhint:'← Faites défiler le tableau latéralement →',
+    notesTitle:'Points spéciaux (à lire)',
+    notes:[
+      '<b>ある</b> : sa forme nai est 「<b>ない</b>」, pas あらない. Le potentiel 「あり得る (ありうる)」 est littéraire et presque jamais utilisé au quotidien ; l\'impératif est aussi inutilisé, d\'où « — ».',
+      '<b>行く</b> : les formes te et ta sont 「行って・行った」, et non 行いて・行いた selon la règle régulière en く.',
+      '<b>する</b> : le potentiel est 「<b>できる</b>」 — le mot entier change (勉強する→勉強できる, 散歩する→散歩できる). Le potentiel de 来る est 「来られる (こられる)」.',
+      '<b>Verbes sans forme potentielle</b> : 分かる (signifie déjà « pouvoir comprendre »), 見える・聞こえる (ce sont déjà les formes potentielles/spontanées de 見る・聞く), できる (c\'est déjà le potentiel de する). Leur colonne potentiel affiche « — » — n\'ajoutez jamais られる.',
+      '<b>死ぬ</b> : seul verbe courant se terminant en ぬ ; sa forme te est 「死んで」.',
+      '<b>帰る・切る・入る・走る・分かる</b> : ils se terminent en る et ressemblent au groupe 2, mais ce sont des verbes du groupe 1 (godan).'
+    ],
+    foot:'Hana Nihongo — ', footLink:"Pratiquer avec l'entraîneur de conjugaison →" }
 };
 
 function makeItem(html, plain, kana){ return { html, plain, kana }; }
@@ -221,10 +305,16 @@ function conjugateAll(verb){
   };
 }
 
-const COLS = [
-  ['dict','辞書形'], ['masu','ます形'], ['te','て形'], ['ta','た形'],
-  ['nai','ない形'], ['pot','可能形'], ['vol','意向形'], ['imp','命令形']
-];
+const COLKEYS = ['dict','masu','te','ta','nai','pot','vol','imp'];
+let lang = localStorage.getItem('lang') || 'zh';
+if (!STRINGS[lang]) lang = 'zh';
+
+function meaningOf(verb){
+  if (lang === 'zh') return verb.meaning;
+  const m = MEANINGS[verb.id];
+  if (!m) return verb.meaning;
+  return lang === 'fr' ? m[1] : m[0];
+}
 
 function cellHtml(verb, forms, key){
   const it = forms[key];
@@ -235,29 +325,60 @@ function cellHtml(verb, forms, key){
   return `<td${sp}>${it.html}${star}</td>`;
 }
 
-function rowHtml(verb){
+function rowHtml(verb, S){
   const forms = conjugateAll(verb);
   let badges = '';
-  if (verb.trickyGodanRu) badges += '<span class="badge warn">⚠一类</span>';
-  if (verb.id === 'shinu') badges += '<span class="badge">唯一ぬ尾</span>';
-  if (verb.noPotential) badges += '<span class="badge">无可能形</span>';
-  const tds = COLS.map(([k]) => cellHtml(verb, forms, k)).join('');
-  return `<tr><td>${forms.dict.html}${badges}</td>${tds.slice(tds.indexOf('</td>')+5)}<td>${verb.meaning}</td></tr>`;
+  if (verb.trickyGodanRu) badges += `<span class="badge warn">${S.warnBadge}</span>`;
+  if (verb.id === 'shinu') badges += `<span class="badge">${S.nuBadge}</span>`;
+  if (verb.noPotential) badges += `<span class="badge">${S.noPotBadge}</span>`;
+  const cells = COLKEYS.map((k, i) => {
+    if (i === 0) return `<td>${forms.dict.html}${badges}</td>`;
+    return cellHtml(verb, forms, k);
+  }).join('');
+  return `<tr>${cells}<td>${meaningOf(verb)}</td></tr>`;
 }
 
-function sectionHtml(title, list){
-  const head = COLS.map(([,label], i) => i === 0 ? '' : `<th>${label}</th>`).join('');
-  const rows = list.map(rowHtml).join('');
-  return `<div class="card"><h2>${title}<span class="count">${list.length} 个动词</span></h2>
-    <div class="tblwrap"><table><thead><tr><th>辞書形</th>${head}<th>中文意思</th></tr></thead>
-    <tbody>${rows}</tbody></table></div></div>`;
+function sectionHtml(title, list, S){
+  const head = S.cols.map(c => `<th>${c}</th>`).join('');
+  const rows = list.map(v => rowHtml(v, S)).join('');
+  return `<div class="card"><h2>${title}<span class="count">${S.count(list.length)}</span></h2>
+    <p class="scrollhint">${S.scrollhint}</p>
+    <div class="tblwrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
-document.getElementById('tables').innerHTML =
-  sectionHtml('一类（五段）', VERBS.filter(v => v.group === 1)) +
-  sectionHtml('二类（一段）', VERBS.filter(v => v.group === 2)) +
-  sectionHtml('三类（不规则）', VERBS.filter(v => v.group === 3)) +
-  sectionHtml('特殊词（变形最容易错）', SPECIAL_VERBS);
+function render(){
+  const S = STRINGS[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  document.getElementById('btnHome').textContent = S.home;
+  document.getElementById('btnPractice').textContent = S.practice;
+  document.getElementById('pageTitle').textContent = S.title;
+  document.getElementById('pageSub').textContent = S.sub;
+  document.getElementById('legend').innerHTML =
+    `<span><span class="sw" style="background:var(--sp)"></span>${S.legendSp}</span>` +
+    `<span>${S.legendNone}</span>` +
+    `<span><span class="badge warn">${S.warnBadge}</span> ${S.legendWarn}</span>`;
+  document.getElementById('tables').innerHTML =
+    sectionHtml(S.g1, VERBS.filter(v => v.group === 1), S) +
+    sectionHtml(S.g2, VERBS.filter(v => v.group === 2), S) +
+    sectionHtml(S.g3, VERBS.filter(v => v.group === 3), S) +
+    sectionHtml(S.gS, SPECIAL_VERBS, S);
+  document.getElementById('notesTitle').textContent = S.notesTitle;
+  document.getElementById('notes').innerHTML = S.notes.map(n => `<li>${n}</li>`).join('');
+  document.getElementById('foot').innerHTML = S.foot + `<a href="/verb-trainer/">${S.footLink}</a>`;
+  document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+}
+
+const LANG_BTNS = [['zh','中文'],['en','English'],['ja','日本語'],['fr','Français']];
+document.getElementById('langs').innerHTML = LANG_BTNS.map(([code, label]) =>
+  `<button data-lang="${code}">${label}</button>`).join('');
+document.getElementById('langs').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  lang = b.dataset.lang;
+  localStorage.setItem('lang', lang);
+  render();
+});
+render();
 </script>
 </body>
 </html>
