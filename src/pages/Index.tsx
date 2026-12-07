@@ -10,7 +10,6 @@ import {
   Globe2,
   Star,
   Menu,
-  Wallet,
   ShoppingBag,
   CalendarCheck,
   LayoutGrid,
@@ -187,9 +186,6 @@ const Index = () => {
                 </Link>
                 <Link to="/booking" className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5">
                   <CalendarCheck className="h-3.5 w-3.5" /> {t.booking.nav}
-                </Link>
-                <Link to="/payments" className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5">
-                  <Wallet className="h-3.5 w-3.5" /> {t.payments.nav}
                 </Link>
                 <Link to="/buy" className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5">
                   <ShoppingBag className="h-3.5 w-3.5" /> {t.buy.nav}

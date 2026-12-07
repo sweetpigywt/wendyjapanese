@@ -515,7 +515,7 @@ const zh: Dict = {
   courses: {
     nav: "课程介绍",
     eyebrow: "課程 · COURSES",
-    title: "课程说明及费用",
+    title: "课程介绍",
     subtitle: "从零基础发音到 JLPT 冲刺、再到职场敬语与商务实战，每一门课都为你量身设计。下方附上详细的费用说明。",
     back: "← 返回首页",
     sessionsLabel: "课程明细",
@@ -883,7 +883,7 @@ const en: Dict = {
   courses: {
     nav: "Courses",
     eyebrow: "COURSES · 課程",
-    title: "Courses & Pricing",
+    title: "Courses",
     subtitle: "From the very first kana to JLPT prep, business Japanese and keigo for the workplace — each course is built around a real goal. Detailed pricing is shown below.",
     back: "← Back to home",
     sessionsLabel: "Course outline",
@@ -1251,7 +1251,7 @@ const ja: Dict = {
   courses: {
     nav: "コース紹介",
     eyebrow: "コース · COURSES",
-    title: "コース紹介と料金",
+    title: "コース紹介",
     subtitle: "ゼロからの発音特訓、JLPT対策、敬語、ビジネス日本語まで、目的別に設計しています。下記に料金もまとめています。",
     back: "← トップへ戻る",
     sessionsLabel: "コース内容",
@@ -1619,7 +1619,7 @@ const fr: Dict = {
   courses: {
     nav: "Cours",
     eyebrow: "COURS · COURSES",
-    title: "Cours et tarifs",
+    title: "Cours",
     subtitle: "Des kana à la préparation au JLPT, du keigo au japonais des affaires — chaque cours répond à un vrai objectif. Les tarifs détaillés figurent ci-dessous.",
     back: "← Retour à l'accueil",
     sessionsLabel: "Programme du cours",
