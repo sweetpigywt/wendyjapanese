@@ -1847,6 +1847,19 @@
         return (m && m[LANG]) || verb.meaning;
       }
 
+      // Form names for en / fr users: translated name + the Japanese term.
+      // zh / ja keep the Japanese name with ruby, as before.
+      const FORM_NAMES = {
+        en: { dict: 'Dictionary form', masu: 'Masu form', te: 'Te form', ta: 'Ta form', nai: 'Nai form', pot: 'Potential', vol: 'Volitional', imp: 'Imperative', prohib: 'Prohibitive', cond: 'Conditional (ba)', passive: 'Passive', caus: 'Causative', causpass: 'Causative-passive' },
+        fr: { dict: 'Forme du dictionnaire', masu: 'Forme en masu', te: 'Forme en te', ta: 'Forme en ta', nai: 'Forme en nai', pot: 'Potentiel', vol: 'Volitif', imp: 'Impératif', prohib: 'Prohibitif', cond: 'Conditionnel (ba)', passive: 'Passif', caus: 'Causatif', causpass: 'Causatif-passif' }
+      };
+      function flabel(formMeta) {
+        if (LANG === 'en' || LANG === 'fr') {
+          return `${FORM_NAMES[LANG][formMeta.key]} (${formMeta.plainLabel})`;
+        }
+        return formMeta.labelHtml;
+      }
+
       const GODAN_TABLE = {
         'う': { i: 'い', a: 'わ', e: 'え', o: 'お', te: 'って', ta: 'った' },
         'く': { i: 'き', a: 'か', e: 'け', o: 'こ', te: 'いて', ta: 'いた' },
@@ -2562,11 +2575,11 @@
         dom.verbGroupBadge.className = `badge badge-group-${q.verb.group}`;
 
         if (q.formKey === 'dict') {
-          dom.targetFormBadge.innerHTML = S().targetReverse(formMeta.labelHtml);
-          dom.promptInstruction.innerHTML = S().promptFromMasu(formMeta.labelHtml);
+          dom.targetFormBadge.innerHTML = S().targetReverse(flabel(formMeta));
+          dom.promptInstruction.innerHTML = S().promptFromMasu(flabel(formMeta));
         } else {
-          dom.targetFormBadge.innerHTML = S().target(formMeta.labelHtml);
-          dom.promptInstruction.innerHTML = S().promptTo(formMeta.labelHtml);
+          dom.targetFormBadge.innerHTML = S().target(flabel(formMeta));
+          dom.promptInstruction.innerHTML = S().promptTo(flabel(formMeta));
         }
 
         dom.promptWord.innerHTML = q.promptItem.html;
@@ -2729,7 +2742,7 @@
             <div class="mistake-top">
               <div class="mistake-pair">${promptItem.html} → ${answerItem.html}</div>
               <div class="mistake-tags">
-                <span class="mini-tag">${formMeta.labelHtml}</span>
+                <span class="mini-tag">${flabel(formMeta)}</span>
                 <span class="mini-tag mini-tag-err">${S().wrongTimes(entry.wrongCount)}</span>
               </div>
             </div>
@@ -2809,7 +2822,7 @@
           wrap.setAttribute('aria-label', S().tableAria(getGroupLabel(groupNum)));
 
           const headerCells = TABLE_COLUMNS
-            .map(key => `<th scope="col">${FORM_MAP.get(key).labelHtml}</th>`)
+            .map(key => `<th scope="col">${flabel(FORM_MAP.get(key))}</th>`)
             .join('') + `<th scope="col">${S().meaningCol}</th>`;
 
           const bodyRows = groupVerbs.map(verb => {
