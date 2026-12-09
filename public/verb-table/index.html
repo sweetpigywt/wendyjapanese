@@ -45,6 +45,21 @@
   .badge.warn{ background:#d6006d; color:#fff; }
   .notes li{ margin:7px 0; font-weight:600; line-height:1.65; }
   ruby rt{ font-size:.52em; font-weight:700; }
+
+  .trainer-banner{ display:flex; align-items:center; justify-content:center; gap:12px; width:100%;
+    background:var(--yellow); color:var(--ink); border:4px solid var(--ink); border-radius:20px;
+    padding:16px 18px; margin:14px 0 16px; text-decoration:none; box-shadow:5px 5px 0 var(--ink);
+    transition:transform .08s ease, box-shadow .08s ease; box-sizing:border-box; }
+  .trainer-banner:hover{ transform:translate(-1px,-1px); box-shadow:7px 7px 0 var(--ink); }
+  .trainer-banner:active{ transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink); }
+  .tb-badge{ width:38px; height:38px; border-radius:11px; background:var(--ink); color:var(--yellow);
+    display:inline-flex; align-items:center; justify-content:center; font-size:20px; font-weight:900; flex-shrink:0; }
+  .tb-main{ display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; min-width:0; }
+  .tb-title{ font-size:24px; font-weight:900; letter-spacing:.04em; line-height:1.2; white-space:nowrap; }
+  .tb-sub{ font-size:13px; font-weight:800; opacity:.75; }
+  .tb-arrow{ width:30px; height:30px; border-radius:50%; background:#fff; color:var(--ink); border:2.5px solid var(--ink);
+    display:inline-flex; align-items:center; justify-content:center; font-size:16px; font-weight:900; flex-shrink:0; }
+  @media (max-width: 640px){ .tb-title{ font-size:19px; white-space:normal; } }
   .foot{ text-align:center; margin-top:26px; font-weight:700; opacity:.7; }
   .scrollhint{ display:none; font-size:12px; font-weight:700; opacity:.55; margin:0 0 6px; }
   @media (max-width: 1180px){
@@ -61,17 +76,23 @@
     <div class="langs" id="langs"></div>
     <a class="btn dark" href="/verb-trainer/" id="btnPractice"></a>
   </div>
+  <a class="trainer-banner" href="/verb-trainer/">
+    <span class="tb-badge">練</span>
+    <span class="tb-main"><span class="tb-title" id="bannerTitle"></span><span class="tb-sub" id="bannerSub"></span></span>
+    <span class="tb-arrow">→</span>
+  </a>
+
+  <div class="card">
+    <h2 id="notesTitle"></h2>
+    <ol class="notes" id="notes"></ol>
+  </div>
+
   <h1 id="pageTitle"></h1>
   <p class="sub" id="pageSub"></p>
 
   <div class="card"><div class="legend" id="legend"></div></div>
 
   <div id="tables"></div>
-
-  <div class="card">
-    <h2 id="notesTitle"></h2>
-    <ol class="notes" id="notes"></ol>
-  </div>
 
   <p class="foot" id="foot"></p>
 </div>
@@ -175,12 +196,13 @@ const MEANINGS = {
 
 const STRINGS = {
   zh: { home:'← 回到主页', practice:'开始练习 →', title:'动词变形对照表',
-    sub:'45 个常用动词 × 13 种变形，全部带注音。特殊变形用粉色标出，逐条说明在页面下方。',
+    sub:'45 个常用动词 × 13 种变形，全部带注音。特殊变形用粉色标出，必看说明在页面最上方。',
     legendSp:'★ = 特殊变形，要单独记', legendNone:'「—」= 没有这个形（或一般不用）', legendWarn:'以「る」结尾但是一类（五段）动词',
     cols:['辞書形','ます形','て形','た形','ない形','可能形','意向形','命令形','禁止形','条件形（ば）','被动形','使役形','使役被动形','中文意思'],
     g1:'一类（五段）', g2:'二类（一段）', g3:'三类（不规则）', gS:'特殊词（变形最容易错）',
     count:n=>`${n} 个动词`, warnBadge:'⚠一类', nuBadge:'唯一ぬ尾', noPotBadge:'无可能形',
     scrollhint:'← 表格可以左右滑动 →',
+    bannerTitle:'去动词变形训练器练一练', bannerSub:'40 个动词 × 13 种变形，四选一练到熟',
     notesTitle:'特殊ポイント（必看）',
     notes:[
       '<b>ある</b>：ない形是「<b>ない</b>」，不是「あらない」；可能形「あり得る（ありうる）」是书面语，日常几乎不用；命令形也基本不用，所以是「—」。',
@@ -194,12 +216,13 @@ const STRINGS = {
     ],
     foot:'Hana Nihongo · 阿花日语 — ', footLink:'去动词变形训练器练一练 →' },
   en: { home:'← Home', practice:'Start practicing →', title:'Verb Conjugation Chart',
-    sub:'45 common verbs × 13 forms, all with furigana. Special forms are highlighted in pink and explained below.',
+    sub:'45 common verbs × 13 forms, all with furigana. Special forms are highlighted in pink and explained at the top of the page.',
     legendSp:'★ = special form — memorize it separately', legendNone:'"—" = this form does not exist (or is not normally used)', legendWarn:'Ends in る but is a Group 1 (godan) verb',
     cols:['Dictionary','Masu','Te','Ta','Nai','Potential','Volitional','Imperative','Prohibitive','Conditional (ba)','Passive','Causative','Causative-Passive','Meaning'],
     g1:'Group 1 (Godan)', g2:'Group 2 (Ichidan)', g3:'Group 3 (Irregular)', gS:'Special verbs (easiest to get wrong)',
     count:n=>`${n} verbs`, warnBadge:'⚠Grp 1', nuBadge:'only -nu verb', noPotBadge:'no potential',
     scrollhint:'← Swipe the table sideways →',
+    bannerTitle:'Practice with the Verb Trainer', bannerSub:'40 verbs × 13 forms — quiz yourself until it sticks',
     notesTitle:'Special points (must-read)',
     notes:[
       '<b>ある</b>: its nai-form is 「<b>ない</b>」, not あらない. The potential 「あり得る (ありうる)」 is literary and rarely used in daily speech; the imperative is also basically unused, hence "—".',
@@ -213,12 +236,13 @@ const STRINGS = {
     ],
     foot:'Hana Nihongo — ', footLink:'Practice with the Verb Trainer →' },
   ja: { home:'← ホームへ戻る', practice:'練習をはじめる →', title:'動詞活用表',
-    sub:'よく使う動詞45語 × 13の活用形、すべてふりがな付き。特殊な活用はピンクで表示し、下に説明があります。',
+    sub:'よく使う動詞45語 × 13の活用形、すべてふりがな付き。特殊な活用はピンクで表示し、ページ上部に説明があります。',
     legendSp:'★ = 特殊な活用、別に覚えましょう', legendNone:'「—」= その形はありません（または通常使いません）', legendWarn:'「る」で終わりますが一類（五段）動詞です',
     cols:['辞書形','ます形','て形','た形','ない形','可能形','意向形','命令形','禁止形','条件形（ば）','受身形','使役形','使役受身形','意味'],
     g1:'一类（五段）', g2:'二类（一段）', g3:'三类（不规则）', gS:'特殊な動詞（間違えやすい）',
     count:n=>`${n} 語`, warnBadge:'⚠一类', nuBadge:'唯一ぬ尾', noPotBadge:'可能形なし',
     scrollhint:'← 表は左右にスワイプできます →',
+    bannerTitle:'動詞変形トレーナーで練習する', bannerSub:'動詞40語 × 13の活用形、四択クイズで練習',
     notesTitle:'特殊ポイント（必読）',
     notes:[
       '<b>ある</b>：ない形は「<b>ない</b>」で、「あらない」ではありません。可能形「あり得る（ありうる）」は書き言葉で、日常ではほぼ使いません。命令形も基本的に使わないので「—」です。',
@@ -232,12 +256,13 @@ const STRINGS = {
     ],
     foot:'Hana Nihongo — ', footLink:'動詞変形トレーナーで練習する →' },
   fr: { home:'← Accueil', practice:"S'entraîner →", title:'Tableau de conjugaison des verbes',
-    sub:'45 verbes courants × 13 formes, tous avec furigana. Les formes spéciales sont en rose et expliquées ci-dessous.',
+    sub:'45 verbes courants × 13 formes, tous avec furigana. Les formes spéciales sont en rose et expliquées en haut de la page.',
     legendSp:'★ = forme spéciale, à mémoriser à part', legendNone:'« — » = cette forme n\'existe pas (ou n\'est pas utilisée)', legendWarn:'Se termine en る mais verbe du groupe 1 (godan)',
     cols:['Dictionnaire','Masu','Te','Ta','Nai','Potentiel','Volitif','Impératif','Prohibitif','Conditionnel (ba)','Passif','Causatif','Causatif-passif','Sens'],
     g1:'Groupe 1 (godan)', g2:'Groupe 2 (ichidan)', g3:'Groupe 3 (irréguliers)', gS:'Verbes spéciaux (les plus trompeurs)',
     count:n=>`${n} verbes`, warnBadge:'⚠Grp 1', nuBadge:'seul verbe en -nu', noPotBadge:'pas de potentiel',
     scrollhint:'← Faites défiler le tableau latéralement →',
+    bannerTitle:"Pratiquer avec l'entraîneur de conjugaison", bannerSub:'40 verbes × 13 formes, en quiz à choix multiples',
     notesTitle:'Points spéciaux (à lire)',
     notes:[
       '<b>ある</b> : sa forme nai est 「<b>ない</b>」, pas あらない. Le potentiel 「あり得る (ありうる)」 est littéraire et presque jamais utilisé au quotidien ; l\'impératif est aussi inutilisé, d\'où « — ».',
@@ -388,6 +413,8 @@ function sectionHtml(title, list, S){
 function render(){
   const S = STRINGS[lang];
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  document.getElementById('bannerTitle').textContent = S.bannerTitle;
+  document.getElementById('bannerSub').textContent = S.bannerSub;
   document.getElementById('btnHome').textContent = S.home;
   document.getElementById('btnPractice').textContent = S.practice;
   document.getElementById('pageTitle').textContent = S.title;
