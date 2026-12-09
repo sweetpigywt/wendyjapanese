@@ -10,6 +10,7 @@ import {
   Globe2,
   Star,
   Menu,
+  Wallet,
   ShoppingBag,
   CalendarCheck,
   LayoutGrid,
@@ -65,14 +66,16 @@ const Bubble = ({
 );
 
 // Hero title: one line per row at any width. Font size is set in cqw units
-// (relative to the h1's own width via container-type: inline-size), scaled
-// per language so the longest line always fits on a single line, as large
-// as possible, capped at the original design size (3.75rem).
+// relative to the hero column (the h1's wrapper carries
+// container-type: inline-size), scaled per language so the longest line
+// always fits on a single line, as large as possible, capped at the
+// original design size (3.75rem). Values measured against the real font:
+// zh <= 16.2, en <= 7.5, ja <= 9.0, fr <= 5.9 cqw.
 const heroTitleFontSize: Record<string, string> = {
-  ja: "min(7.9cqw, 3.75rem)",
+  ja: "min(8.6cqw, 3.75rem)",
   zh: "min(13cqw, 3.75rem)",
-  en: "min(6.6cqw, 3.75rem)",
-  fr: "min(5.2cqw, 3.75rem)",
+  en: "min(7.2cqw, 3.75rem)",
+  fr: "min(5.7cqw, 3.75rem)",
 };
 
 const Index = () => {
@@ -113,7 +116,7 @@ const Index = () => {
           </a>
           <nav className="hidden flex-nowrap items-center gap-4 text-[13px] font-bold text-ink lg:flex xl:gap-6 xl:text-sm">{navLinks}</nav>
           <div className="flex shrink-0 items-center gap-3">
-            <SocialLinks variant="icons" className="hidden xl:flex" />
+            <SocialLinks variant="icons" className="hidden 2xl:flex" />
             <LanguageSwitcher variant="header" />
             <Button
               asChild
@@ -152,13 +155,15 @@ const Index = () => {
                 <span className="h-2 w-2 animate-pulse rounded-full bg-pop-pink" />
                 {t.hero.welcome}
               </p>
-              <h1 className="whitespace-nowrap font-display font-extrabold leading-[1.08] text-ink" style={{ containerType: "inline-size", fontSize: heroTitleFontSize[lang] ?? heroTitleFontSize.en }}>
-                {t.hero.title1}
-                <br />
-                <span className="mt-3 inline-block -rotate-1 whitespace-nowrap border-[3px] border-ink bg-ink px-3 py-1 text-pop-yellow shadow-pop">
-                  {t.hero.title2}
-                </span>
-              </h1>
+              <div style={{ containerType: "inline-size" }} className="w-full">
+                <h1 className="whitespace-nowrap font-display font-extrabold leading-[1.08] text-ink" style={{ fontSize: heroTitleFontSize[lang] ?? heroTitleFontSize.en }}>
+                  {t.hero.title1}
+                  <br />
+                  <span className="mt-3 inline-block -rotate-1 whitespace-nowrap border-[3px] border-ink bg-ink px-3 py-1 text-pop-yellow shadow-pop">
+                    {t.hero.title2}
+                  </span>
+                </h1>
+              </div>
               <p className="mt-7 max-w-md whitespace-pre-line text-base font-medium leading-relaxed text-ink/70 md:text-lg">
                 {t.hero.subtitle}
               </p>
@@ -186,6 +191,9 @@ const Index = () => {
                 </Link>
                 <Link to="/booking" className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5">
                   <CalendarCheck className="h-3.5 w-3.5" /> {t.booking.nav}
+                </Link>
+                <Link to="/payments" className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5">
+                  <Wallet className="h-3.5 w-3.5" /> {t.payments.nav}
                 </Link>
                 <Link to="/buy" className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5">
                   <ShoppingBag className="h-3.5 w-3.5" /> {t.buy.nav}
