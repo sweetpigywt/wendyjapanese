@@ -25,6 +25,10 @@ const App = () => (
         <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/zh" element={<Index />} />
+            <Route path="/en" element={<Index />} />
+            <Route path="/ja" element={<Index />} />
+            <Route path="/fr" element={<Index />} />
             <Route path="/wendyjapanese" element={<Index />} />
             <Route path="/payments" element={<Payments />} />
             <Route path="/buy" element={<Buy />} />

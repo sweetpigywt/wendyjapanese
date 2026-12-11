@@ -1860,6 +1860,8 @@ const fetchCountry = async (): Promise<string | null> => {
 export const I18nProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLangState] = useState<Lang>(() => {
     if (typeof window === "undefined") return "en";
+    const urlLang = window.location.pathname.match(/^\/(zh|en|ja|fr)\/?$/)?.[1] as Lang | undefined;
+    if (urlLang) return urlLang;
     const saved = localStorage.getItem("lang") as Lang | null;
     if (saved && dictionaries[saved]) return saved;
     return detectFromBrowser();
@@ -1876,6 +1878,7 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (localStorage.getItem("lang")) return;
+    if (/^\/(zh|en|ja|fr)\/?$/.test(window.location.pathname)) return;
     let cancelled = false;
     (async () => {
       const country = await fetchCountry();
@@ -1888,6 +1891,10 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
   const setLang = (l: Lang) => {
     setLangState(l);
     try { localStorage.setItem("lang", l); } catch {}
+    // Keep the URL in sync on the homepage so each language URL stays shareable/indexable.
+    if (/^\/(zh|en|ja|fr)?\/?$/.test(window.location.pathname)) {
+      window.history.replaceState(null, "", `/${l}/${window.location.hash}`);
+    }
   };
 
   return <Ctx.Provider value={{ lang, setLang, t: dictionaries[lang] }}>{children}</Ctx.Provider>;
