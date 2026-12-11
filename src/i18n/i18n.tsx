@@ -4,6 +4,16 @@ export type Lang = "zh" | "en" | "ja" | "fr";
 
 type Dict = {
   siteTitle: string;
+  siteDescription: string;
+  local: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    priceTitle: string;
+    priceItems: string[];
+    priceNote: string;
+    cta: string;
+  };
   backToTop: string;
   nav: { about: string; features: string; path: string; contact: string; trial: string; courses: string };
   hero: {
@@ -246,7 +256,22 @@ type Dict = {
 };
 
 const zh: Dict = {
-  siteTitle: "Hana Nihongo · 阿花日语",
+  siteTitle: "福冈·线上日语课｜阿花日语 Hana Nihongo（JLPT N1满分老师）",
+  siteDescription: "阿花日语 Hana Nihongo：老师住在福冈市，福冈市内可对面授课，也可线上上课。JLPT N1满分、10年教学经验，中英日三语讲解，从五十音到N1。免费体验课预约中。",
+  local: {
+    eyebrow: "福冈 · 线上",
+    title: "在福冈对面学，或在线上学",
+    body: "阿花老师住在福冈市东区。福冈市内的学生可以对面授课，地点私信商量；日本其他地区和海外的学生走线上课，用 Google Meet 上课，教材和练习都在线共享。无论对面还是线上，都是同一位老师、同一套系统化课程。",
+    priceTitle: "课程价格（简版）",
+    priceItems: [
+      "1小时：200元人民币",
+      "2小时：400元人民币",
+      "2小时3人团课：总价400元人民币（每加一人 +50元人民币）",
+      "20小时包：3,800元人民币",
+    ],
+    priceNote: "其他币种、课包和团课详情见购买页。",
+    cta: "查看全部价格 →",
+  },
   backToTop: "返回顶部",
   nav: { about: "老师介绍", features: "教学特色", path: "学习路径", contact: "联系方式", trial: "免费试听", courses: "课程介绍" },
   hero: {
@@ -617,7 +642,22 @@ const zh: Dict = {
 };
 
 const en: Dict = {
-  siteTitle: "Hana Nihongo — Japanese Classroom",
+  siteTitle: "Japanese Lessons in Fukuoka & Online | Hana Nihongo (JLPT N1 Perfect Score)",
+  siteDescription: "Hana Nihongo: Japanese lessons in person in Fukuoka City and online worldwide. JLPT N1 perfect-score teacher with 10 years of experience, teaching in Chinese, English and Japanese, from kana to N1. Free trial lesson available.",
+  local: {
+    eyebrow: "Fukuoka · Online",
+    title: "Learn in person in Fukuoka, or online anywhere",
+    body: "Teacher Hana lives in Higashi Ward, Fukuoka City. Students in Fukuoka can take lessons in person (place arranged by message); students elsewhere in Japan and overseas learn online via Google Meet, with materials shared online. Same teacher, same structured curriculum, either way.",
+    priceTitle: "Lesson prices (summary)",
+    priceItems: [
+      "1 hour: 30 USD",
+      "2 hours: 60 USD",
+      "2-hour group of 3: 60 USD total (+7 USD per extra person)",
+      "20-hour package: 567 USD",
+    ],
+    priceNote: "See the purchase page for other currencies, packages and group details.",
+    cta: "See all prices →",
+  },
   backToTop: "Back to top",
   nav: { about: "About", features: "Method", path: "Roadmap", contact: "Contact", trial: "Free Trial", courses: "Courses" },
   hero: {
@@ -988,7 +1028,22 @@ const en: Dict = {
 };
 
 const ja: Dict = {
-  siteTitle: "Hana Nihongo 日本語教室",
+  siteTitle: "福岡・オンライン日本語教室｜Hana Nihongo（JLPT N1満点講師）",
+  siteDescription: "福岡市・オンライン対応の日本語教室 Hana Nihongo。JLPT N1満点・指導歴10年の講師が、五十音からN1まで中国語・英語でも指導します。福岡市内は対面レッスンも可能。無料体験レッスン受付中。",
+  local: {
+    eyebrow: "福岡・オンライン",
+    title: "福岡で対面レッスン、またはオンラインで",
+    body: "ハナ先生は福岡市東区に住んでいます。福岡市内の方は対面レッスンも可能です（場所はメッセージで相談）。市外・海外の方は Google Meet のオンラインレッスンで、教材もオンラインで共有します。対面でもオンラインでも、講師もカリキュラムも同じです。",
+    priceTitle: "レッスン料金（概要）",
+    priceItems: [
+      "1時間：4,800円",
+      "2時間：9,600円",
+      "2時間・3人グループ：合計9,600円（1人追加ごとに +1,200円）",
+      "20時間パック：91,200円",
+    ],
+    priceNote: "他の通貨・パック・グループの詳細は購入ページをご覧ください。",
+    cta: "料金をすべて見る →",
+  },
   backToTop: "トップへ戻る",
   nav: { about: "講師紹介", features: "教え方", path: "学習プラン", contact: "お問い合わせ", trial: "無料体験", courses: "コース紹介" },
   hero: {
@@ -1213,7 +1268,7 @@ const ja: Dict = {
     bannerKicker: "NEW BOOK · 阿花日语の新刊",
     bannerCta: "本を見てみる →",
     sectionTag: "新刊 · BOOKS",
-    sectionTitle: "阿花日语の本",
+    sectionTitle: "ハナ先生の著書",
     sectionDesc: "阿花先生自身が書いたオリジナル教材です。まもなく発売します。",
     status: "近日発売",
     b1Title: "『日本へ行くなら、この一冊で十分』",
@@ -1359,7 +1414,22 @@ const ja: Dict = {
 };
 
 const fr: Dict = {
-  siteTitle: "Cours de japonais Hana Nihongo",
+  siteTitle: "Cours de japonais à Fukuoka et en ligne | Hana Nihongo (JLPT N1, note parfaite)",
+  siteDescription: "Hana Nihongo : cours de japonais en présentiel à Fukuoka et en ligne dans le monde entier. Professeure ayant obtenu la note parfaite au JLPT N1, 10 ans d’expérience, cours en chinois, anglais et japonais, des kana au N1. Cours d’essai gratuit.",
+  local: {
+    eyebrow: "Fukuoka · En ligne",
+    title: "En présentiel à Fukuoka, ou en ligne où que vous soyez",
+    body: "La professeure Hana habite dans l’arrondissement Higashi de Fukuoka. Les élèves à Fukuoka peuvent suivre les cours en présentiel (lieu à convenir par message) ; ailleurs au Japon et à l’étranger, les cours ont lieu en ligne sur Google Meet, avec les supports partagés en ligne. Même professeure, même programme structuré, dans les deux cas.",
+    priceTitle: "Tarifs des cours (résumé)",
+    priceItems: [
+      "1 heure : 28 euros",
+      "2 heures : 55 euros",
+      "Cours de groupe 2 h (3 personnes) : 55 euros au total (+7 euros par personne supplémentaire)",
+      "Forfait 20 heures : 526 euros",
+    ],
+    priceNote: "Voir la page d’achat pour les autres devises, forfaits et détails des groupes.",
+    cta: "Voir tous les tarifs →",
+  },
   backToTop: "Retour en haut",
   nav: { about: "Le professeur", features: "Méthode", path: "Parcours", contact: "Contact", trial: "Cours d'essai", courses: "Cours" },
   hero: {
@@ -1798,6 +1868,8 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
     document.title = dictionaries[lang].siteTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", dictionaries[lang].siteDescription);
   }, [lang]);
 
   // Refine via IP geolocation on first visit (no saved preference)

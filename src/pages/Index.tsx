@@ -525,6 +525,41 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Local (Fukuoka) + prices */}
+      <section id="local" className="relative z-10 border-t-[3px] border-ink py-20 md:py-24">
+        <div className="mx-auto max-w-4xl px-4 md:px-6">
+          <Reveal>
+            <div className="mb-12 text-center">
+              <Eyebrow color="bg-pop-yellow">{t.local.eyebrow}</Eyebrow>
+              <h2 className="mt-5 font-display text-3xl font-extrabold text-ink md:text-4xl">{t.local.title}</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-base font-medium leading-relaxed text-ink/70">
+                {t.local.body}
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
+            <Card className="rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop md:p-8">
+              <h3 className="font-display text-lg font-extrabold text-ink">{t.local.priceTitle}</h3>
+              <ul className="mt-4 space-y-2">
+                {t.local.priceItems.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-base font-bold text-ink/80">
+                    <span className="mt-1 inline-block h-2.5 w-2.5 shrink-0 rounded-full border-2 border-ink bg-pop-yellow" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm font-medium text-ink/60">{t.local.priceNote}</p>
+              <a
+                href="/buy"
+                className="mt-5 inline-block rounded-full border-[3px] border-ink bg-pop-pink px-6 py-2.5 font-display text-sm font-extrabold text-white shadow-pop-sm transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                {t.local.cta}
+              </a>
+            </Card>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Books */}
       <section id="books" className="relative z-10 border-t-[3px] border-ink bg-white py-20 md:py-24">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
