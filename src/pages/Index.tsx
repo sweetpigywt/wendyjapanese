@@ -576,13 +576,21 @@ const Index = () => {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <Reveal>
               <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-pop-yellow p-6 shadow-pop transition-transform duration-300 hover:-translate-y-1">
-                <span className="w-fit rounded-full border-2 border-ink bg-ink px-3 py-1 font-display-zh text-xs font-extrabold text-pop-yellow">
-                  {t.books.status}
+                <span className="w-fit rounded-full border-2 border-ink bg-pop-pink px-3 py-1 font-display-zh text-xs font-extrabold text-white">
+                  {t.books.b1StatusLive}
                 </span>
                 <h3 className="mt-4 font-display-zh text-xl font-extrabold leading-snug text-ink">{t.books.b1Title}</h3>
                 <p className="mt-3 flex-1 text-sm font-medium leading-relaxed text-ink/70">{t.books.b1Desc}</p>
                 <p className="mt-5 font-display-zh text-lg font-extrabold text-[#E60012]">{t.books.b1Price}</p>
                 <p className="mt-1 text-xs font-bold text-ink/60">{t.books.b1Note}</p>
+                <a
+                  href="https://www.amazon.com/dp/B0HVYMFHKL"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block w-fit rounded-full border-[3px] border-ink bg-pop-pink px-6 py-2.5 font-display-zh text-base font-extrabold text-white shadow-pop transition-transform duration-300 hover:-translate-y-0.5"
+                >
+                  {t.books.b1Buy}
+                </a>
               </Card>
             </Reveal>
             <Reveal delay={80}>
