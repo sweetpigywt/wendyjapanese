@@ -583,14 +583,24 @@ const Index = () => {
                 <p className="mt-3 flex-1 text-sm font-medium leading-relaxed text-ink/70">{t.books.b1Desc}</p>
                 <p className="mt-5 font-display-zh text-lg font-extrabold text-[#E60012]">{t.books.b1Price}</p>
                 <p className="mt-1 text-xs font-bold text-ink/60">{t.books.b1Note}</p>
-                <a
-                  href="https://www.amazon.com/dp/B0HVYMFHKL"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-block w-fit rounded-full border-[3px] border-ink bg-pop-pink px-6 py-2.5 font-display-zh text-base font-extrabold text-white shadow-pop transition-transform duration-300 hover:-translate-y-0.5"
-                >
-                  {t.books.b1Buy}
-                </a>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a
+                    href="https://www.amazon.com/dp/B0HVYMFHKL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block w-fit rounded-full border-[3px] border-ink bg-pop-pink px-6 py-2.5 font-display-zh text-base font-extrabold text-white shadow-pop transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    {t.books.b1Buy}
+                  </a>
+                  <a
+                    href="https://www.amazon.com/dp/B0HW32B9WL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block w-fit rounded-full border-[3px] border-ink bg-white px-6 py-2.5 font-display-zh text-base font-extrabold text-ink shadow-pop transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    {t.books.b1BuyTw}
+                  </a>
+                </div>
               </Card>
             </Reveal>
             <Reveal delay={80}>
