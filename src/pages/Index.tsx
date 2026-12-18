@@ -83,10 +83,8 @@ const heroTitleFontSize: Record<string, string> = {
 
 // Textbook animation on the book banner: zh visitors get the Chinese
 // version, en/ja/fr the English version (both scheduled on YouTube).
-const TEXTBOOK_VIDEO_EN_URL = "https://youtube.com/shorts/WfQkkhPcVlI";
-// TODO: swap to the Chinese-version YouTube link once it is scheduled
-// (2027-01-16 21:00 JST); until then zh also points to the English video.
-const TEXTBOOK_VIDEO_ZH_URL = TEXTBOOK_VIDEO_EN_URL;
+const TEXTBOOK_VIDEO_EN_URL = "https://youtube.com/shorts/TAUtyhlY0SY";
+const TEXTBOOK_VIDEO_ZH_URL = "https://youtube.com/shorts/WvQDGHxjwAs";
 
 const Index = () => {
   const { t, lang } = useI18n();
