@@ -180,6 +180,8 @@ type Dict = {
     bannerDesc: string;
     bannerKicker: string;
     bannerCta: string;
+    bannerVideoCaption: string;
+    bannerVideoAria: string;
     sectionTag: string;
     sectionTitle: string;
     sectionDesc: string;
@@ -498,6 +500,8 @@ const zh: Dict = {
     bannerDesc: "来日本旅游必看的日语书 · 阿花日语 / Hana Nihongo 新书出炉",
     bannerKicker: "NEW BOOK · 阿花日语新书",
     bannerCta: "看看新书 →",
+    bannerVideoCaption: "教材动画 · 点开看",
+    bannerVideoAria: "在 YouTube 观看阿花日语教材动画",
     sectionTag: "新书 · BOOKS",
     sectionTitle: "阿花日语的书",
     sectionDesc: "都是阿花老师自己写的原创教材，英文版与台湾版已在 Amazon 开售。",
@@ -887,6 +891,8 @@ const en: Dict = {
     bannerDesc: "Must-Know Japanese for Your Japan Trip — a brand-new book by Hana Nihongo",
     bannerKicker: "NEW BOOK · BY HANA NIHONGO",
     bannerCta: "See the book →",
+    bannerVideoCaption: "Textbook animation · Watch",
+    bannerVideoAria: "Watch the Hana Nihongo textbook animation on YouTube",
     sectionTag: "NEW BOOKS",
     sectionTitle: "Books by Hana Nihongo",
     sectionDesc: "Original study materials written by Hana herself — the English and Taiwan editions are now on Amazon.",
@@ -1276,6 +1282,8 @@ const ja: Dict = {
     bannerDesc: "日本旅行に必携の日本語ブック — ハナの日本語教室の新刊",
     bannerKicker: "NEW BOOK · 阿花日语の新刊",
     bannerCta: "本を見てみる →",
+    bannerVideoCaption: "教材アニメ · 見る",
+    bannerVideoAria: "YouTubeでハナの日本語教室の教材アニメを見る",
     sectionTag: "新刊 · BOOKS",
     sectionTitle: "ハナ先生の著書",
     sectionDesc: "阿花先生自身が書いたオリジナル教材です。英語版と台湾版は Amazon で発売中です。",
@@ -1665,6 +1673,8 @@ const fr: Dict = {
     bannerDesc: "Le japonais indispensable pour votre voyage au Japon — le nouveau livre de Hana Nihongo",
     bannerKicker: "NEW BOOK · BY HANA NIHONGO",
     bannerCta: "Découvrir le livre →",
+    bannerVideoCaption: "Animation des manuels · Regarder",
+    bannerVideoAria: "Regarder l’animation des manuels Hana Nihongo sur YouTube",
     sectionTag: "NOUVEAUTÉS · BOOKS",
     sectionTitle: "Les livres de Hana Nihongo",
     sectionDesc: "Des supports originaux écrits par Hana elle-même — les éditions anglaise et taïwanaise sont en vente sur Amazon.",

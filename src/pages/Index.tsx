@@ -14,6 +14,7 @@ import {
   ShoppingBag,
   CalendarCheck,
   LayoutGrid,
+  Play,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -32,6 +33,7 @@ import senseiCartoon from "@/assets/senseiCartoon";
 import wechatQr from "@/assets/wechat-qr.jpg";
 import whatsappQr from "@/assets/whatsapp-qr.jpg";
 import hanaLogo from "@/assets/hana-logo.svg";
+import { textbookCover } from "@/assets/textbookCover";
 
 const credentialIcons = [Award, GraduationCap, Globe2, Star];
 const featureIcons = [BookOpen, Mic, Sparkles];
@@ -77,6 +79,14 @@ const heroTitleFontSize: Record<string, string> = {
   en: "min(7.2cqw, 3.75rem)",
   fr: "min(5.7cqw, 3.75rem)",
 };
+
+
+// Textbook animation on the book banner: zh visitors get the Chinese
+// version, en/ja/fr the English version (both scheduled on YouTube).
+const TEXTBOOK_VIDEO_EN_URL = "https://youtube.com/shorts/WfQkkhPcVlI";
+// TODO: swap to the Chinese-version YouTube link once it is scheduled
+// (2027-01-16 21:00 JST); until then zh also points to the English video.
+const TEXTBOOK_VIDEO_ZH_URL = TEXTBOOK_VIDEO_EN_URL;
 
 const Index = () => {
   const { t, lang } = useI18n();
@@ -262,23 +272,50 @@ const Index = () => {
       <section className="relative z-10 border-b-[3px] border-ink bg-white py-10 md:py-12">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <Reveal>
-            <a
-              href="#books"
-              className="block -rotate-1 rounded-[1.4rem] border-4 border-ink bg-pop-yellow p-6 text-center shadow-pop-lg transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 md:p-8"
-            >
-              <p className="font-display-zh text-3xl font-extrabold leading-tight text-[#E60012] md:text-5xl">
-                {t.books.bannerTitle}
-              </p>
-              <p className="mt-3 font-display-zh text-base font-bold text-ink md:text-xl">
-                {t.books.bannerDesc}
-              </p>
-              <p className="mt-1 text-xs font-bold tracking-wider text-ink/60">
-                {t.books.bannerKicker}
-              </p>
-              <span className="mt-5 inline-block rounded-full border-[3px] border-ink bg-pop-pink px-6 py-2.5 font-display-zh text-base font-extrabold text-white shadow-pop">
-                {t.books.bannerCta}
-              </span>
-            </a>
+            <div className="-rotate-1 rounded-[1.4rem] border-4 border-ink bg-pop-yellow p-6 shadow-pop-lg transition-transform duration-300 hover:rotate-0 md:p-8">
+              <div className="flex flex-col items-center gap-6 md:flex-row md:gap-8">
+                <a
+                  href={lang === "zh" ? TEXTBOOK_VIDEO_ZH_URL : TEXTBOOK_VIDEO_EN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t.books.bannerVideoAria}
+                  className="group relative block w-36 shrink-0 -rotate-2 transition-transform duration-300 hover:rotate-0 md:w-44"
+                >
+                  <span className="relative block aspect-[9/16] overflow-hidden rounded-2xl border-4 border-ink bg-white shadow-pop">
+                    <img
+                      src={textbookCover}
+                      alt=""
+                      loading="lazy"
+                      width={360}
+                      height={640}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-ink bg-pop-pink text-white shadow-pop transition-transform duration-300 group-hover:scale-110">
+                        <Play className="ml-0.5 h-6 w-6 fill-current" />
+                      </span>
+                    </span>
+                  </span>
+                  <span className="mt-3 block text-center font-display-zh text-sm font-extrabold text-ink">
+                    {t.books.bannerVideoCaption}
+                  </span>
+                </a>
+                <a href="#books" className="block flex-1 text-center md:text-left">
+                  <p className="font-display-zh text-3xl font-extrabold leading-tight text-[#E60012] md:text-5xl">
+                    {t.books.bannerTitle}
+                  </p>
+                  <p className="mt-3 font-display-zh text-base font-bold text-ink md:text-xl">
+                    {t.books.bannerDesc}
+                  </p>
+                  <p className="mt-1 text-xs font-bold tracking-wider text-ink/60">
+                    {t.books.bannerKicker}
+                  </p>
+                  <span className="mt-5 inline-block rounded-full border-[3px] border-ink bg-pop-pink px-6 py-2.5 font-display-zh text-base font-extrabold text-white shadow-pop">
+                    {t.books.bannerCta}
+                  </span>
+                </a>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
