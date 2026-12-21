@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Award,
   BookOpen,
@@ -86,6 +86,114 @@ const heroTitleFontSize: Record<string, string> = {
 const TEXTBOOK_VIDEO_EN_URL = "https://youtube.com/shorts/TAUtyhlY0SY";
 const TEXTBOOK_VIDEO_ZH_URL = "https://youtube.com/shorts/WvQDGHxjwAs";
 
+// --- Homepage FX (2026-12-21, template library id25) ---
+// 1) Mobile-only hero: press-and-hold expands a circular mask from the
+//    finger, swapping only the background (mint pop dots); content stays
+//    Hana Nihongo as-is. Desktop (>=769px) is untouched: overlay hidden
+//    and handlers no-op. 2) Book peel in #books: drag / slider / tap to
+//    fan cover / inner page / contents apart, reverse to close.
+const fxLabels: Record<string, { cover: string; inner: string; toc: string; hint: string; closed: string; open: string }> = {
+  zh: { cover: "封面层", inner: "内页层", toc: "目录层", hint: "拖动这本书，或拉下面滑杆：层层展开", closed: "合拢", open: "层层展开" },
+  en: { cover: "Cover", inner: "Inner page", toc: "Contents", hint: "Drag the book, or pull the slider: peel it open layer by layer", closed: "Closed", open: "Peel open" },
+  ja: { cover: "表紙", inner: "中ページ", toc: "目次", hint: "本をドラッグ、またはスライダーを引いて一枚ずつ開こう", closed: "閉じる", open: "開く" },
+  fr: { cover: "Couverture", inner: "Page intérieure", toc: "Sommaire", hint: "Glissez le livre, ou tirez le curseur : feuilletez couche par couche", closed: "Fermé", open: "Ouvrir" },
+};
+
+const fxCss = `
+.fx-hero-bg{display:none}
+@media (max-width:768px){
+  .fx-hero{-webkit-touch-callout:none}
+  .fx-hero-bg{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;
+    background-color:#8FBFB2;
+    background-image:radial-gradient(rgba(255,255,255,.55) 3px,transparent 3.5px),radial-gradient(rgba(255,93,143,.35) 3px,transparent 3.5px);
+    background-size:34px 34px,34px 34px;background-position:0 0,17px 17px;
+    clip-path:circle(0px at 50% 50%);transition:clip-path .65s cubic-bezier(.22,.9,.3,1)}
+}
+.fx-book-stage{touch-action:pan-y;cursor:grab}
+.fx-book-stage:active{cursor:grabbing}
+.fx-book-layer{will-change:transform}
+.fx-range{-webkit-appearance:none;appearance:none;height:14px;border:3px solid #121212;border-radius:999px;
+  background:linear-gradient(90deg,#FF5D8F var(--fxp,0%),#fff var(--fxp,0%));outline:none}
+.fx-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;border-radius:50%;
+  border:3px solid #121212;background:#FFD800;box-shadow:3px 3px 0 #121212;cursor:pointer}
+.fx-range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:3px solid #121212;background:#FFD800;box-shadow:3px 3px 0 #121212;cursor:pointer}
+@media (prefers-reduced-motion:reduce){
+  .fx-hero-bg{transition:none}
+  .fx-book-layer{transition:none !important}
+}
+`;
+
+const BookPeel = ({ t, lang }: { t: any; lang: string }) => {
+  const L = fxLabels[lang] ?? fxLabels.en;
+  const [prog, setProg] = useState(0);
+  const [anim, setAnim] = useState(false);
+  const drag = useRef<{ x: number; start: number; moved: boolean } | null>(null);
+  const spread = 112;
+  const layer = (dx: number, dy: number, rot: number): React.CSSProperties => ({
+    transform: `translate(${dx * prog}px, ${dy * prog}px) rotate(${rot * prog}deg)`,
+    transition: anim ? "transform .7s cubic-bezier(.22,.9,.3,1)" : "none",
+  });
+  const labelCls = "absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-ink bg-ink px-3 py-0.5 font-display-zh text-xs font-extrabold text-pop-yellow";
+  const labelStyle: React.CSSProperties = { opacity: Math.min(1, Math.max(0, (prog - 0.25) / 0.45)) };
+  return (
+    <div className="mx-auto mb-14 max-w-xl">
+      <div
+        className="fx-book-stage relative mx-auto h-[360px] w-[min(248px,58vw)] select-none"
+        style={{ transform: `scale(${1 - prog * 0.26})` }}
+        role="button"
+        tabIndex={0}
+        aria-label={L.hint}
+        onPointerDown={(e) => { setAnim(false); drag.current = { x: e.clientX, start: prog, moved: false }; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); }}
+        onPointerMove={(e) => { if (!drag.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) > 6) drag.current.moved = true; setProg(Math.min(1, Math.max(0, drag.current.start + dx / 260))); }}
+        onPointerUp={() => { if (drag.current && !drag.current.moved) { setAnim(true); setProg((v) => (v > 0.5 ? 0 : 1)); } drag.current = null; }}
+        onPointerCancel={() => { drag.current = null; }}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setAnim(true); setProg((v) => (v > 0.5 ? 0 : 1)); } }}
+      >
+        {/* contents layer (right) */}
+        <div className="fx-book-layer absolute inset-0 overflow-hidden rounded-[1.2rem] border-4 border-ink bg-white p-5 shadow-pop" style={layer(spread, 30, 8)}>
+          <p className="font-display-zh text-sm font-extrabold tracking-widest text-ink/50">{L.toc}</p>
+          <ul className="mt-4 space-y-3 font-display-zh text-sm font-bold leading-snug text-ink">
+            <li>{t.books.b1Title}</li>
+            <li>{t.books.b2Title}</li>
+            <li>{t.books.b3Title}</li>
+          </ul>
+          <span className={labelCls} style={labelStyle}>{L.toc}</span>
+        </div>
+        {/* inner page layer (center) */}
+        <div className="fx-book-layer absolute inset-0 overflow-hidden rounded-[1.2rem] border-4 border-ink bg-[#FFF8E1] p-5 shadow-pop" style={layer(0, 8, 1.5)}>
+          <p className="font-display-zh text-sm font-extrabold tracking-widest text-ink/50">{L.inner}</p>
+          <p className="mt-4 text-sm font-medium leading-relaxed text-ink/80">{t.books.b1Desc}</p>
+          <p className="mt-4 font-display-zh text-base font-extrabold text-[#E60012]">{t.books.b1Price}</p>
+          <span className={labelCls} style={labelStyle}>{L.inner}</span>
+        </div>
+        {/* cover layer (left) */}
+        <div className="fx-book-layer absolute inset-0 overflow-hidden rounded-[1.2rem] border-4 border-ink bg-pop-yellow p-5 shadow-pop-lg" style={layer(-spread, -30, -8)}>
+          <span className="w-fit rounded-full border-2 border-ink bg-ink px-3 py-1 font-display-zh text-xs font-extrabold text-pop-yellow">{t.books.status}</span>
+          <p className="mt-6 font-display-zh text-2xl font-extrabold leading-snug text-ink">{t.books.b1Title}</p>
+          <p className="mt-3 text-xs font-bold tracking-wider text-ink/60">{t.books.bannerKicker}</p>
+          <div className="absolute bottom-12 left-5 right-5 flex items-end justify-between" aria-hidden="true">
+            <span className="block h-10 w-16 rounded-t-full border-[3px] border-ink bg-white" />
+            <span className="block h-14 w-3 border-[3px] border-ink bg-[#E60012]" />
+            <span className="block h-8 w-8 rounded-full border-[3px] border-ink bg-pop-pink" />
+          </div>
+          <span className={labelCls} style={labelStyle}>{L.cover}</span>
+        </div>
+      </div>
+      <div className="mt-8 flex items-center gap-3">
+        <span className="shrink-0 font-display-zh text-xs font-extrabold text-ink/60">{L.closed}</span>
+        <input
+          type="range" min={0} max={1000} value={Math.round(prog * 1000)} aria-label={L.hint}
+          className="fx-range w-full"
+          style={{ ["--fxp" as any]: `${prog * 100}%` }}
+          onChange={(e) => { setAnim(false); setProg(Number(e.target.value) / 1000); }}
+        />
+        <span className="shrink-0 font-display-zh text-xs font-extrabold text-ink/60">{L.open}</span>
+      </div>
+      <p className="mt-3 text-center font-display-zh text-sm font-bold text-ink/60">{L.hint}</p>
+    </div>
+  );
+};
+
 const Index = () => {
   const { t, lang } = useI18n();
   const [qrOpen, setQrOpen] = useState<null | "wechat" | "whatsapp">(null);
@@ -94,6 +202,15 @@ const Index = () => {
     const id = setInterval(() => setPhotoFlipped((f) => !f), 4000);
     return () => clearInterval(id);
   }, []);
+  const heroBgRef = useRef<HTMLDivElement>(null);
+  const heroPress = (e: React.PointerEvent) => {
+    if (!window.matchMedia("(max-width: 768px)").matches) return;
+    if ((e.target as HTMLElement).closest("a,button,iframe,input,select,textarea")) return;
+    const el = heroBgRef.current; if (!el) return;
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    el.style.clipPath = `circle(160% at ${e.clientX - r.left}px ${e.clientY - r.top}px)`;
+  };
+  const heroRelease = () => { const el = heroBgRef.current; if (el) el.style.clipPath = "circle(0px at 50% 50%)"; };
 
   const navLinks = (
     <>
@@ -109,6 +226,7 @@ const Index = () => {
 
   return (
     <div className="washi-bg relative min-h-screen text-foreground">
+      <style>{fxCss}</style>
       {/* Header */}
       <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-6">
@@ -151,7 +269,8 @@ const Index = () => {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b-[3px] border-ink bg-pop-yellow">
+      <section className="fx-hero relative overflow-hidden border-b-[3px] border-ink bg-pop-yellow" onPointerDown={heroPress} onPointerUp={heroRelease} onPointerCancel={heroRelease} onPointerLeave={heroRelease}>
+        <div ref={heroBgRef} className="fx-hero-bg" aria-hidden="true" />
         <div className="halftone pointer-events-none absolute inset-0" />
         <div className="text-outline pointer-events-none absolute -right-6 top-6 hidden select-none font-display text-[11rem] font-extrabold leading-none opacity-40 xl:block">
           日本語
@@ -607,6 +726,8 @@ const Index = () => {
               </p>
             </div>
           </Reveal>
+
+          <BookPeel t={t} lang={lang} />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <Reveal>
