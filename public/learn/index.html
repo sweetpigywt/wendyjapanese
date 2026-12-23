@@ -7,7 +7,8 @@
 <meta name="description" content="阿花日语闯关大冒险：五十音、汉字读音、近义词、语法、生活短句，边玩边学，一部手机全搞定。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="/fonts/hana-rounded.css?v=20261224" rel="stylesheet">
 <style>
 :root{
   --ink:#141414; --sub:#5A5348; --faint:#6E6656;
@@ -16,7 +17,7 @@
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
-body{font-family:"PingFang SC","PingFang TC","Hiragino Sans","Hiragino Kaku Gothic ProN","Microsoft YaHei UI","Microsoft YaHei","Yu Gothic UI","Yu Gothic","Noto Sans SC","Noto Sans CJK SC","Noto Sans CJK","Source Han Sans SC",sans-serif; color:var(--ink); background:#FFDE00; background-image:radial-gradient(rgba(20,20,20,.055) 1.2px, transparent 1.3px); background-size:22px 22px; font-size:16px; line-height:1.6;}
+body{font-family:"Hana Rounded CN","M PLUS Rounded 1c","PingFang SC","PingFang TC","Hiragino Sans","Hiragino Kaku Gothic ProN","Microsoft YaHei UI","Microsoft YaHei","Yu Gothic UI","Yu Gothic","Noto Sans SC","Noto Sans CJK SC","Noto Sans CJK","Source Han Sans SC",sans-serif; color:var(--ink); background:#FFDE00; background-image:radial-gradient(rgba(20,20,20,.055) 1.2px, transparent 1.3px); background-size:22px 22px; font-size:16px; line-height:1.6;}
 img{max-width:100%;}
 button,input,textarea,select{font-family:inherit;}
 .hidden{display:none !important;}
@@ -305,7 +306,7 @@ h2.sect{font-size:19px; margin:26px 0 10px;}
 /* Chinese UI headings: one Simplified-Chinese webfont for the whole string, so
    characters missing from Japanese system fonts (e.g. 关) no longer fall back
    to a smaller/thinner font mid-word on Japanese Windows / Android. */
-.tabcard, .jlpt-tool, #view-home .hero h1, #view-jlpt .hub-title{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;}
+.tabcard, .jlpt-tool, #view-home .hero h1, #view-jlpt .hub-title{font-family:"Hana Rounded CN","M PLUS Rounded 1c","Noto Sans SC",sans-serif;}
 .tabcard-home{grid-column:1 / -1; text-decoration:none; background:var(--yellow);}
 
 /* ================= MANGA POP THEME (2026-12-01 reskin) =================
@@ -481,7 +482,7 @@ color-scheme: light dark;
 }}
 #view-jlpt{
 margin:0; background:var(--bg); color:var(--ink);
-font-family:"Noto Sans SC","Noto Sans",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+font-family:"Hana Rounded CN","M PLUS Rounded 1c","Noto Sans SC",sans-serif;
 line-height:1.6; -webkit-font-smoothing:antialiased;
 }
 #view-jlpt .wrap{ max-width:1060px; margin:0 auto; padding:0 18px 64px;}
@@ -512,7 +513,7 @@ padding:6px 16px; border-radius:999px; cursor:pointer; min-height:36px; white-sp
 /* ---------- hero ---------- */
 #view-jlpt .hero{ padding:30px 0 8px;}
 #view-jlpt .hero h1{
-font-family:"Shippori Mincho B1","Noto Serif SC",serif; font-weight:800;
+font-family:"Hana Rounded CN","M PLUS Rounded 1c","Noto Sans SC",sans-serif; font-weight:800;
 font-size:clamp(30px,6vw,52px); line-height:1.15; margin:0 0 10px; letter-spacing:.01em;
 }
 #view-jlpt .hero h1 .accent{ color:var(--accent);}
@@ -536,7 +537,7 @@ transition:border-color.15s, background.15s;
 }
 #view-jlpt .version-card.active{ border:2px solid var(--accent-strong); background:var(--accent); box-shadow:0 8px 22px rgba(200,57,31,.38);}
 #view-jlpt .ver-top{ display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
-#view-jlpt .ver-name{ font-family:"Shippori Mincho B1",serif; font-size:19px; font-weight:800; line-height:1.2;}
+#view-jlpt .ver-name{ font-family:"Hana Rounded CN","M PLUS Rounded 1c","Noto Sans SC",sans-serif; font-size:19px; font-weight:800; line-height:1.2;}
 #view-jlpt .version-card.active .ver-name{ color:#fff;}
 #view-jlpt .ver-badge{ font-size:11px; font-weight:900; letter-spacing:.04em; border-radius:999px; padding:2.5px 10px; white-space:nowrap;}
 #view-jlpt .ver-badge.cur{ background:var(--teal-soft); color:var(--teal);}
@@ -553,7 +554,7 @@ border-radius:12px; padding:10px 6px 8px; cursor:pointer; font:inherit; color:va
 display:flex; flex-direction:column; align-items:center; gap:1px; min-height:56px;
 transition:border-color.15s, background.15s, transform.1s;
 }
-#view-jlpt .level-btn .lv{ font-family:"Shippori Mincho B1",serif; font-size:22px; font-weight:800; line-height:1.1;}
+#view-jlpt .level-btn .lv{ font-family:"Hana Rounded CN","M PLUS Rounded 1c","Noto Sans SC",sans-serif; font-size:22px; font-weight:800; line-height:1.1;}
 #view-jlpt .level-btn .pass{ font-size:11px; color:var(--ink-3); font-weight:600;}
 #view-jlpt .level-btn.active{ border-color:var(--accent); background:var(--accent-soft);}
 #view-jlpt .level-btn.active .lv{ color:var(--accent);}
@@ -644,7 +645,7 @@ cursor:pointer; display:grid; place-items:center; padding:0; line-height:1;
 #view-jlpt .dial .track{ stroke:var(--line);}
 #view-jlpt .dial .prog{ stroke:var(--accent); transition:stroke-dashoffset .5s ease, stroke .3s;}
 #view-jlpt .dial-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
-#view-jlpt .dial-center .score{ font-family:"Shippori Mincho B1",serif; font-size:52px; font-weight:800; line-height:1;}
+#view-jlpt .dial-center .score{ font-family:"Hana Rounded CN","M PLUS Rounded 1c","Noto Sans SC",sans-serif; font-size:52px; font-weight:800; line-height:1;}
 #view-jlpt .dial-center .of{ color:var(--ink-3); font-size:12.5px; font-weight:700; margin-top:4px;}
 #view-jlpt .dial-center .range{ color:var(--ink-2); font-size:12px; margin-top:2px; padding:0 12px;}
 #view-jlpt .verdict{
@@ -693,7 +694,7 @@ cursor:pointer; padding:0 2px; min-height:0;
 /* ---------- sections below ---------- */
 #view-jlpt .section{ margin-top:44px;}
 #view-jlpt .section h2{
-font-family:"Shippori Mincho B1",serif; font-size:clamp(21px,3.6vw,27px); font-weight:800; margin:0 0 6px;
+font-family:"Hana Rounded CN","M PLUS Rounded 1c","Noto Sans SC",sans-serif; font-size:clamp(21px,3.6vw,27px); font-weight:800; margin:0 0 6px;
 }
 #view-jlpt .section .lead{ color:var(--ink-2); margin:0 0 18px; font-size:14.5px; max-width:680px;}
 #view-jlpt .pass-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px;}
@@ -701,7 +702,7 @@ font-family:"Shippori Mincho B1",serif; font-size:clamp(21px,3.6vw,27px); font-w
 #view-jlpt .pass-grid .pcard:last-child{ grid-column:span 2;}}
 #view-jlpt .pcard{ border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--surface); cursor:pointer; text-align:left; font:inherit; color:var(--ink); width:100%;}
 #view-jlpt .pcard:hover{ border-color:var(--accent);}
-#view-jlpt .pcard .lv{ font-family:"Shippori Mincho B1",serif; font-size:24px; font-weight:800;}
+#view-jlpt .pcard .lv{ font-family:"Hana Rounded CN","M PLUS Rounded 1c","Noto Sans SC",sans-serif; font-size:24px; font-weight:800;}
 #view-jlpt .pcard .big{ font-size:26px; font-weight:900; color:var(--accent); line-height:1.2;}
 #view-jlpt .pcard .big small{ font-size:13px; color:var(--ink-3); font-weight:700;}
 #view-jlpt .pcard .mins{ font-size:12px; color:var(--ink-2); margin-top:4px; line-height:1.5;}
@@ -745,7 +746,7 @@ display:inline-block; font-size:11.5px; font-weight:900; letter-spacing:.08em;
 background:#191c22; color:#ffd34d; border-radius:6px; padding:3px 10px; margin-bottom:12px;
 }
 #view-jlpt .hub-title{
-font-family:"Shippori Mincho B1","Noto Serif SC",serif; font-weight:800;
+font-family:"Hana Rounded CN","M PLUS Rounded 1c","Noto Sans SC",sans-serif; font-weight:800;
 font-size:clamp(26px,4.5vw,34px); line-height:1.2; margin:0 0 8px;
 }
 #view-jlpt .hub-sub{ margin:0 0 18px; font-size:15px; font-weight:600; line-height:1.6; color:#3d3423;}
@@ -777,6 +778,17 @@ box-shadow:3px 3px 0 #191c22;
 #view-jlpt .score-fab .fab-den{ font-size:9.5px; font-weight:700; color:var(--ink-3); line-height:1.2;}
 @media (max-width:480px){ #view-jlpt .score-fab{ width:58px; height:58px; right:8px;} #view-jlpt .score-fab .fab-num{ font-size:18px;} }
 
+
+/* 2026-12-24: estimator hero sits on brand yellow in both colour schemes.
+   Dark-mode ink variables made title/body pale on yellow; pin hero to
+   near-black on yellow, red accent kept, chips black with white text. */
+#view-jlpt .hero{background:#FFDE00;border:3px solid #141414;border-radius:20px;padding:26px 14px 22px;margin-top:14px;color:#141414;box-shadow:5px 5px 0 #141414}
+#view-jlpt .hero h1{color:#141414;font-size:clamp(27px,6vw,52px)}
+#view-jlpt .hero h1 .accent{color:#C9184A}
+#view-jlpt .hero p{color:#1a1a1a;font-weight:600}
+#view-jlpt .hero .chip{background:#141414;color:#ffffff;border-color:#141414}
+#view-jlpt .hero .chip b{color:#FFDE00}
+#view-jlpt[data-lang="en"],#view-jlpt[data-lang="en"] .hero h1{font-family:"M PLUS Rounded 1c","Hana Rounded CN","Noto Sans",system-ui,sans-serif}
 </style>
 </head>
 <body>

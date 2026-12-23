@@ -17,7 +17,7 @@ export default {
         // Default stacks serve en/ja/fr (no Noto Sans SC, so no
         // simplified-Chinese glyph mixing). Chinese pages override
         // these in src/index.css via html[lang="zh-CN"] rules:
-        // display -> ZCOOL KuaiLe, body -> Noto Sans SC.
+        // display/body -> Hana Rounded CN (Resource Han Rounded subset).
         sans: ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
         serif: ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
         display: ['"M PLUS Rounded 1c"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],

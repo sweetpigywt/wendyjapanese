@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -108,23 +108,23 @@
   .font-sans-jp { font-family: 'Noto Sans JP', sans-serif; }
 
   /* Display text follows the page language (html lang is set by
-     I18nProvider). Chinese headings use the Chinese rounded font
-     ZCOOL KuaiLe for the whole string, so simplified characters
-     missing from the Japanese rounded font (e.g. 关, 闯, 语) no
-     longer fall back to a smaller, square font mid-word; kana in a
-     Chinese heading falls to M PLUS Rounded, rounded-to-rounded.
-     en/ja/fr keep M PLUS Rounded with no Noto Sans SC in the stack,
-     so no simplified-Chinese glyph shapes mix into those pages. */
+     I18nProvider). Chinese uses Hana Rounded CN (Resource Han Rounded
+     CN subset, /fonts/hana-rounded.css loaded only for zh), a true
+     rounded Chinese face matching M PLUS Rounded 1c weight for weight;
+     kana in a Chinese heading is covered by the subset, uncovered
+     glyphs fall back to Noto Sans SC. en/ja/fr keep M PLUS Rounded
+     with no Noto Sans SC in the stack, so no simplified-Chinese glyph
+     shapes mix into those pages. */
   .font-display-zh { font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', system-ui, sans-serif; }
   html[lang="zh-CN"] h1, html[lang="zh-CN"] h2,
   html[lang="zh-CN"] .font-display, html[lang="zh-CN"] .font-display-zh {
-    font-family: 'ZCOOL KuaiLe', 'M PLUS Rounded 1c', 'Noto Sans SC', sans-serif;
+    font-family: 'Hana Rounded CN', 'M PLUS Rounded 1c', 'Noto Sans SC', sans-serif;
   }
   html[lang="zh-CN"] body, html[lang="zh-CN"] h3, html[lang="zh-CN"] h4,
   html[lang="zh-CN"] .font-sans, html[lang="zh-CN"] .font-serif,
   html[lang="zh-CN"] .font-serif-jp, html[lang="zh-CN"] .font-sans-jp,
   html[lang="zh-CN"] .ink-stamp {
-    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    font-family: 'Hana Rounded CN', 'M PLUS Rounded 1c', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   }
 
   .vertical-jp {

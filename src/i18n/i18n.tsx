@@ -1894,6 +1894,12 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    if (lang === "zh" && !document.getElementById("hana-rounded-css")) {
+      const l = document.createElement("link");
+      l.id = "hana-rounded-css"; l.rel = "stylesheet";
+      l.href = "/fonts/hana-rounded.css?v=20261224";
+      document.head.appendChild(l);
+    }
     document.title = dictionaries[lang].siteTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", dictionaries[lang].siteDescription);

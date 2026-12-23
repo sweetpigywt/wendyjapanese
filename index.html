@@ -38,6 +38,20 @@
         }
       })();
     </script>
+    <script>
+      // Chinese rounded font subset: load only for Chinese pages.
+      (function () {
+        try {
+          var p = window.location.pathname;
+          if (/^\/zh(\/|$)/.test(p) || localStorage.getItem('lang') === 'zh') {
+            var l = document.createElement('link');
+            l.id = 'hana-rounded-css'; l.rel = 'stylesheet';
+            l.href = '/fonts/hana-rounded.css?v=20261224';
+            document.head.appendChild(l);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-114D05SHP1"></script>
     <script>
