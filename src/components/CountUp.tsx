@@ -11,6 +11,7 @@ export const CountUp = ({ end, suffix = "", duration = 1200 }: CountUpProps) => 
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
   const [val, setVal] = useState(0);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -24,6 +25,7 @@ export const CountUp = ({ end, suffix = "", duration = 1200 }: CountUpProps) => 
             const p = Math.min(1, (now - t0) / duration);
             setVal(Math.round(end * (1 - Math.pow(1 - p, 3))));
             if (p < 1) requestAnimationFrame(tick);
+            else setDone(true);
           };
           requestAnimationFrame(tick);
           obs.disconnect();
@@ -36,7 +38,14 @@ export const CountUp = ({ end, suffix = "", duration = 1200 }: CountUpProps) => 
   }, [end, duration]);
 
   return (
-    <span ref={ref}>
+    <span
+      ref={ref}
+      className="inline-block tabular-nums"
+      style={{
+        transform: done ? "scale(1)" : "scale(0.92)",
+        transition: "transform .45s cubic-bezier(.2,1.8,.4,1)",
+      }}
+    >
       {val}
       {suffix}
     </span>

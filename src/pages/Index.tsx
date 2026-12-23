@@ -128,6 +128,16 @@ const fxCss = `
 .fx-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;border-radius:50%;
   border:3px solid #121212;background:#FFD800;box-shadow:3px 3px 0 #121212;cursor:pointer}
 .fx-range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:3px solid #121212;background:#FFD800;box-shadow:3px 3px 0 #121212;cursor:pointer}
+.fx-tilt{transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.fx-tilt:hover{transform:translateY(-6px) scale(1.02) rotate(-.6deg)}
+.fx-navlink{position:relative}
+.fx-navlink::after{content:"";position:absolute;left:0;bottom:-4px;height:3px;width:100%;border-radius:99px;background:#FF5D8F;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.fx-navlink:hover::after{transform:scaleX(1)}
+.fx-sheet-nav a{animation:fx-menu-in .45s cubic-bezier(.2,1.2,.4,1) both}
+.fx-sheet-nav a:nth-child(2){animation-delay:.05s}.fx-sheet-nav a:nth-child(3){animation-delay:.1s}
+.fx-sheet-nav a:nth-child(4){animation-delay:.15s}.fx-sheet-nav a:nth-child(5){animation-delay:.2s}
+.fx-sheet-nav a:nth-child(6){animation-delay:.25s}.fx-sheet-nav a:nth-child(7){animation-delay:.3s}
+@keyframes fx-menu-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 .fx-sakubun-card{transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
 .fx-sakubun-card:hover{transform:scale(1.02) rotate(-.5deg)}
 .fx-sakubun-badge{animation:fx-badge-pop .5s cubic-bezier(.2,1.6,.4,1) both}
@@ -135,6 +145,8 @@ const fxCss = `
 @media (prefers-reduced-motion:reduce){
   .fx-sakubun-card{transition:none}
   .fx-sakubun-badge{animation:none}
+  .fx-tilt,.fx-navlink::after{transition:none}
+  .fx-sheet-nav a{animation:none}
   .fx-hero-bg{transition:none}
   .fx-book-layer{transition:none !important}
 }
@@ -231,13 +243,13 @@ const Index = () => {
 
   const navLinks = (
     <>
-      <a href="#about" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.about}</a>
-      <a href="#features" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.features}</a>
-      <a href="#path" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.path}</a>
-      <Link to="/courses" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.courses}</Link>
-      <a href="#contact" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.contact}</a>
-      <Link to="/booking" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.booking.nav}</Link>
-      <Link to="/buy" className="whitespace-nowrap transition-colors hover:text-pop-pink">{t.buy.nav}</Link>
+      <a href="#about" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.about}</a>
+      <a href="#features" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.features}</a>
+      <a href="#path" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.path}</a>
+      <Link to="/courses" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.courses}</Link>
+      <a href="#contact" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.contact}</a>
+      <Link to="/booking" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.booking.nav}</Link>
+      <Link to="/buy" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.buy.nav}</Link>
     </>
   );
 
@@ -274,7 +286,7 @@ const Index = () => {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-72 border-l-[3px] border-ink">
-                <nav className="mt-8 flex flex-col gap-4 text-base font-bold text-ink">{navLinks}</nav>
+                <nav className="fx-sheet-nav mt-8 flex flex-col gap-4 text-base font-bold text-ink">{navLinks}</nav>
                 <Button asChild className="mt-6 w-full border-[2.5px] border-ink bg-ink font-display font-bold text-pop-yellow shadow-pop-sm">
                   <Link to="/booking">{t.nav.trial} <ArrowRight className="ml-1 h-4 w-4" /></Link>
                 </Button>
@@ -346,17 +358,17 @@ const Index = () => {
 
               {/* Stats */}
               <div className="mt-10 flex flex-wrap gap-4">
-                <div className="rounded-2xl border-[3px] border-ink bg-white px-5 py-3 shadow-pop-sm">
+                <div className="fx-tilt rounded-2xl border-[3px] border-ink bg-white px-5 py-3 shadow-pop-sm">
                   <div className="font-display text-3xl font-extrabold text-ink">
                     <CountUp end={98} suffix="%" />
                   </div>
                   <div className="text-xs font-bold tracking-wider text-ink/60">{t.hero.stat2Label}</div>
                 </div>
-                <div className="rounded-2xl border-[3px] border-ink bg-white px-5 py-3 shadow-pop-sm">
+                <div className="fx-tilt rounded-2xl border-[3px] border-ink bg-white px-5 py-3 shadow-pop-sm">
                   <div className="font-display text-3xl font-extrabold text-ink">{t.subjects.seniorityValue}</div>
                   <div className="text-xs font-bold tracking-wider text-ink/60">{t.subjects.seniority}</div>
                 </div>
-                <div className="rounded-2xl border-[3px] border-ink bg-white px-5 py-3 shadow-pop-sm">
+                <div className="fx-tilt rounded-2xl border-[3px] border-ink bg-white px-5 py-3 shadow-pop-sm">
                   <div className="font-display text-3xl font-extrabold text-ink">{t.hero.stat1Value}</div>
                   <div className="text-xs font-bold tracking-wider text-ink/60">{t.hero.stat1Label}</div>
                 </div>
@@ -677,7 +689,7 @@ const Index = () => {
                       </div>
                     </div>
                     <div className={`ml-14 md:ml-0 md:w-[calc(50%-3rem)] ${i % 2 === 0 ? "md:pr-4 md:text-right" : "md:pl-4"}`}>
-                      <Card className="rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop transition-transform duration-300 hover:-translate-y-1">
+                      <Card className="rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop fx-tilt">
                         <div className={`flex items-center gap-3 ${i % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
                           <span className="rounded-lg border-2 border-ink bg-pop-pink px-2.5 py-1 font-display text-xs font-extrabold tracking-wider text-white">
                             {m.stage}
@@ -748,7 +760,7 @@ const Index = () => {
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <Reveal>
-              <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-pop-yellow p-6 shadow-pop transition-transform duration-300 hover:-translate-y-1">
+              <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-pop-yellow p-6 shadow-pop fx-tilt">
                 <span className="w-fit rounded-full border-2 border-ink bg-pop-pink px-3 py-1 font-display-zh text-xs font-extrabold text-white">
                   {t.books.b1StatusLive}
                 </span>
@@ -777,7 +789,7 @@ const Index = () => {
               </Card>
             </Reveal>
             <Reveal delay={80}>
-              <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop transition-transform duration-300 hover:-translate-y-1">
+              <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop fx-tilt">
                 <span className="w-fit rounded-full border-2 border-ink bg-ink px-3 py-1 font-display-zh text-xs font-extrabold text-white">
                   {t.books.status}
                 </span>
@@ -791,7 +803,7 @@ const Index = () => {
               </Card>
             </Reveal>
             <Reveal delay={160}>
-              <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop transition-transform duration-300 hover:-translate-y-1">
+              <Card className="flex h-full flex-col rounded-[1.4rem] border-[3px] border-ink bg-white p-6 shadow-pop fx-tilt">
                 <span className="w-fit rounded-full border-2 border-ink bg-ink px-3 py-1 font-display-zh text-xs font-extrabold text-white">
                   {t.books.status}
                 </span>
