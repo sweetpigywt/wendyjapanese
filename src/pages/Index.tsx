@@ -398,8 +398,8 @@ const Index = () => {
 
               {/* Adventure Park promo video (replaces HubTools test area) */}
               <div className="mt-8 max-w-md">
-                <div className="overflow-hidden rounded-[1.4rem] border-4 border-ink bg-ink shadow-pop">
-                  <div className="relative aspect-video">
+                <div className="mx-auto w-[min(340px,88vw)] overflow-hidden rounded-[1.4rem] border-4 border-ink bg-ink shadow-pop sm:mx-0">
+                  <div className="relative aspect-[9/16]">
                     <iframe
                       src={`https://www.youtube.com/embed/${lang === "zh" ? PROMO_VIDEO_ZH : PROMO_VIDEO_EN}?rel=0&modestbranding=1`}
                       title={(promoLabels[lang] ?? promoLabels.en).title}
@@ -410,12 +410,14 @@ const Index = () => {
                     />
                   </div>
                 </div>
-                <a
-                  href={`/playground/${["zh", "en", "ja", "fr"].includes(lang) ? lang : "en"}.html`}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-full border-[3px] border-ink bg-pop-yellow px-5 py-2.5 font-display text-sm font-extrabold text-ink shadow-pop transition-transform hover:-translate-y-0.5"
-                >
-                  {(promoLabels[lang] ?? promoLabels.en).cta}
-                </a>
+                <div className="text-center sm:text-left">
+                  <a
+                    href={`/playground/${["zh", "en", "ja", "fr"].includes(lang) ? lang : "en"}.html`}
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border-[3px] border-ink bg-pop-yellow px-5 py-2.5 font-display text-sm font-extrabold text-ink shadow-pop transition-transform hover:-translate-y-0.5"
+                  >
+                    {(promoLabels[lang] ?? promoLabels.en).cta}
+                  </a>
+                </div>
               </div>
             </Reveal>
 
