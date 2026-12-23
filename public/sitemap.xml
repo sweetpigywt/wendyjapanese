@@ -57,4 +57,8 @@
   <url><loc>https://hananihongo.com/sakubun/en.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://hananihongo.com/sakubun/ja.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://hananihongo.com/sakubun/fr.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hananihongo.com/playground/zh.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hananihongo.com/playground/en.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hananihongo.com/playground/ja.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hananihongo.com/playground/fr.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

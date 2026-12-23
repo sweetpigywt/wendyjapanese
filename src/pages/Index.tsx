@@ -110,6 +110,16 @@ const sakubunLabels: Record<string, { badge: string; title: string; body: string
   fr: { badge: "Gratuit · 3 corrections par jour", title: "Correction d'écriture · Coach au stylo rouge", body: "Collez votre texte : nous ne réécrivons pas à votre place. Vous recevez ce qui fonctionne, le point à corriger en priorité et le mot de Hana-sensei.", points: "JLPT N5–N1 / Lettre de motivation / Expression libre · 800 caractères maximum · Ni conservé, ni publié", cta: "Corriger mon texte gratuitement" },
 };
 
+// --- Playground hub (2026-12-23): nav entry after Features, static
+// 4-language pages in public/playground/ collecting game / assessment /
+// practice / writing-check tools. ---
+const playgroundNav: Record<string, string> = {
+  zh: "阿花大闯关",
+  en: "Adventure Park",
+  ja: "大冒険パーク",
+  fr: "Parc d'aventure",
+};
+
 const fxCss = `
 .fx-hero-bg{display:none}
 @media (max-width:768px){
@@ -136,7 +146,7 @@ const fxCss = `
 .fx-sheet-nav a{animation:fx-menu-in .45s cubic-bezier(.2,1.2,.4,1) both}
 .fx-sheet-nav a:nth-child(2){animation-delay:.05s}.fx-sheet-nav a:nth-child(3){animation-delay:.1s}
 .fx-sheet-nav a:nth-child(4){animation-delay:.15s}.fx-sheet-nav a:nth-child(5){animation-delay:.2s}
-.fx-sheet-nav a:nth-child(6){animation-delay:.25s}.fx-sheet-nav a:nth-child(7){animation-delay:.3s}
+.fx-sheet-nav a:nth-child(6){animation-delay:.25s}.fx-sheet-nav a:nth-child(7){animation-delay:.3s}.fx-sheet-nav a:nth-child(8){animation-delay:.35s}
 @keyframes fx-menu-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 .fx-sakubun-card{transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
 .fx-sakubun-card:hover{transform:scale(1.02) rotate(-.5deg)}
@@ -245,6 +255,7 @@ const Index = () => {
     <>
       <a href="#about" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.about}</a>
       <a href="#features" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.features}</a>
+      <a href={`/playground/${["zh", "en", "ja", "fr"].includes(lang) ? lang : "en"}.html`} className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{playgroundNav[lang] ?? playgroundNav.en}</a>
       <a href="#path" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.path}</a>
       <Link to="/courses" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.courses}</Link>
       <a href="#contact" className="fx-navlink whitespace-nowrap transition-colors hover:text-pop-pink">{t.nav.contact}</a>
