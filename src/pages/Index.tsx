@@ -21,7 +21,6 @@ import { Card } from "@/components/ui/card";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Link } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
-import { HubTools } from "@/components/HubTools";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Ticker } from "@/components/Ticker";
 import { CountUp } from "@/components/CountUp";
@@ -119,6 +118,18 @@ const playgroundNav: Record<string, string> = {
   ja: "大冒険パーク",
   fr: "Parc d'aventure",
 };
+
+// --- Adventure Park promo video (2026-12-24): replaces the hero
+// HubTools test area (user direction). zh interface embeds the JP/ZH
+// cut, en/ja/fr the JP/EN cut; CTA links to the playground page. ---
+const promoLabels: Record<string, { title: string; cta: string }> = {
+  zh: { title: "阿花大闯关 · 30秒宣传片", cta: "进入阿花大闯关 →" },
+  en: { title: "Hana's Adventure Park · 30s trailer", cta: "Enter the Adventure Park →" },
+  ja: { title: "花先生の大冒険パーク · 30秒CM", cta: "大冒険パークへ →" },
+  fr: { title: "Parc d'aventure de Hana · bande-annonce 30 s", cta: "Entrer dans le parc →" },
+};
+const PROMO_VIDEO_ZH = "SFbwu6HQf4w";
+const PROMO_VIDEO_EN = "LbNKkeYQWms";
 
 const fxCss = `
 .fx-hero-bg{display:none}
@@ -385,9 +396,26 @@ const Index = () => {
                 </div>
               </div>
 
-              {/* Learning-tools hub: category tabs + per-category paging */}
-              <div className="mt-8">
-                <HubTools />
+              {/* Adventure Park promo video (replaces HubTools test area) */}
+              <div className="mt-8 max-w-md">
+                <div className="overflow-hidden rounded-[1.4rem] border-4 border-ink bg-ink shadow-pop">
+                  <div className="relative aspect-video">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${lang === "zh" ? PROMO_VIDEO_ZH : PROMO_VIDEO_EN}?rel=0&modestbranding=1`}
+                      title={(promoLabels[lang] ?? promoLabels.en).title}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      className="absolute inset-0 h-full w-full border-0"
+                    />
+                  </div>
+                </div>
+                <a
+                  href={`/playground/${["zh", "en", "ja", "fr"].includes(lang) ? lang : "en"}.html`}
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-full border-[3px] border-ink bg-pop-yellow px-5 py-2.5 font-display text-sm font-extrabold text-ink shadow-pop transition-transform hover:-translate-y-0.5"
+                >
+                  {(promoLabels[lang] ?? promoLabels.en).cta}
+                </a>
               </div>
             </Reveal>
 
