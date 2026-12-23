@@ -99,6 +99,17 @@ const fxLabels: Record<string, { cover: string; inner: string; toc: string; hint
   fr: { cover: "Couverture", inner: "Page intérieure", toc: "Sommaire", hint: "Glissez le livre, ou tirez le curseur : feuilletez couche par couche", closed: "Fermé", open: "Ouvrir" },
 };
 
+
+// --- Sakubun writing-check promo (2026-12-23) ---
+// Free AI red-pen check at /sakubun/<lang>.html (static pages in public/,
+// Cloudflare Worker proxy, 3 checks/IP/day). Card sits below Books/Social.
+const sakubunLabels: Record<string, { badge: string; title: string; body: string; points: string; cta: string }> = {
+  zh: { badge: "免费 · 每天3次", title: "日语作文批改 · 赤ペンコーチ", body: "贴上你的作文，不代写、只挑最该改的一点：写得好的地方、最优先修改点、阿花老师的评语。", points: "JLPT N5–N1 / 志望理由书 / 自由作文 · 最多800字 · 不保存、不公开", cta: "免费批改我的作文" },
+  en: { badge: "Free · 3 checks a day", title: "Japanese Writing Check · Red-Pen Coach", body: "Paste your essay — we don't rewrite it for you. You get what works, the one thing to fix first, and a note from Hana-sensei.", points: "JLPT N5–N1 / Statement of Purpose / Free Writing · Up to 800 characters · Not stored, not published", cta: "Check my writing for free" },
+  ja: { badge: "無料 · 1日3回まで", title: "作文チェック · 赤ペンコーチ", body: "作文を貼るだけ。代わりに書き直しません。良かったところ、いちばん直すべき一点、花先生のコメントをお伝えします。", points: "JLPT N5–N1／志望理由書／自由作文 · 最大800字 · 保存・公開しません", cta: "無料でチェックする" },
+  fr: { badge: "Gratuit · 3 corrections par jour", title: "Correction d'écriture · Coach au stylo rouge", body: "Collez votre texte : nous ne réécrivons pas à votre place. Vous recevez ce qui fonctionne, le point à corriger en priorité et le mot de Hana-sensei.", points: "JLPT N5–N1 / Lettre de motivation / Expression libre · 800 caractères maximum · Ni conservé, ni publié", cta: "Corriger mon texte gratuitement" },
+};
+
 const fxCss = `
 .fx-hero-bg{display:none}
 @media (max-width:768px){
@@ -117,7 +128,13 @@ const fxCss = `
 .fx-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;border-radius:50%;
   border:3px solid #121212;background:#FFD800;box-shadow:3px 3px 0 #121212;cursor:pointer}
 .fx-range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:3px solid #121212;background:#FFD800;box-shadow:3px 3px 0 #121212;cursor:pointer}
+.fx-sakubun-card{transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.fx-sakubun-card:hover{transform:scale(1.02) rotate(-.5deg)}
+.fx-sakubun-badge{animation:fx-badge-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fx-badge-pop{40%{transform:scale(1.18) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){
+  .fx-sakubun-card{transition:none}
+  .fx-sakubun-badge{animation:none}
   .fx-hero-bg{transition:none}
   .fx-book-layer{transition:none !important}
 }
@@ -818,6 +835,38 @@ const Index = () => {
                 </a>
               ))}
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Sakubun writing check */}
+      <section id="sakubun" className="relative z-10 border-t-[3px] border-ink bg-pop-yellow/40 py-16 md:py-20">
+        <div className="mx-auto max-w-4xl px-4 md:px-6">
+          <Reveal>
+            <a
+              href={`/sakubun/${["zh", "en", "ja", "fr"].includes(lang) ? lang : "en"}.html`}
+              className="fx-sakubun-card group flex flex-col items-center gap-5 rounded-[1.6rem] border-4 border-ink bg-white p-7 text-center shadow-pop-lg sm:flex-row sm:text-left md:p-9"
+            >
+              <img src={senseiCartoon} alt="Hana Nihongo" className="h-24 w-24 shrink-0 rounded-full border-[3px] border-ink object-cover" />
+              <span className="min-w-0">
+                <span className="fx-sakubun-badge inline-block rounded-full border-2 border-ink bg-ink px-3 py-1 font-display-zh text-xs font-extrabold text-pop-yellow">
+                  {(sakubunLabels[lang] ?? sakubunLabels.en).badge}
+                </span>
+                <span className="mt-3 block font-display text-2xl font-extrabold leading-snug text-ink md:text-3xl">
+                  {(sakubunLabels[lang] ?? sakubunLabels.en).title}
+                </span>
+                <span className="mt-2 block font-bold leading-relaxed text-ink/80">
+                  {(sakubunLabels[lang] ?? sakubunLabels.en).body}
+                </span>
+                <span className="mt-2 block text-sm font-bold text-ink/60">
+                  {(sakubunLabels[lang] ?? sakubunLabels.en).points}
+                </span>
+                <span className="mt-4 inline-flex items-center gap-2 rounded-full border-[3px] border-ink bg-pop-yellow px-6 py-2.5 font-display text-base font-extrabold text-ink shadow-pop-sm transition-transform duration-150 group-active:translate-x-[2px] group-active:translate-y-[2px]">
+                  {(sakubunLabels[lang] ?? sakubunLabels.en).cta}
+                  <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
+              </span>
+            </a>
           </Reveal>
         </div>
       </section>

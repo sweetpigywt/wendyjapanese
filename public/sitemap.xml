@@ -53,4 +53,8 @@
   <url><loc>https://hananihongo.com/verb-trainer/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://hananihongo.com/verb-table/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://hananihongo.com/mock-exam/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://hananihongo.com/sakubun/zh.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hananihongo.com/sakubun/en.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hananihongo.com/sakubun/ja.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hananihongo.com/sakubun/fr.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
