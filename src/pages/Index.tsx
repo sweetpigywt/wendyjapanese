@@ -779,6 +779,12 @@ const Index = () => {
               >
                 {t.local.cta}
               </a>
+              <a
+                href={`/${lang}/online-lesson/`}
+                className="ml-3 mt-5 inline-block rounded-full border-[3px] border-ink bg-pop-yellow px-6 py-2.5 font-display text-sm font-extrabold text-ink shadow-pop-sm transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                {t.local.detailCta}
+              </a>
             </Card>
           </Reveal>
         </div>

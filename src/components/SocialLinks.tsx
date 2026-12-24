@@ -93,7 +93,7 @@ export const OVERSEAS_PLATFORMS: PlatformLink[] = [
     key: "youtube",
     name: "YouTube",
     handle: "@JapaneseTeacherHana",
-    url: "https://www.youtube.com/@JapaneseTeacherHana",
+    url: "https://www.youtube.com/@HanaNihongoJP",
     icon: (size) => <Youtube style={{ width: size, height: size }} />,
     tile: "bg-pop-blue text-ink",
   },

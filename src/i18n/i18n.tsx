@@ -13,6 +13,7 @@ type Dict = {
     priceItems: string[];
     priceNote: string;
     cta: string;
+    detailCta: string;
   };
   backToTop: string;
   nav: { about: string; features: string; path: string; contact: string; trial: string; courses: string };
@@ -276,6 +277,7 @@ const zh: Dict = {
     ],
     priceNote: "其他币种、课包和团课详情见购买页。",
     cta: "查看全部价格 →",
+    detailCta: "查看线上课详情 →",
   },
   backToTop: "返回顶部",
   nav: { about: "老师介绍", features: "教学特色", path: "学习路径", contact: "联系方式", trial: "免费试听", courses: "课程介绍" },
@@ -667,6 +669,7 @@ const en: Dict = {
     ],
     priceNote: "See the purchase page for other currencies, packages and group details.",
     cta: "See all prices →",
+    detailCta: "Online lesson details →",
   },
   backToTop: "Back to top",
   nav: { about: "About", features: "Method", path: "Roadmap", contact: "Contact", trial: "Free Trial", courses: "Courses" },
@@ -1058,6 +1061,7 @@ const ja: Dict = {
     ],
     priceNote: "他の通貨・パック・グループの詳細は購入ページをご覧ください。",
     cta: "料金をすべて見る →",
+    detailCta: "オンラインレッスン詳細 →",
   },
   backToTop: "トップへ戻る",
   nav: { about: "講師紹介", features: "教え方", path: "学習プラン", contact: "お問い合わせ", trial: "無料体験", courses: "コース紹介" },
@@ -1449,6 +1453,7 @@ const fr: Dict = {
     ],
     priceNote: "Voir la page d’achat pour les autres devises, forfaits et détails des groupes.",
     cta: "Voir tous les tarifs →",
+    detailCta: "Détails des cours en ligne →",
   },
   backToTop: "Retour en haut",
   nav: { about: "Le professeur", features: "Méthode", path: "Parcours", contact: "Contact", trial: "Cours d'essai", courses: "Cours" },
