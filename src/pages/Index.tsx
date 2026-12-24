@@ -128,8 +128,8 @@ const promoLabels: Record<string, { title: string; cta: string }> = {
   ja: { title: "花先生の大冒険パーク · 30秒CM", cta: "大冒険パークへ →" },
   fr: { title: "Parc d'aventure de Hana · bande-annonce 30 s", cta: "Entrer dans le parc →" },
 };
-const PROMO_VIDEO_ZH = "SFbwu6HQf4w";
-const PROMO_VIDEO_EN = "LbNKkeYQWms";
+const PROMO_VIDEO_ZH = "H3li_7aHirk";
+const PROMO_VIDEO_EN = "7V-xsN0hqPY";
 
 const fxCss = `
 .fx-hero-bg{display:none}
