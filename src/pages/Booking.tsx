@@ -155,8 +155,8 @@ const Booking = () => {
     <div className="washi-bg relative min-h-screen text-foreground">
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <Link to="/" className="flex items-center gap-2">
-          <img src={hanaLogo} alt="Hana Nihongo logo" width={36} height={36} className="h-9 w-9 rounded-md object-contain" />
-          <span className="font-serif text-lg font-bold tracking-wider">Hana Nihongo</span>
+          <img src={hanaLogo} alt="Hana Nihongo logo" width={36} height={36} className="h-10 w-10 rounded-full object-cover" />
+          <span className="text-lg font-extrabold tracking-wide">Hana Nihongo</span>
         </Link>
         <div className="flex items-center gap-3">
           <LanguageSwitcher variant="header" />
