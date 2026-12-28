@@ -542,7 +542,7 @@ footer .f-title .hl{color:var(--pink)}
     <button type="button" data-go="s6" data-i="mCourse">课程介绍</button>
     <button type="button" data-go="s7" data-at="0.62" data-i="mContact">联系方式</button>
     <button type="button" data-go="s7" data-at="0.62" data-i="mBook">预约试听</button>
-    <button type="button" data-go="s7" data-at="0.62" data-i="mBuy">购买课程</button>
+    <button type="button" data-href="/buy" data-i="mBuy">购买课程</button>
   </nav>
   <div class="langs" role="group" aria-label="Language">
     <button type="button" data-lang="zh">中文</button>
@@ -613,7 +613,7 @@ footer .f-title .hl{color:var(--pink)}
           <button type="button" class="toc-card" data-go="s6"><span class="no">05</span><span class="t-main"><span class="t-name" data-i="mCourse"></span><span class="t-desc" data-i="tocD5"></span><span class="t-jp">レッスン — 课程</span></span><span class="thumb t5"><span><span class="th-jp">レッスン</span><span class="th-sub">LESSON</span></span></span><span class="arr">→</span></button>
           <button type="button" class="toc-card" data-go="s7" data-at="0.62"><span class="no">06</span><span class="t-main"><span class="t-name" data-i="mContact"></span><span class="t-desc" data-i="tocD6"></span><span class="t-jp">メール — 邮件</span></span><span class="thumb t6"><span><span class="th-jp">メール</span><span class="th-sub">MAIL</span></span></span><span class="arr">→</span></button>
           <button type="button" class="toc-card" data-go="s7" data-at="0.62"><span class="no">07</span><span class="t-main"><span class="t-name" data-i="mBook"></span><span class="t-desc" data-i="tocD7"></span><span class="t-jp">たいけん — 体验</span></span><span class="thumb t7"><span><span class="th-jp">たいけん</span><span class="th-sub">TRIAL</span></span></span><span class="arr">→</span></button>
-          <button type="button" class="toc-card" data-go="s7" data-at="0.62"><span class="no">08</span><span class="t-main"><span class="t-name" data-i="mBuy"></span><span class="t-desc" data-i="tocD8"></span><span class="t-jp">スタート — 开始</span></span><span class="thumb t8"><span><span class="th-jp">スタート</span><span class="th-sub">START</span></span></span><span class="arr">→</span></button>
+          <button type="button" class="toc-card" data-href="/buy"><span class="no">08</span><span class="t-main"><span class="t-name" data-i="mBuy"></span><span class="t-desc" data-i="tocD8"></span><span class="t-jp">スタート — 开始</span></span><span class="thumb t8"><span><span class="th-jp">スタート</span><span class="th-sub">START</span></span></span><span class="arr">→</span></button>
         </div>
       </div>
       <div class="wave-bar">
@@ -730,7 +730,7 @@ footer .f-title .hl{color:var(--pink)}
     <div class="modal-sec"><h3 data-i="dLearn">学什么</h3><p id="modalLearn"></p></div>
     <div class="modal-sec"><h3 data-i="dHow">怎么上</h3><p id="modalHow"></p></div>
     <div class="modal-cta">
-      <a class="btn pink" href="https://hananihongo.com" target="_blank" rel="noopener" data-i="bookBtn">预约试听 →</a>
+      <a class="btn pink" href="/booking" data-i="bookBtn">预约试听 →</a>
       <button type="button" class="btn" id="modalOk" data-i="dClose">关闭</button>
     </div>
   </div>
@@ -754,12 +754,12 @@ footer .f-title .hl{color:var(--pink)}
           <div class="end-block b-book">
             <div class="e-title" data-i="mBook">预约试听</div>
             <p class="e-note" data-i="bookNote">先上一节试听课，看看合不合拍再决定。</p>
-            <a class="btn pink" href="https://hananihongo.com" target="_blank" rel="noopener" data-i="bookBtn">预约试听 →</a>
+            <a class="btn pink" href="/booking" data-i="bookBtn">预约试听 →</a>
           </div>
           <div class="end-block b-buy">
             <div class="e-title" data-i="mBuy">购买课程</div>
             <p class="e-note" data-i="buyNote">选好课程，就从这里开始往前走。</p>
-            <a class="btn yellow" href="https://hananihongo.com" target="_blank" rel="noopener" data-i="buyBtn">购买课程 →</a>
+            <a class="btn yellow" href="/buy" data-i="buyBtn">购买课程 →</a>
           </div>
         </div>
         <p class="cta-sub">ハナの日本語教室 · HANA NIHONGO</p>
@@ -1240,7 +1240,8 @@ function goTo(id,at){
     window.scrollTo({top:y2,behavior:reduced?"auto":"smooth"});
   }
 }
-document.querySelectorAll(".menu [data-go],.toc-card,.wave-bar [data-go],.scroll-hint").forEach(function(b){
+document.querySelectorAll("[data-href]").forEach(function(b){b.addEventListener("click",function(){location.href=b.getAttribute("data-href");});});
+ document.querySelectorAll(".menu [data-go],.toc-card[data-go],.wave-bar [data-go],.scroll-hint").forEach(function(b){
   b.addEventListener("click",function(){
     var at=b.getAttribute("data-at");
     goTo(b.getAttribute("data-go"),at==null?null:parseFloat(at));
