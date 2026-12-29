@@ -532,6 +532,9 @@ footer .f-title .hl{color:var(--pink)}
 html[lang="ja"] #s3,html[lang="ja"] #s3 *,html[lang="en"] #s3,html[lang="en"] #s3 *,html[lang="fr"] #s3,html[lang="fr"] #s3 *{font-family:"M PLUS Rounded 1c",sans-serif!important}
 html[lang="ko"] #s3,html[lang="ko"] #s3 *{font-family:"Jua","Noto Sans KR",sans-serif!important}
 .cta-sub,.v-zh,.noren-text,footer{font-family:"M PLUS Rounded 1c","Hana Rounded CN",sans-serif!important}
+.fab{position:fixed;right:18px;bottom:18px;z-index:999;display:flex;flex-direction:column;gap:10px}
+.fab a,.fab button{background:#111;color:#FFDE00;border:3px solid #111;border-radius:99px;padding:10px 18px;font-weight:800;text-decoration:none;cursor:pointer;font-family:inherit;box-shadow:4px 4px 0 rgba(0,0,0,.25);font-size:15px;text-align:center}
+.fab a{background:#FFDE00;color:#111}
 </style>
 </head>
 <body>
@@ -1181,7 +1184,7 @@ function applyLang(code,save){
   lang=code;
   var t=I18N[lang];
   document.documentElement.lang=t.htmlLang;
-  document.title=t.title; var bn=document.querySelector(".brand-name"); if(bn){var pair={zh:["阿花日语","HANA NIHONGO"],ja:["ハナ日本語","HANA NIHONGO"]}[lang]||["HanaNihongo",""]; bn.childNodes[0].textContent=pair[0]; var bs=bn.querySelector(".brand-sub"); bs.textContent=pair[1]; bs.style.display=pair[1]?"block":"none";}
+  document.title=t.title; var fh=document.querySelector("[data-fab-home]"),ft=document.querySelector("[data-fab-top]"); if(fh){var fl={zh:["🏠 首页","↑ 顶部"],en:["🏠 Home","↑ Top"],ja:["🏠 ホーム","↑ トップ"],fr:["🏠 Accueil","↑ Haut"],ko:["🏠 홈","↑ 맨 위"]}[lang]||["🏠 Home","↑ Top"]; fh.textContent=fl[0]; ft.textContent=fl[1];} var bn=document.querySelector(".brand-name"); if(bn){var pair={zh:["阿花日语","HANA NIHONGO"],ja:["ハナ日本語","HANA NIHONGO"]}[lang]||["HanaNihongo",""]; bn.childNodes[0].textContent=pair[0]; var bs=bn.querySelector(".brand-sub"); bs.textContent=pair[1]; bs.style.display=pair[1]?"block":"none";}
   document.querySelectorAll("[data-i]").forEach(function(el){
     var k=el.getAttribute("data-i"); if(t[k]!=null) el.textContent=t[k];
   });
@@ -1256,5 +1259,5 @@ railBtns.forEach(function(b){
 });
 })();
 </script>
-</body>
+<div class="fab"><a href="/" data-fab-home>🏠 首页</a><button type="button" data-fab-top onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button></div></body>
 </html>
