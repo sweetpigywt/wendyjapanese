@@ -1242,7 +1242,7 @@ function update(){
     var travel=sec.offsetHeight-vh;
     var p=travel>0?Math.min(1,Math.max(0,-rect.top/travel)):(rect.top<vh*0.5?1:0);
     sec.style.setProperty("--p",p.toFixed(4));
-    if(rect.top<=vh*0.5&&rect.bottom>vh*0.5) current=idx;
+    if(rect.top<=vh*0.45) current=idx;
     if(sec.id==="s2"){
       Array.prototype.forEach.call(certs,function(el,i){
         el.classList.toggle("lit",reduced||p>0.15+i*0.18);
