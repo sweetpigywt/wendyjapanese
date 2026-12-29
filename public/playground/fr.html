@@ -41,4 +41,15 @@ h1{text-align:center;margin:30px 0 2px;font-size:46px;font-weight:800;color:#102
 <span class=flower style="left:22%;top:44%">🌸</span><span class=flower style="right:23%;top:45%">🌼</span><span class=flower style="left:14%;bottom:16%">🌷</span><span class=flower style="right:14%;bottom:15%">🌸</span><span class=flower style="left:46%;top:8%">🦋</span>
 <a href="/learn/" class=card style="left:1%;top:40%"><span class=ico>🎮</span><b>Jeu d’aventure</b><p>Niveaux · Quiz</p></a><a href="https://hananihongo.com/learn/?tab=jlpt" class=card style="left:15%;top:4%"><span class=ico>📊</span><b>Estimateur JLPT</b><p>Estimez votre score</p></a><a href="/vocab-test/" class=card style="right:15%;top:4%"><span class=ico>🔤</span><b>Test de vocabulaire</b><p>Combien de mots ?</p></a><a href="/mock-exam/" class=card style="right:1%;top:40%"><span class=ico>📝</span><b>Examen blanc</b><p>Test N4</p></a><a href="/verb-trainer/" class=card style="left:6%;bottom:0"><span class=ico>✏️</span><b>Entraîneur de verbes</b><p>13 formes</p></a><a href="/verb-table/" class=card style="right:6%;bottom:0"><span class=ico>📖</span><b>Tableau des verbes</b><p>45 verbes</p></a><a href="/sakubun/fr.html" class=card style="left:50%;top:0;transform:translateX(-50%)"><span class=ico>🖊️</span><b>Correcteur</b><p>Coach stylo rouge</p></a>
 <div class=video><iframe src="https://www.youtube.com/embed/H3li_7aHirk?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=H3li_7aHirk" title="Hana Nihongo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-</div><div class="fab"><a href="/" data-fab-home>🏠 首页</a><button type="button" data-fab-top onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button></div>
+</div><div class="fab"><a href="/" data-fab-home>🏠 首页</a><button type="button" data-fab-top onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button></div><script>
+document.querySelectorAll('.card').forEach(function(c){
+ c.style.transition='transform .7s cubic-bezier(.2,.8,.3,1.2),box-shadow .3s';
+ c.addEventListener('mouseenter',function(){
+  if(window.innerWidth<820)return;
+  var v=document.querySelector('.video').getBoundingClientRect(),r=c.getBoundingClientRect();
+  var dx=(v.left+v.width/2)-(r.left+r.width/2),dy=(v.top+v.height/2)-(r.top+r.height/2);
+  c.style.zIndex=60;c.style.transform='translate('+dx+'px,'+dy+'px) rotate(360deg) scale(1.15)';
+ });
+ c.addEventListener('mouseleave',function(){c.style.transform='';c.style.zIndex='';});
+});
+</script>
