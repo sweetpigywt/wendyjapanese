@@ -1249,7 +1249,7 @@ function update(){
       });
     }
   });
-  railBtns.forEach(function(b,i){ b.classList.toggle("on",i===current); }); var map={s2:"s2",s3:"s3",s4:null,s5:"s5",s6:null,s7:null}; var curId=scenes[current]?scenes[current].id:null; document.querySelectorAll(".menu nav button").forEach(function(b){ b.classList.toggle("on",!!curId&&b.getAttribute("data-go")===curId); });
+  railBtns.forEach(function(b,i){ b.classList.toggle("on",i===current); }); var map={s2:"mTeacher",s3:"mFeat",s4:"mPlay",s5:"mPath",s6:"mCourse",s7:"mContact"}; var curId=scenes[current]?scenes[current].id:null; document.querySelectorAll(".menu nav button").forEach(function(b){ var on=!!curId&&b.getAttribute("data-i")===map[curId]; b.classList.toggle("on",on); if(on&&b.scrollIntoView) b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"}); });
 }
 function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
 window.addEventListener("scroll",onScroll,{passive:true});
