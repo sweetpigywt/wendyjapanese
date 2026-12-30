@@ -1,7 +1,7 @@
 export default function Index() {
   return (
     <iframe
-      src="/home-magazine/index.html?v=20261229r"
+      src="/home-magazine/index.html?v=20261230a"
       title="Hana Nihongo 阿花日语"
       style={{ position: "fixed", inset: 0, width: "100%", height: "100dvh", border: 0, display: "block" }}
     />
